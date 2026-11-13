@@ -1,0 +1,5010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya Manzi | AI Control Hub - CS 125 Portfolio</title>
+  <meta name="description" content="Central AI Control Hub with voice commands, shopping, OS comparison, EduMind AI tutoring concept, Web Audio synth, and multi-agent systems for CS 125 at Caldwell University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  --bg0: #050d1a;
+  --bg1: #0a1628;
+  --bg2: #112240;
+  --bg3: #1e3a5f;
+  --bg-card: rgba(10, 22, 40, 0.85);
+  --bg-card-hover: rgba(17, 34, 64, 0.95);
+  --blue-primary: #2563eb;
+  --blue-glow: #38bdf8;
+  --blue-accent: #3b82f6;
+  --cyan-accent: #06b6d4;
+  --emerald-accent: #10b981;
+  --purple-accent: #8b5cf6;
+  --amber-accent: #f59e0b;
+  --rose-accent: #f43f5e;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #64748b;
+  --border-subtle: rgba(56, 189, 248, 0.15);
+  --border-active: rgba(56, 189, 248, 0.45);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Code", monospace;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+  --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.25);
+  --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg0: #f1f5f9;
+  --bg1: #ffffff;
+  --bg2: #e2e8f0;
+  --bg3: #cbd5e1;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #64748b;
+  --border-subtle: rgba(37, 99, 235, 0.15);
+  --border-active: rgba(37, 99, 235, 0.4);
+  --shadow-card: 0 10px 30px -10px rgba(100, 116, 139, 0.25);
+  --shadow-glow: 0 0 25px rgba(37, 99, 235, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg0);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+}
+
+/* Background ambient glows */
+.ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.glow-circle-1 {
+  position: absolute;
+  top: -10%;
+  left: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+.glow-circle-2 {
+  position: absolute;
+  top: 45%;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+.glow-circle-3 {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+  filter: blur(90px);
+}
+
+/* Typography & Utilities */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-alt {
+  background-color: rgba(10, 22, 40, 0.45);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sec-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 54px;
+}
+
+.sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--blue-glow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+.sec-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.sec-title .gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sec-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Navigation Bar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: rgba(5, 13, 26, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.logo-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+}
+
+.logo-hub-tag {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--emerald-accent);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: 600;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--blue-glow);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue-glow);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--border-active);
+  transition: var(--transition);
+}
+
+.nav-back-link:hover {
+  background: var(--blue-primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--border-active);
+  transform: scale(1.05);
+}
+
+.hamburger-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* Floating AI Command Bar */
+.ai-command-bar {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  background: rgba(10, 22, 40, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-active);
+  border-radius: 999px;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), var(--shadow-glow);
+  transition: var(--transition);
+  max-width: 90vw;
+}
+
+.command-bar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-glow);
+}
+
+.pulse-beacon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald-accent);
+  box-shadow: 0 0 10px var(--emerald-accent);
+  position: relative;
+}
+
+.pulse-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--emerald-accent);
+  animation: pulseBeaconAnim 2s infinite;
+}
+
+@keyframes pulseBeaconAnim {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.command-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-pill-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bar-pill-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #fff;
+  border-color: var(--border-active);
+}
+
+.bar-pill-btn.active-mic {
+  background: var(--rose-accent);
+  color: #fff;
+  animation: micGlow 1.5s infinite;
+}
+
+@keyframes micGlow {
+  0%, 100% { box-shadow: 0 0 5px rgba(244, 63, 94, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.9); }
+}
+
+/* Hero Section */
+.hero-section {
+  padding-top: 170px;
+  padding-bottom: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-supertag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--blue-glow);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 34px;
+  max-width: 640px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-md);
+  background: rgba(17, 34, 64, 0.7);
+  color: var(--blue-glow);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-active);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+  transition: var(--transition);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+/* Hero Stats */
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--blue-glow);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Hero Interactive Orb / Wave Visualizer */
+.hero-visual-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.orb-container {
+  width: 180px;
+  height: 180px;
+  position: relative;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orb-outer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(56, 189, 248, 0.5);
+  animation: orbRotate 20s linear infinite;
+}
+
+@keyframes orbRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orb-core {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #2563eb, #112240);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.4);
+  animation: orbPulse 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.25); box-shadow: 0 0 60px rgba(56, 189, 248, 0.85); }
+}
+
+.live-wave-visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  margin-top: 15px;
+}
+
+.live-wave-bar {
+  width: 4px;
+  height: 8px;
+  background: var(--blue-glow);
+  border-radius: 999px;
+  animation: waveBarBounce 1.2s ease-in-out infinite;
+}
+
+.live-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.live-wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.live-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+.live-wave-bar:nth-child(5) { animation-delay: 0.6s; }
+.live-wave-bar:nth-child(6) { animation-delay: 0.45s; }
+.live-wave-bar:nth-child(7) { animation-delay: 0.3s; }
+.live-wave-bar:nth-child(8) { animation-delay: 0.15s; }
+
+@keyframes waveBarBounce {
+  0%, 100% { height: 6px; }
+  50% { height: 32px; background: #8b5cf6; }
+}
+
+.hero-visual-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* SECTION 3: Original Website Idea (EduMind AI) */
+.idea-overview-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(139, 92, 246, 0.12));
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.idea-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.idea-info-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.idea-info-box h3 {
+  font-size: 1.15rem;
+  color: var(--blue-glow);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idea-info-box p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* 5 AI Agents List */
+.agents-section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 44px 0 24px;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.agent-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-card:hover {
+  border-color: var(--blue-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+}
+
+.agent-badge-num {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--blue-glow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.agent-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.agent-card h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.agent-card p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Differentiator & Comparison */
+.diff-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-bottom: 48px;
+}
+
+.diff-title {
+  font-size: 1.25rem;
+  color: var(--emerald-accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diff-statement {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  background: rgba(16, 185, 129, 0.08);
+  border-left: 4px solid var(--emerald-accent);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 24px;
+}
+
+.comparison-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.custom-table th {
+  background: var(--bg2);
+  padding: 14px 18px;
+  color: var(--blue-glow);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-active);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.custom-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+}
+
+.custom-table tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+/* 6 Feature Cards */
+.features-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.feature-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.feature-box:hover {
+  border-color: var(--border-active);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.feature-box-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.feature-box h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.feature-box p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* SECTION 4: OS Comparison */
+.os-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.os-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.os-card.highlighted-winner {
+  border-color: var(--emerald-accent);
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.35);
+  transform: translateY(-5px);
+}
+
+.os-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.os-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.os-card-header h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.os-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  min-height: 44px;
+}
+
+.os-scores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.score-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-row-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.score-label {
+  color: var(--text-muted);
+}
+
+.score-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--blue-glow);
+}
+
+.score-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  transition: width 0.8s ease;
+}
+
+/* OS Recommendation Engine Section */
+.recommender-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  margin-top: 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.recommender-panel h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: var(--blue-glow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recommender-panel p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+}
+
+.needs-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.need-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(17, 34, 64, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.86rem;
+  user-select: none;
+}
+
+.need-checkbox-label:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: var(--border-active);
+}
+
+.need-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue-primary);
+  cursor: pointer;
+}
+
+.recommender-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.recommendation-result-box {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--emerald-accent);
+  display: none;
+}
+
+.recommendation-result-box.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION 5: AI Command Chatbot (The Controller) */
+.chatbot-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.chatbot-header {
+  padding: 18px 26px;
+  background: rgba(17, 34, 64, 0.85);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-avatar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.bot-title-text h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.bot-status-pill {
+  font-size: 0.72rem;
+  color: var(--emerald-accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chat-listening-indicator {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid var(--rose-accent);
+  color: var(--rose-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.chat-listening-indicator.active {
+  display: flex;
+  animation: pulseListen 1.5s infinite;
+}
+
+@keyframes pulseListen {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.97); }
+}
+
+.chat-stream-box {
+  height: 380px;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(5, 13, 26, 0.5);
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.chat-bubble-bot {
+  align-self: flex-start;
+  background: rgba(17, 34, 64, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.transcript-preview-bar {
+  padding: 10px 24px;
+  background: rgba(17, 34, 64, 0.5);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quick-chips-wrapper {
+  padding: 14px 24px;
+  background: rgba(10, 22, 40, 0.7);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.chips-label {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.cmd-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--blue-glow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cmd-chip:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.chatbot-input-bar {
+  padding: 18px 24px;
+  background: rgba(17, 34, 64, 0.85);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input {
+  flex: 1;
+  background: rgba(5, 13, 26, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  color: var(--text-main);
+  font-size: 0.94rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.chat-input:focus {
+  border-color: var(--blue-glow);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+.mic-toggle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border-active);
+  color: var(--blue-glow);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.mic-toggle-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  transform: scale(1.04);
+}
+
+.mic-toggle-btn.recording {
+  background: var(--rose-accent);
+  color: #fff;
+  border-color: transparent;
+  animation: micPulseRecord 1.4s infinite;
+}
+
+@keyframes micPulseRecord {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+  70% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(244, 63, 94, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+.chat-send-btn {
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-send-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  transform: translateY(-1px);
+}
+
+/* SECTION 6: Voice-Controlled Shopping */
+.shop-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.shop-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  width: 320px;
+  max-width: 100%;
+}
+
+.shop-search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  outline: none;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.filter-chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--blue-primary);
+  color: #fff;
+  border-color: var(--blue-primary);
+}
+
+/* Products Layout with Cart Side Panel */
+.shop-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  align-items: start;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  position: relative;
+}
+
+.product-card:hover {
+  border-color: var(--blue-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2);
+}
+
+.product-index-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--blue-glow);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.product-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 16px auto 14px;
+}
+
+.product-category-tag {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.product-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--emerald-accent);
+  font-family: var(--font-mono);
+}
+
+.btn-add-cart {
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border-active);
+  color: var(--blue-glow);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-add-cart:hover {
+  background: var(--blue-primary);
+  color: #fff;
+  border-color: var(--blue-primary);
+}
+
+/* Shopping Cart Side Panel */
+.cart-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 96px;
+  transition: var(--transition);
+}
+
+.cart-panel.highlight-flash {
+  animation: flashCart 1s ease 2;
+}
+
+@keyframes flashCart {
+  0%, 100% { border-color: var(--border-active); box-shadow: var(--shadow-card); }
+  50% { border-color: var(--emerald-accent); box-shadow: 0 0 30px rgba(16, 185, 129, 0.45); }
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cart-header h3 {
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-count-badge {
+  background: var(--blue-primary);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+}
+
+.cart-items-container {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(17, 34, 64, 0.45);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  gap: 10px;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-price {
+  font-size: 0.76rem;
+  color: var(--emerald-accent);
+  font-family: var(--font-mono);
+}
+
+.cart-item-qty-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background: var(--blue-primary);
+  color: #fff;
+}
+
+.qty-display {
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 14px;
+  text-align: center;
+}
+
+.cart-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--rose-accent);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px;
+}
+
+.cart-empty-text {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.86rem;
+  padding: 24px 0;
+}
+
+.cart-totals-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+.cart-total-row.grand-total {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.cart-grand-val {
+  color: var(--emerald-accent);
+  font-family: var(--font-mono);
+}
+
+.cart-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+  transition: var(--transition);
+}
+
+.btn-checkout:hover {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  transform: translateY(-1px);
+}
+
+.btn-clear-cart {
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: var(--rose-accent);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-clear-cart:hover {
+  background: rgba(244, 63, 94, 0.1);
+}
+
+/* SECTION 7: Voice Music Player */
+.music-player-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.music-deck-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.album-art-box {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #1e3a5f, #0a1628, #2563eb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.album-vinyl-icon {
+  font-size: 3.5rem;
+  animation: vinylSpin 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.album-vinyl-icon.playing {
+  animation-play-state: running;
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.canvas-visualizer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+}
+
+.music-track-meta {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.current-track-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.current-track-artist {
+  font-size: 0.85rem;
+  color: var(--blue-glow);
+}
+
+.music-progress-wrapper {
+  margin-bottom: 22px;
+}
+
+.music-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.music-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+}
+
+.music-time-stamps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+.player-main-ctrls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.ctrl-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  transform: scale(1.08);
+}
+
+.ctrl-btn-play {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.5);
+}
+
+.ctrl-btn-play:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 25px rgba(56, 189, 248, 0.6);
+}
+
+.volume-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.volume-slider {
+  flex: 1;
+  accent-color: var(--blue-glow);
+  cursor: pointer;
+}
+
+.synth-notice {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* Track list cards */
+.playlist-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+}
+
+.playlist-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tracks-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(17, 34, 64, 0.4);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.track-row:hover, .track-row.active {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: var(--border-active);
+  transform: translateX(4px);
+}
+
+.track-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-num-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--blue-glow);
+  font-weight: 700;
+}
+
+.track-info-cell h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.track-info-cell span {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.track-duration-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* SECTION 8: Voice Movie Player */
+.movie-player-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.video-switcher-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(17, 34, 64, 0.6);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn:hover, .tab-btn.active {
+  background: var(--blue-primary);
+  color: #fff;
+  border-color: var(--blue-primary);
+}
+
+.iframe-video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #000;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.iframe-video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.movie-instructions-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  font-size: 0.86rem;
+}
+
+.voice-command-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue-glow);
+  font-weight: 600;
+}
+
+.movie-manual-ctrls {
+  display: flex;
+  gap: 10px;
+}
+
+/* SECTION 9: Assignments Overview */
+.assignments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.assignment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.assignment-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.asg-meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.asg-num-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--blue-glow);
+  font-family: var(--font-mono);
+}
+
+.asg-icon-large {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.assignment-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.assignment-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.asg-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tech-tag {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: var(--text-dim);
+}
+
+.asg-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-asg-explain {
+  flex: 1;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--border-active);
+  color: var(--blue-glow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-asg-explain:hover {
+  background: var(--blue-primary);
+  color: #fff;
+}
+
+.btn-asg-link {
+  flex: 1;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn-asg-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* SECTION 10: Voice Interaction Guide */
+.voice-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.voice-guide-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+}
+
+.voice-guide-box h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  color: var(--blue-glow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice-guide-box p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.permission-status-card {
+  background: rgba(17, 34, 64, 0.5);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.perm-indicator-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber-accent);
+}
+
+.perm-dot.granted { background: var(--emerald-accent); }
+.perm-dot.denied { background: var(--rose-accent); }
+
+.commands-table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  overflow-x: auto;
+}
+
+/* Floating AI Assistant FAB & Mini Drawer */
+.floating-assistant-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.5), var(--shadow-glow);
+  z-index: 999;
+  transition: var(--transition);
+}
+
+.floating-assistant-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 40px rgba(56, 189, 248, 0.7);
+}
+
+.floating-assistant-btn.pulsing {
+  animation: fabPulse 1.8s infinite;
+}
+
+@keyframes fabPulse {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+  70% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+.mini-voice-drawer {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  width: 320px;
+  max-width: 90vw;
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+  z-index: 998;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mini-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mini-drawer-header h4 {
+  font-size: 0.95rem;
+  color: var(--blue-glow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.mini-transcript-box {
+  background: rgba(5, 13, 26, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  min-height: 48px;
+}
+
+.mini-drawer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mini-action-btn {
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.mini-action-btn:hover {
+  background: var(--blue-primary);
+  color: #fff;
+}
+
+/* Modal Dialog */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 27, 0.75);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  display: flex;
+  animation: modalFade 0.25s ease;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-dialog-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.modal-dialog-box h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: var(--emerald-accent);
+}
+
+.modal-dialog-box p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Footer */
+.site-footer {
+  background: rgba(5, 13, 26, 0.95);
+  border-top: 1px solid var(--border-subtle);
+  padding: 60px 0 30px;
+  color: var(--text-dim);
+  font-size: 0.86rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand h4 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.footer-col h5 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue-glow);
+  margin-bottom: 14px;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links-list a {
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.footer-links-list a:hover {
+  color: var(--blue-glow);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-subtitle { margin: 0 auto 34px; }
+  .hero-cta-group { justify-content: center; }
+  .hero-stats-grid { max-width: 600px; margin: 0 auto; }
+  .shop-layout-grid { grid-template-columns: 1fr; }
+  .cart-panel { position: static; margin-top: 30px; }
+  .music-player-grid { grid-template-columns: 1fr; }
+  .voice-guide-grid { grid-template-columns: 1fr; }
+  .features-grid-6 { grid-template-columns: repeat(2, 1fr); }
+  .os-cards-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  .hamburger-btn { display: block; }
+  .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .idea-grid-2col { grid-template-columns: 1fr; }
+  .features-grid-6 { grid-template-columns: 1fr; }
+  .ai-command-bar { display: none; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow">
+    <div class="glow-circle-1"></div>
+    <div class="glow-circle-2"></div>
+    <div class="glow-circle-3"></div>
+  </div>
+
+  <!-- SECTION 1: Fixed Navigation Bar -->
+  <header class="navbar" id="topNav">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="AI Control Hub Home">
+        <div class="logo-badge-icon">&#x1F916;</div>
+        <div>
+          <span>Maya Manzi</span>
+          <span style="opacity:0.4;margin:0 4px;">|</span>
+          <span style="color:var(--blue-glow);font-size:0.92rem;">AI Control Hub</span>
+        </div>
+        <span class="logo-hub-tag">CS 125</span>
+      </a>
+
+      <nav class="nav-menu" id="desktopNavMenu" aria-label="Main Hub Navigation">
+        <a href="#home" class="nav-link active">&#x1F3E0; Home</a>
+        <a href="#idea" class="nav-link">&#x1F4A1; Idea</a>
+        <a href="#os" class="nav-link">&#x1F4BB; OS Compare</a>
+        <a href="#chatbot" class="nav-link">&#x1F916; Chatbot</a>
+        <a href="#shopping" class="nav-link">&#x1F6D2; Shopping</a>
+        <a href="#music" class="nav-link">&#x1F3B5; Music</a>
+        <a href="#movie" class="nav-link">&#x1F3AC; Movie</a>
+        <a href="#assignments" class="nav-link">&#x1F4DD; Assignments</a>
+        <a href="#voice" class="nav-link">&#x1F399;&#xFE0F; Voice</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-back-link" title="Return to Maya Manzi Main Portfolio">
+          <span>&#x2190;</span>
+          <span>Main Portfolio</span>
+        </a>
+
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark and Light Themes" title="Toggle Theme">
+          <span id="themeToggleIcon">&#x2600;&#xFE0F;</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="hamburger-btn" aria-label="Open mobile navigation menu">
+          &#x2630;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Persistent AI Command Bar -->
+  <aside class="ai-command-bar" id="floatingCommandBar" aria-label="AI System Voice Command Bar">
+    <div class="command-bar-status">
+      <div class="pulse-beacon" id="commandBeacon"></div>
+      <span id="commandBarLabel">AI Commander Active</span>
+    </div>
+    <div class="command-bar-actions">
+      <button class="bar-pill-btn" id="barMicBtn" title="Toggle Voice Recognition">&#x1F399;&#xFE0F; Voice Mic</button>
+      <button class="bar-pill-btn" id="barPlayMusicBtn" title="Play Synthesizer Audio">&#x25B6;&#xFE0F; Music</button>
+      <button class="bar-pill-btn" id="barGoShopBtn" title="Navigate to Electronics Shopping">&#x1F6D2; Shop</button>
+      <button class="bar-pill-btn" id="barThemeBtn" title="Toggle Light or Dark Theme">&#x25D1; Theme</button>
+    </div>
+  </aside>
+
+  <!-- SECTION 2: Hero (#home) -->
+  <section class="section hero-section" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-supertag">
+            <span style="color:var(--emerald-accent);">&#x25CF;</span>
+            <span>CS 125 Central AI Control Hub &bull; Caldwell University</span>
+          </div>
+
+          <h1 class="hero-title">
+            AI-Controlled<br>
+            <span class="gradient-text">Smart Website</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Welcome to Maya Manzi CS 125 central AI control architecture. This smart website integrates browser-native speech recognition, autonomous agent routing, interactive operating system analysis, Web Audio synthesis, and an original AI tutoring platform concept called EduMind AI.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn-primary" id="heroTryVoiceBtn">
+              <span>&#x1F399;&#xFE0F;</span>
+              <span>Try Voice Control</span>
+            </button>
+            <button class="btn-secondary" id="heroExploreIdeaBtn">
+              <span>&#x1F4A1;</span>
+              <span>Explore Idea</span>
+            </button>
+            <button class="btn-accent" id="heroShopNowBtn">
+              <span>&#x1F6D2;</span>
+              <span>Shop Now</span>
+            </button>
+          </div>
+
+          <div class="hero-stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">7</div>
+              <div class="stat-label">AI Agents</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">Voice</div>
+              <div class="stat-label">Voice Commands</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">Smart</div>
+              <div class="stat-label">Smart Shopping</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">OS</div>
+              <div class="stat-label">OS Recommender</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--blue-glow);font-weight:700;">
+            Central Agent Controller
+          </div>
+
+          <div class="orb-container">
+            <div class="orb-outer-ring"></div>
+            <div class="orb-core" id="heroOrbCore">&#x1F916;</div>
+          </div>
+
+          <div class="live-wave-visualizer" id="heroWaveVisualizer">
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+            <div class="live-wave-bar"></div>
+          </div>
+
+          <div class="hero-visual-caption" id="heroVisualStatus">
+            Ready for voice or typed natural language commands
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Original Website Idea (#idea) -->
+  <section class="section section-alt" id="idea">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F4A1; Original Website Concept</span>
+        <h2 class="sec-title">EduMind AI &bull; <span class="gradient-text">Intelligent Voice Tutoring</span></h2>
+        <p class="sec-desc">
+          EduMind AI is an intelligent voice-driven tutoring system engineered to adapt lessons in real time based on each student performance, learning pace, and preferred learning style.
+        </p>
+      </div>
+
+      <!-- Overview and Problem Banner -->
+      <div class="idea-overview-banner">
+        <h3 style="font-size:1.45rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px;">
+          <span>&#x1F393;</span>
+          <span>What is EduMind AI?</span>
+        </h3>
+        <p style="font-size:1.05rem;line-height:1.75;color:var(--text-muted);margin-bottom:20px;">
+          EduMind AI is an AI-powered tutoring platform that adapts lessons in real time based on each student performance, learning pace, and preferred learning style. Instead of relying on rigid, pre-recorded lectures, EduMind AI functions as a tireless, adaptive personal mentor available 24/7 through spoken dialogue and responsive visual aids.
+        </p>
+
+        <div class="idea-grid-2col">
+          <div class="idea-info-box">
+            <h3>&#x26A0;&#xFE0F; The Problem It Solves</h3>
+            <p>
+              Traditional tutoring is expensive and rigid. Many students cannot access personalised help at the right moment. Human private tutors often cost upwards of $60 to $120 per hour, scheduling remains inflexible, and classroom teachers with thirty or more students lack the bandwidth to scaffold each individual learner in real time.
+            </p>
+          </div>
+
+          <div class="idea-info-box">
+            <h3>&#x1F465; Who Benefits?</h3>
+            <p>
+              K-12 students, college freshmen, working adults returning to education, teachers who need automated progress tracking. From high school students mastering algebra to undergraduate computer science students grappling with recursion, EduMind AI bridges instructional gaps with patience and continuous formative feedback.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 AI Agents Multi-Agent Architecture -->
+      <h3 class="agents-section-title">&#x1F916; Multi-Agent Intelligence Architecture (5 Specialized Agents)</h3>
+      <div class="agents-grid">
+        <div class="agent-card">
+          <div class="agent-badge-num">01</div>
+          <div class="agent-icon">&#x1F4DD;</div>
+          <h4>Assessment Agent</h4>
+          <p>
+            Evaluates student knowledge in real time through diagnostic questioning, identifying foundational misconceptions before moving forward.
+          </p>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-badge-num">02</div>
+          <div class="agent-icon">&#x1F5FA;&#xFE0F;</div>
+          <h4>Curriculum Agent</h4>
+          <p>
+            Dynamically selects the next lesson and scaffolds challenge levels according to the zone of proximal development for the student.
+          </p>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-badge-num">03</div>
+          <div class="agent-icon">&#x1F4AC;</div>
+          <h4>Explanation Agent</h4>
+          <p>
+            Generates clear, multimodal explanations and fresh analogies tailored specifically to the learning modality of the student.
+          </p>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-badge-num">04</div>
+          <div class="agent-icon">&#x2B50;</div>
+          <h4>Motivation Agent</h4>
+          <p>
+            Delivers positive reinforcement, gamified streaks, and micro-encouragements to sustain deep engagement and build academic confidence.
+          </p>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-badge-num">05</div>
+          <div class="agent-icon">&#x1F4CA;</div>
+          <h4>Progress Agent</h4>
+          <p>
+            Synthesizes learning analytics into clear mastery summaries and automated diagnostic reports for teachers and parents.
+          </p>
+        </div>
+      </div>
+
+      <!-- What Makes It Different vs Khan Academy -->
+      <div class="diff-container">
+        <h3 class="diff-title">&#x2728; What Makes EduMind AI Different</h3>
+        <div class="diff-statement">
+          &ldquo;Unlike Khan Academy which uses fixed videos, EduMind AI generates fresh explanations tailored to this exact student at this exact moment.&rdquo;
+        </div>
+
+        <div class="comparison-table-wrapper">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Feature Comparison</th>
+                <th>Traditional Online Learning (Khan Academy)</th>
+                <th>EduMind AI Adaptive System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Instructional Delivery</strong></td>
+                <td>Static pre-recorded videos and fixed articles</td>
+                <td>Dynamic generative voice and interactive visual canvas</td>
+              </tr>
+              <tr>
+                <td><strong>Misconception Handling</strong></td>
+                <td>Re-watch identical video clip repeatedly</td>
+                <td>Socratic dialogue generating novel analogies on demand</td>
+              </tr>
+              <tr>
+                <td><strong>Pacing &amp; Sequencing</strong></td>
+                <td>Linear pre-set syllabus tracks</td>
+                <td>Autonomous Curriculum Agent re-routing topics instantly</td>
+              </tr>
+              <tr>
+                <td><strong>Input Modalities</strong></td>
+                <td>Mouse clicks and keyboard multiple-choice forms</td>
+                <td>Hands-free conversational speech, stylus pen, and visual input</td>
+              </tr>
+              <tr>
+                <td><strong>Feedback Speed</strong></td>
+                <td>Delayed score results on quiz submission</td>
+                <td>Continuous millisecond-level formative feedback</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 Feature Cards -->
+      <div class="sec-header" style="margin-top:60px;margin-bottom:30px;">
+        <h3 style="font-size:1.6rem;color:#fff;">Core Platform Capabilities</h3>
+        <p style="color:var(--text-muted);font-size:0.95rem;">Key engineering innovations that power the EduMind AI ecosystem</p>
+      </div>
+
+      <div class="features-grid-6">
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F399;&#xFE0F;</div>
+          <h4>Voice-First Interaction</h4>
+          <p>Natural conversation engine allowing learners to speak mathematical questions and receive spoken explanations without screen friction.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F9E0;</div>
+          <h4>Adaptive Cognitive Load</h4>
+          <p>Algorithmic monitoring of response latency and vocal hesitation to modulate lesson difficulty and prevent learner frustration.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F4A1;</div>
+          <h4>Analogical Reasoning</h4>
+          <p>Maps abstract technical concepts onto real-world interests of the learner, such as explaining computer algorithms through sports tactics.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F3C6;</div>
+          <h4>Adaptive Gamification</h4>
+          <p>Intelligent reward scheduling that recognizes perseverance and conceptual breakthroughs rather than mere speed or rote memorization.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F4CA;</div>
+          <h4>Educator Portal</h4>
+          <p>Automated dashboards summarizing class mastery trends, common misconceptions, and suggested interventions for classroom teachers.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-box-icon">&#x1F310;</div>
+          <h4>Multilingual &amp; Accessible</h4>
+          <p>High-fidelity real-time voice translation across 40+ languages and screen-reader accessibility for students with visual impairments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4: OS Comparison (#os) -->
+  <section class="section" id="os">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F4BB; Operating Systems Guide</span>
+        <h2 class="sec-title">OS Architecture &bull; <span class="gradient-text">Interactive Comparison</span></h2>
+        <p class="sec-desc">
+          Compare the core architectural trade-offs, security models, software ecosystems, and gaming capabilities of Windows, macOS, and Linux. Use the intelligent recommendation engine below to match an OS to your specific academic and technical needs.
+        </p>
+      </div>
+
+      <!-- 3 OS Cards Grid -->
+      <div class="os-cards-grid">
+        <!-- Windows Card -->
+        <div class="os-card" id="cardWin">
+          <div class="os-card-header">
+            <div class="os-icon">&#x1FA9F;</div>
+            <div>
+              <h3>Windows 11</h3>
+              <span style="font-size:0.75rem;color:var(--blue-glow);font-family:var(--font-mono);">Microsoft NT Kernel</span>
+            </div>
+          </div>
+          <p class="os-desc">
+            The world standard for consumer computing and gaming. Broadest hardware compatibility with universal commercial software support.
+          </p>
+
+          <div class="os-scores-list">
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Security</span><span class="score-val">6 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Usability</span><span class="score-val">8 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Cost (reversed)</span><span class="score-val">4 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:40%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Software Ecosystem</span><span class="score-val">9 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Customization</span><span class="score-val">6 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Gaming Performance</span><span class="score-val">10 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- macOS Card -->
+        <div class="os-card" id="cardMac">
+          <div class="os-card-header">
+            <div class="os-icon">&#x1F34E;</div>
+            <div>
+              <h3>macOS Sonoma</h3>
+              <span style="font-size:0.75rem;color:var(--blue-glow);font-family:var(--font-mono);">Darwin / XNU Unix Kernel</span>
+            </div>
+          </div>
+          <p class="os-desc">
+            Apple certified Unix environment with elite creative workflow optimization, energy efficiency, and tightly integrated hardware ecosystem.
+          </p>
+
+          <div class="os-scores-list">
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Security</span><span class="score-val">8 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Usability</span><span class="score-val">9 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Cost (reversed)</span><span class="score-val">3 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:30%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Software Ecosystem</span><span class="score-val">8 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Customization</span><span class="score-val">5 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Gaming Performance</span><span class="score-val">4 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:40%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linux Card -->
+        <div class="os-card" id="cardLin">
+          <div class="os-card-header">
+            <div class="os-icon">&#x1F427;</div>
+            <div>
+              <h3>Linux (Ubuntu/Debian)</h3>
+              <span style="font-size:0.75rem;color:var(--blue-glow);font-family:var(--font-mono);">Open-Source Monolithic Kernel</span>
+            </div>
+          </div>
+          <p class="os-desc">
+            Uncompromising privacy, maximum customizability, and the backbone of internet servers, cloud infrastructure, and cybersecurity analysis.
+          </p>
+
+          <div class="os-scores-list">
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Security</span><span class="score-val">10 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Usability</span><span class="score-val">5 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Cost (reversed)</span><span class="score-val">10 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Software Ecosystem</span><span class="score-val">6 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Customization</span><span class="score-val">10 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+            </div>
+            <div class="score-row">
+              <div class="score-row-meta"><span class="score-label">Gaming Performance</span><span class="score-val">5 / 10</span></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Table -->
+      <div class="diff-container" style="margin-bottom:30px;">
+        <h3 style="font-size:1.25rem;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+          <span>&#x1F4CA;</span>
+          <span>Comprehensive Operating System Matrix</span>
+        </h3>
+        <div class="comparison-table-wrapper">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Evaluation Category</th>
+                <th>Windows 11</th>
+                <th>macOS Sonoma</th>
+                <th>Linux (Ubuntu / Fedora)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Security Architecture</strong></td>
+                <td>Score: 6/10 &bull; Defender &amp; TPM 2.0; primary target of malware</td>
+                <td>Score: 8/10 &bull; Gatekeeper, sandboxing, Unix permissions</td>
+                <td>Score: 10/10 &bull; Granular root privilege, minimal malware vectors</td>
+              </tr>
+              <tr>
+                <td><strong>Ease of Use (Usability)</strong></td>
+                <td>Score: 8/10 &bull; Familiar graphical interface across global users</td>
+                <td>Score: 9/10 &bull; Consistent human interface guidelines and elegance</td>
+                <td>Score: 5/10 &bull; Steep terminal learning curve for beginners</td>
+              </tr>
+              <tr>
+                <td><strong>Cost Affordability (Reversed)</strong></td>
+                <td>Score: 4/10 &bull; OEM licenses bundled; retail copy costs $139+</td>
+                <td>Score: 3/10 &bull; OS free with purchase of premium Apple hardware</td>
+                <td>Score: 10/10 &bull; 100% Free and open source software (FOSS)</td>
+              </tr>
+              <tr>
+                <td><strong>Software Availability</strong></td>
+                <td>Score: 9/10 &bull; Maximum commercial software and legacy support</td>
+                <td>Score: 8/10 &bull; Premier creative tools (Final Cut, Logic, Adobe)</td>
+                <td>Score: 6/10 &bull; Vast open-source repository; lacks native Adobe</td>
+              </tr>
+              <tr>
+                <td><strong>Customization &amp; Control</strong></td>
+                <td>Score: 6/10 &bull; Settings and registry; telemetry remains active</td>
+                <td>Score: 5/10 &bull; Curated walled garden with strict defaults</td>
+                <td>Score: 10/10 &bull; Complete kernel, desktop environment, and package control</td>
+              </tr>
+              <tr>
+                <td><strong>Gaming Performance</strong></td>
+                <td>Score: 10/10 &bull; DirectX 12 Ultimate, universal anti-cheat, GPU drivers</td>
+                <td>Score: 4/10 &bull; Metal 3 and Game Porting Toolkit; limited catalog</td>
+                <td>Score: 5/10 &bull; Valve Proton expanding library; anti-cheat hurdles</td>
+              </tr>
+              <tr>
+                <td><strong>Terminal Environment</strong></td>
+                <td>PowerShell and Windows Subsystem for Linux (WSL2)</td>
+                <td>Zsh Unix Shell native POSIX environment</td>
+                <td>Bash, Zsh, Fish native GNU/Linux command line</td>
+              </tr>
+              <tr>
+                <td><strong>Target Audience</strong></td>
+                <td>Gamers, business enterprise, general consumer population</td>
+                <td>Designers, video editors, iOS mobile developers, executives</td>
+                <td>Programmers, system administrators, security analysts, privacy advocates</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recommendation Engine Section -->
+      <div class="recommender-panel">
+        <h3>&#x1F9ED; Intelligent OS Recommendation Engine</h3>
+        <p>
+          Select your primary computing requirements and workloads below. The recommendation algorithm evaluates category weights and highlights the ideal operating system for your profile.
+        </p>
+
+        <div class="needs-checkbox-grid">
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needGaming">
+            <span>&#x1F3AE; High Performance Gaming</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needProgramming">
+            <span>&#x1F4BB; Software Development &amp; Coding</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needSchool">
+            <span>&#x1F393; College &amp; Academic Productivity</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needDesign">
+            <span>&#x1F3A8; Graphic Design &amp; Video Editing</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needServer">
+            <span>&#x2601;&#xFE0F; Server Hosting &amp; DevOps</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needBudget">
+            <span>&#x1F4B0; Budget-Friendly &amp; Low Cost</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needBeginner">
+            <span>&#x1F476; Beginner Friendly &amp; Ease of Use</span>
+          </label>
+          <label class="need-checkbox-label">
+            <input type="checkbox" id="needPrivacy">
+            <span>&#x1F512; Maximum Privacy &amp; Security</span>
+          </label>
+        </div>
+
+        <div class="recommender-actions">
+          <button class="btn-primary" id="btnRecommendOS">
+            <span>&#x2728;</span>
+            <span>Recommend Best OS</span>
+          </button>
+          <button class="btn-secondary" id="btnResetOS">
+            <span>&#x21BB;</span>
+            <span>Reset Selection</span>
+          </button>
+        </div>
+
+        <div class="recommendation-result-box" id="osRecommendationResult">
+          <!-- Filled programmatically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: AI Command Chatbot (#chatbot) - THE CONTROLLER -->
+  <section class="section section-alt" id="chatbot">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F916; Central Autonomous Controller</span>
+        <h2 class="sec-title">Voice &amp; Text &bull; <span class="gradient-text">Website Commander</span></h2>
+        <p class="sec-desc">
+          This intelligent chatbot controls the entire website. Speak through your microphone or type commands to trigger real-time actions, navigate sections, change background themes, control media, search electronics, and execute e-commerce actions.
+        </p>
+      </div>
+
+      <div class="chatbot-container">
+        <!-- Chatbot Top Bar -->
+        <div class="chatbot-header">
+          <div class="chat-header-left">
+            <div class="bot-avatar-icon">&#x1F916;</div>
+            <div class="bot-title-text">
+              <h3>System Controller Agent</h3>
+              <div class="bot-status-pill">
+                <span>&#x25CF;</span>
+                <span id="controllerStatusText">Listening Engine Ready &bull; Web Speech API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-listening-indicator" id="chatListeningBadge">
+            <span class="pulse-beacon" style="background:var(--rose-accent);box-shadow:0 0 10px var(--rose-accent);"></span>
+            <span>Listening to voice...</span>
+          </div>
+        </div>
+
+        <!-- Chat Stream Window -->
+        <div class="chat-stream-box" id="chatStreamBox">
+          <div class="chat-bubble chat-bubble-bot">
+            <strong>System Controller Agent:</strong><br>
+            Hello! I am your AI Central Controller for Maya Manzi CS 125 portfolio. I have direct control over this page. You can speak to me or type instructions. Try saying: <em>&ldquo;Play music&rdquo;</em>, <em>&ldquo;Go to Shopping&rdquo;</em>, <em>&ldquo;Find keyboard&rdquo;</em>, <em>&ldquo;Dark mode&rdquo;</em>, or <em>&ldquo;Explain the idea&rdquo;</em>.
+          </div>
+        </div>
+
+        <!-- Real-time Speech Transcript Preview Bar -->
+        <div class="transcript-preview-bar">
+          <div><span style="color:var(--blue-glow);font-weight:700;">LIVE SPEECH:</span> <span id="liveTranscriptDisplay">Microphone standby &bull; click mic to speak</span></div>
+          <div id="lastActionLabel" style="color:var(--emerald-accent);">Action: Idle</div>
+        </div>
+
+        <!-- 8 Quick Command Chips -->
+        <div class="quick-chips-wrapper">
+          <span class="chips-label">&#x26A1; Quick Commands:</span>
+          <button class="cmd-chip" id="chipPlayMusic">&#x25B6;&#xFE0F; Play music</button>
+          <button class="cmd-chip" id="chipGoShopping">&#x1F6D2; Go to Shopping</button>
+          <button class="cmd-chip" id="chipFindKeyboard">&#x1F50D; Find keyboard</button>
+          <button class="cmd-chip" id="chipDarkMode">&#x1F319; Dark mode</button>
+          <button class="cmd-chip" id="chipPlayMovie">&#x1F3AC; Play the movie</button>
+          <button class="cmd-chip" id="chipAddFirstItem">&#x2795; Add first item to cart</button>
+          <button class="cmd-chip" id="chipViewCart">&#x1F6D2; View my cart</button>
+          <button class="cmd-chip" id="chipExplainIdea">&#x1F4A1; Explain the idea</button>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="chatbot-input-bar">
+          <input type="text" class="chat-input" id="chatTextInput" placeholder="Type a command or click the mic (e.g., 'play music', 'find ssd', 'dark mode')...">
+          <button class="mic-toggle-btn" id="chatMicBtn" title="Activate Voice Recognition" aria-label="Microphone Voice Control">
+            &#x1F399;&#xFE0F;
+          </button>
+          <button class="chat-send-btn" id="chatSendBtn">
+            <span>Send</span>
+            <span>&#x27A4;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 6: Voice-Controlled Shopping (#shopping) -->
+  <section class="section" id="shopping">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F6D2; Voice E-Commerce</span>
+        <h2 class="sec-title">Smart Electronics &bull; <span class="gradient-text">Voice-Controlled Catalog</span></h2>
+        <p class="sec-desc">
+          Browse premium computing accessories and computer hardware. Speak natural commands like <em>&ldquo;Find keyboard&rdquo;</em>, <em>&ldquo;Add first item to cart&rdquo;</em>, or <em>&ldquo;View my cart&rdquo;</em> to automate your shopping cart.
+        </p>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="shop-controls-bar">
+        <div class="shop-search-box">
+          <span style="color:var(--text-dim);font-size:1.1rem;">&#x1F50D;</span>
+          <input type="text" class="shop-search-input" id="shopSearchInput" placeholder="Filter by product name, category...">
+          <button id="shopSearchClearBtn" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:0.9rem;" title="Clear Search">&#x2715;</button>
+        </div>
+
+        <div class="filter-chips-group" id="filterChipsGroup">
+          <button class="filter-btn active" data-category="All" id="filterBtnAll">All</button>
+          <button class="filter-btn" data-category="Keyboards" id="filterBtnKeyboards">Keyboards</button>
+          <button class="filter-btn" data-category="Mice" id="filterBtnMice">Mice</button>
+          <button class="filter-btn" data-category="Monitors" id="filterBtnMonitors">Monitors</button>
+          <button class="filter-btn" data-category="Audio" id="filterBtnAudio">Audio</button>
+          <button class="filter-btn" data-category="Storage" id="filterBtnStorage">Storage</button>
+          <button class="filter-btn" data-category="Accessories" id="filterBtnAccessories">Accessories</button>
+        </div>
+      </div>
+
+      <!-- Main Shop Layout Grid: Products + Cart -->
+      <div class="shop-layout-grid">
+        <!-- Products Grid Container -->
+        <div class="products-grid" id="productGrid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Sticky Shopping Cart Side Panel -->
+        <aside class="cart-panel" id="cartSection" aria-label="Shopping Cart Drawer">
+          <div class="cart-header">
+            <h3>
+              <span>&#x1F6D2;</span>
+              <span>Your Cart</span>
+            </h3>
+            <span class="cart-count-badge" id="cartCountBadge">0 items</span>
+          </div>
+
+          <div class="cart-items-container" id="cartItemsList">
+            <div class="cart-empty-text" id="cartEmptyPlaceholder">
+              Your cart is empty.<br>
+              Say <em>&ldquo;Add first item to cart&rdquo;</em> or click Add to Cart on any product.
+            </div>
+          </div>
+
+          <div class="cart-totals-section">
+            <div class="cart-total-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotalVal">$0.00</span>
+            </div>
+            <div class="cart-total-row">
+              <span>Estimated Tax (7%)</span>
+              <span id="cartTaxVal">$0.00</span>
+            </div>
+            <div class="cart-total-row">
+              <span>Standard Shipping</span>
+              <span id="cartShippingVal">Free</span>
+            </div>
+            <div class="cart-total-row grand-total">
+              <span>Total</span>
+              <span class="cart-grand-val" id="cartTotalVal">$0.00</span>
+            </div>
+          </div>
+
+          <div class="cart-actions-group">
+            <button class="btn-checkout" id="btnCheckout">Proceed to Checkout &#x27A4;</button>
+            <button class="btn-clear-cart" id="btnClearCart">Clear Shopping Cart</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: Voice Music Player (#music) -->
+  <section class="section section-alt" id="music">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F3B5; Web Audio Synthesis</span>
+        <h2 class="sec-title">Synthesized Audio &bull; <span class="gradient-text">Voice Music Player</span></h2>
+        <p class="sec-desc">
+          High-performance procedural audio synthesizer powered entirely by the browser Web Audio API oscillator architecture. Controlled by voice commands or interactive buttons.
+        </p>
+      </div>
+
+      <div class="music-player-grid">
+        <!-- Main Player Deck -->
+        <div class="music-deck-card">
+          <div class="album-art-box">
+            <div class="album-vinyl-icon" id="vinylIcon">&#x1F4BF;</div>
+            <canvas class="canvas-visualizer" id="audioVisualizerCanvas"></canvas>
+          </div>
+
+          <div class="music-track-meta">
+            <div class="current-track-title" id="currentTrackTitle">Cyber Drift</div>
+            <div class="current-track-artist" id="currentTrackArtist">Maya Manzi AI Audio Lab &bull; Track 1</div>
+          </div>
+
+          <!-- Progress Bar & Scrubbing -->
+          <div class="music-progress-wrapper">
+            <div class="music-progress-bar" id="musicProgressBar">
+              <div class="music-progress-fill" id="musicProgressFill"></div>
+            </div>
+            <div class="music-time-stamps">
+              <span id="currentTimeDisplay">0:00</span>
+              <span id="totalTimeDisplay">1:30</span>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="player-main-ctrls">
+            <button class="ctrl-btn" id="musicPrevBtn" title="Previous Track" aria-label="Previous Track">&#x23EE;&#xFE0F;</button>
+            <button class="ctrl-btn ctrl-btn-play" id="musicPlayBtn" title="Play or Pause Track" aria-label="Play Track">&#x25B6;&#xFE0F;</button>
+            <button class="ctrl-btn" id="musicNextBtn" title="Next Track" aria-label="Next Track">&#x23ED;&#xFE0F;</button>
+          </div>
+
+          <!-- Volume Controls -->
+          <div class="volume-slider-group">
+            <span style="font-size:0.9rem;color:var(--text-dim);" id="volumeIcon">&#x1F50A;</span>
+            <input type="range" class="volume-slider" id="musicVolumeSlider" min="0" max="100" value="80" title="Adjust Volume">
+            <span id="volumeLevelText" style="font-size:0.75rem;font-family:var(--font-mono);color:var(--blue-glow);min-width:30px;">80%</span>
+          </div>
+
+          <div class="synth-notice">
+            &#x2139;&#xFE0F; Press Play to start - browser requires user interaction for audio synthesis.
+          </div>
+        </div>
+
+        <!-- Playlist & Synthesizer Info -->
+        <div class="playlist-card">
+          <h3>
+            <span>&#x1F4FB;</span>
+            <span>Synthesizer Audio Tracks</span>
+          </h3>
+
+          <div class="tracks-list-group">
+            <div class="track-row active" id="trackRow0">
+              <div class="track-row-left">
+                <span class="track-num-badge">01</span>
+                <div class="track-info-cell">
+                  <h4>Cyber Drift</h4>
+                  <span>Synthwave &bull; Notes: [220, 262, 294, 330, 392, 440] Hz</span>
+                </div>
+              </div>
+              <span class="track-duration-pill">1:30</span>
+            </div>
+
+            <div class="track-row" id="trackRow1">
+              <div class="track-row-left">
+                <span class="track-num-badge">02</span>
+                <div class="track-info-cell">
+                  <h4>Neural Pulse</h4>
+                  <span>Modal Ambient &bull; Notes: [196, 220, 262, 294, 370, 392] Hz</span>
+                </div>
+              </div>
+              <span class="track-duration-pill">1:40</span>
+            </div>
+
+            <div class="track-row" id="trackRow2">
+              <div class="track-row-left">
+                <span class="track-num-badge">03</span>
+                <div class="track-info-cell">
+                  <h4>Digital Rain</h4>
+                  <span>Cyber Arpeggio &bull; Notes: [261, 311, 349, 392, 466, 523] Hz</span>
+                </div>
+              </div>
+              <span class="track-duration-pill">1:20</span>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:16px;background:rgba(17,34,64,0.4);border:1px solid var(--border-subtle);border-radius:var(--radius-md);font-size:0.84rem;color:var(--text-muted);line-height:1.6;">
+            <strong style="color:var(--blue-glow);">Voice Control Voice Prompts:</strong><br>
+            Say <em>&ldquo;Play music&rdquo;</em>, <em>&ldquo;Start music&rdquo;</em>, <em>&ldquo;Pause music&rdquo;</em>, or <em>&ldquo;Stop music&rdquo;</em> from any point on this website to activate hands-free soundtrack playback.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Voice Movie Player (#movie) -->
+  <section class="section" id="movie">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F3AC; Video Intelligence</span>
+        <h2 class="sec-title">Voice-Controlled &bull; <span class="gradient-text">Movie &amp; Tech Player</span></h2>
+        <p class="sec-desc">
+          Watch foundational computer science lectures with hands-free video control. Use voice commands like <em>&ldquo;Play the movie&rdquo;</em> or <em>&ldquo;Pause the movie&rdquo;</em> to govern media playback via the YouTube IFrame API.
+        </p>
+      </div>
+
+      <div class="movie-player-wrapper">
+        <!-- Video Switcher Tabs -->
+        <div class="video-switcher-tabs">
+          <button class="tab-btn active" id="tabVideoStorage">
+            &#x1F4BE; How Data Storage Works (Branch Education)
+          </button>
+          <button class="tab-btn" id="tabVideoNetworking">
+            &#x1F310; How Computer Networks &amp; the Internet Work
+          </button>
+        </div>
+
+        <!-- Video Player Iframe Frame -->
+        <div class="iframe-video-container" id="movieIframeContainer">
+          <iframe id="youtubeIframe" src="https://www.youtube-nocookie.com/embed/QSrg3MhDs-M?enablejsapi=1&origin=https://localhost" title="How Data Storage Works - Branch Education" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Voice Instructions Badge and Fallback Controls -->
+        <div class="movie-instructions-badge">
+          <div class="voice-command-hint">
+            <span>&#x1F399;&#xFE0F;</span>
+            <span>Say <em>&ldquo;Play the movie&rdquo;</em> or <em>&ldquo;Pause the movie&rdquo;</em> to control playback</span>
+          </div>
+
+          <div class="movie-manual-ctrls">
+            <button class="bar-pill-btn" id="movieManualPlayBtn">&#x25B6;&#xFE0F; Play Video</button>
+            <button class="bar-pill-btn" id="movieManualPauseBtn">&#x23F8;&#xFE0F; Pause Video</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 9: Assignments Overview (#assignments) -->
+  <section class="section section-alt" id="assignments">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F4DD; Coursework Milestones</span>
+        <h2 class="sec-title">CS 125 &bull; <span class="gradient-text">Assignments Overview</span></h2>
+        <p class="sec-desc">
+          Four foundational assignments completed during Maya Manzi CS 125 coursework at Caldwell University. Click &ldquo;Explain Assignment&rdquo; on any card to have the AI Controller deliver a personalized spoken explanation.
+        </p>
+      </div>
+
+      <div class="assignments-grid">
+        <!-- Assignment 1 -->
+        <div class="assignment-card">
+          <div class="asg-meta-header">
+            <span class="asg-num-badge">Assignment 01</span>
+            <span style="font-size:0.75rem;color:var(--text-dim);">Milestone 1</span>
+          </div>
+          <div class="asg-icon-large">&#x1F310;</div>
+          <h3>Internet Technologies</h3>
+          <p>
+            Comprehensive analysis of web protocols, client-server architectures, DNS resolution, hyperlinks, multimedia assets, and modern responsive browser rendering engines.
+          </p>
+          <div class="asg-tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">HTTP/HTTPS</span>
+            <span class="tech-tag">DNS</span>
+            <span class="tech-tag">TCP/IP</span>
+          </div>
+          <div class="asg-btn-group">
+            <button class="btn-asg-explain" id="btnExplainAsg1">&#x1F4AC; Explain</button>
+            <a href="index.html#internet" class="btn-asg-link">&#x2197;&#xFE0F; View</a>
+          </div>
+        </div>
+
+        <!-- Assignment 2 -->
+        <div class="assignment-card">
+          <div class="asg-meta-header">
+            <span class="asg-num-badge">Assignment 02</span>
+            <span style="font-size:0.75rem;color:var(--text-dim);">Milestone 2</span>
+          </div>
+          <div class="asg-icon-large">&#x1F916;</div>
+          <h3>AI Chatbot</h3>
+          <p>
+            Algorithmic conversational agent built with pattern matching, intent classification, and 50+ knowledge domains covering CS 125, cybersecurity, and digital ethics.
+          </p>
+          <div class="asg-tech-tags">
+            <span class="tech-tag">Pattern Matching</span>
+            <span class="tech-tag">NLP</span>
+            <span class="tech-tag">Regex</span>
+            <span class="tech-tag">State Machine</span>
+          </div>
+          <div class="asg-btn-group">
+            <button class="btn-asg-explain" id="btnExplainAsg2">&#x1F4AC; Explain</button>
+            <a href="index.html#ai" class="btn-asg-link">&#x2197;&#xFE0F; View</a>
+          </div>
+        </div>
+
+        <!-- Assignment 3 -->
+        <div class="assignment-card">
+          <div class="asg-meta-header">
+            <span class="asg-num-badge">Assignment 03</span>
+            <span style="font-size:0.75rem;color:var(--text-dim);">Milestone 3</span>
+          </div>
+          <div class="asg-icon-large">&#x1F9D1;&#x200D;&#x1F4BB;</div>
+          <h3>AI Digital Person</h3>
+          <p>
+            Next-generation interactive persona featuring photo avatar upload, speech synthesis vocalization, dynamic personality scripts, and ethical digital citizenship guidelines.
+          </p>
+          <div class="asg-tech-tags">
+            <span class="tech-tag">Web Speech</span>
+            <span class="tech-tag">Avatars</span>
+            <span class="tech-tag">Digital Ethics</span>
+            <span class="tech-tag">TTS</span>
+          </div>
+          <div class="asg-btn-group">
+            <button class="btn-asg-explain" id="btnExplainAsg3">&#x1F4AC; Explain</button>
+            <a href="digital-citizen.html" class="btn-asg-link">&#x2197;&#xFE0F; View</a>
+          </div>
+        </div>
+
+        <!-- Assignment 4 -->
+        <div class="assignment-card">
+          <div class="asg-meta-header">
+            <span class="asg-num-badge">Assignment 04</span>
+            <span style="font-size:0.75rem;color:var(--text-dim);">Milestone 4</span>
+          </div>
+          <div class="asg-icon-large">&#x1F3AC;</div>
+          <h3>AI Movie</h3>
+          <p>
+            Four-scene cinematic prototype demonstrating autonomous multi-agent production pipelines, script generation, visual storyboard synthesis, and audio composition.
+          </p>
+          <div class="asg-tech-tags">
+            <span class="tech-tag">Multi-Agent</span>
+            <span class="tech-tag">Cinematics</span>
+            <span class="tech-tag">Prompt Pipelines</span>
+            <span class="tech-tag">Storyboards</span>
+          </div>
+          <div class="asg-btn-group">
+            <button class="btn-asg-explain" id="btnExplainAsg4">&#x1F4AC; Explain</button>
+            <a href="movie.html" class="btn-asg-link">&#x2197;&#xFE0F; View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: Voice Interaction Guide (#voice) -->
+  <section class="section" id="voice">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-badge">&#x1F399;&#xFE0F; User Speech Manual</span>
+        <h2 class="sec-title">Voice Interaction &bull; <span class="gradient-text">Command Guide</span></h2>
+        <p class="sec-desc">
+          Learn how the autonomous voice controller operates under the hood. Discover all voice command syntaxes, supported browser platforms, and accessible interaction options.
+        </p>
+      </div>
+
+      <div class="voice-guide-grid">
+        <!-- Architecture Explanation -->
+        <div class="voice-guide-box">
+          <h3>&#x2699;&#xFE0F; How Voice Control Works</h3>
+          <p>
+            The voice recognition system uses the browser <strong>Web Speech API</strong> (<code>SpeechRecognition</code> and <code>webkitSpeechRecognition</code>). Spoken audio is captured locally through your microphone and converted into text tokens in real time.
+          </p>
+          <p>
+            Our natural language controller parses your spoken phrase, identifies the core intent and parameters, and executes the target JavaScript controller method without requiring any page reload.
+          </p>
+
+          <div class="permission-status-card">
+            <div class="perm-indicator-wrap">
+              <div class="perm-dot" id="permStatusDot"></div>
+              <div>
+                <strong style="font-size:0.88rem;">Microphone Permission Status:</strong><br>
+                <span id="permStatusText" style="font-size:0.78rem;color:var(--text-dim);">Ready to test</span>
+              </div>
+            </div>
+            <button class="bar-pill-btn" id="btnTestMicPerm">Test Permission</button>
+          </div>
+        </div>
+
+        <!-- Browser Support & Accessibility -->
+        <div class="voice-guide-box">
+          <h3>&#x1F310; Compatibility &amp; Accessibility</h3>
+          <p>
+            <strong>Recommended Browsers:</strong> Google Chrome and Microsoft Edge provide optimal native Web Speech API recognition engines with millisecond-level responsiveness.
+          </p>
+          <p>
+            <strong>Accessible Alternatives:</strong> For users who cannot use voice or prefer silent browsing, every voice feature on this website is mirrored with keyboard shortcuts, quick chips, text input, and accessible button triggers.
+          </p>
+          <p style="font-size:0.84rem;color:var(--blue-glow);border-top:1px solid var(--border-subtle);padding-top:12px;margin-top:12px;">
+            &#x2714;&#xFE0F; Fully operable via screen readers, tab navigation, and touch interfaces.
+          </p>
+        </div>
+      </div>
+
+      <!-- Voice Commands Table -->
+      <div class="commands-table-wrapper">
+        <h3 style="font-size:1.25rem;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+          <span>&#x1F4DC;</span>
+          <span>Complete Voice Command Reference Table</span>
+        </h3>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Functional Category</th>
+              <th>Spoken Voice Phrase</th>
+              <th>System Action Triggered</th>
+              <th>Result Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Navigation</strong></td>
+              <td>&ldquo;Go to Shopping&rdquo; / &ldquo;Open shop&rdquo;</td>
+              <td><code>navigate(&quot;shopping&quot;)</code></td>
+              <td>Smooth scrolls viewport directly to electronic product catalog</td>
+            </tr>
+            <tr>
+              <td><strong>Navigation</strong></td>
+              <td>&ldquo;Go home&rdquo; / &ldquo;Homepage&rdquo;</td>
+              <td><code>navigate(&quot;home&quot;)</code></td>
+              <td>Smooth scrolls to top hero section</td>
+            </tr>
+            <tr>
+              <td><strong>Navigation</strong></td>
+              <td>&ldquo;Go to music&rdquo; / &ldquo;Show music&rdquo;</td>
+              <td><code>navigate(&quot;music&quot;)</code></td>
+              <td>Brings voice synthesizer music deck into view</td>
+            </tr>
+            <tr>
+              <td><strong>Audio Player</strong></td>
+              <td>&ldquo;Play music&rdquo; / &ldquo;Start music&rdquo;</td>
+              <td><code>playMusic()</code></td>
+              <td>Resumes Web Audio oscillator synthesizer and starts melody loop</td>
+            </tr>
+            <tr>
+              <td><strong>Audio Player</strong></td>
+              <td>&ldquo;Pause music&rdquo; / &ldquo;Stop music&rdquo;</td>
+              <td><code>pauseMusic()</code></td>
+              <td>Halts procedural synthesizer and resets vinyl spin animation</td>
+            </tr>
+            <tr>
+              <td><strong>Video Player</strong></td>
+              <td>&ldquo;Play movie&rdquo; / &ldquo;Play the movie&rdquo;</td>
+              <td><code>playMovie()</code></td>
+              <td>Navigates to movie player and engages YouTube video playback</td>
+            </tr>
+            <tr>
+              <td><strong>Video Player</strong></td>
+              <td>&ldquo;Pause movie&rdquo; / &ldquo;Stop movie&rdquo;</td>
+              <td><code>pauseMovie()</code></td>
+              <td>Pauses YouTube stream via IFrame API postMessage</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Colors</strong></td>
+              <td>&ldquo;Dark mode&rdquo;</td>
+              <td><code>changeToDark()</code></td>
+              <td>Switches root attributes and palette to high-contrast navy dark</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Colors</strong></td>
+              <td>&ldquo;Light mode&rdquo;</td>
+              <td><code>changeToLight()</code></td>
+              <td>Switches root attributes and palette to daylight clean theme</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Colors</strong></td>
+              <td>&ldquo;Change background to blue&rdquo;</td>
+              <td><code>changeBackground(&quot;#0a1628&quot;)</code></td>
+              <td>Applies deep navy blue wash to body background</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Colors</strong></td>
+              <td>&ldquo;Change background to red&rdquo;</td>
+              <td><code>changeBackground(&quot;#1a0a0a&quot;)</code></td>
+              <td>Applies dark crimson hue to page backdrop</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Colors</strong></td>
+              <td>&ldquo;Change background to green&rdquo;</td>
+              <td><code>changeBackground(&quot;#0a1a0a&quot;)</code></td>
+              <td>Applies dark emerald hue to page backdrop</td>
+            </tr>
+            <tr>
+              <td><strong>Shopping</strong></td>
+              <td>&ldquo;Find keyboard&rdquo; / &ldquo;Find ssd&rdquo;</td>
+              <td><code>searchProducts(query)</code></td>
+              <td>Filters catalog items to match query and scrolls to shop</td>
+            </tr>
+            <tr>
+              <td><strong>Shopping</strong></td>
+              <td>&ldquo;Add first item to cart&rdquo; / &ldquo;Add item 1&rdquo;</td>
+              <td><code>addToCart(1)</code></td>
+              <td>Appends product #1 to cart and updates order totals</td>
+            </tr>
+            <tr>
+              <td><strong>Shopping</strong></td>
+              <td>&ldquo;Add second item&rdquo; / &ldquo;Add third item&rdquo;</td>
+              <td><code>addToCart(n)</code></td>
+              <td>Appends product #2 or #3 to shopping cart state</td>
+            </tr>
+            <tr>
+              <td><strong>Shopping</strong></td>
+              <td>&ldquo;View cart&rdquo; / &ldquo;Show cart&rdquo;</td>
+              <td><code>viewCart()</code></td>
+              <td>Scrolls to cart sidebar and triggers glowing pulse animation</td>
+            </tr>
+            <tr>
+              <td><strong>Knowledge</strong></td>
+              <td>&ldquo;Explain the idea&rdquo;</td>
+              <td><code>navigate(&quot;idea&quot;)</code></td>
+              <td>Delivers conversational breakdown of EduMind AI concept</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Page</strong></td>
+              <td>&ldquo;Show networking&rdquo; / &ldquo;Show storage&rdquo;</td>
+              <td><code>window.location.href</code></td>
+              <td>Seamlessly redirects to companion technical guides</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING AI ASSISTANT BUTTON & MINI VOICE DRAWER -->
+  <button class="floating-assistant-btn pulsing" id="voiceFloatBtn" title="Open AI Voice Assistant" aria-label="Open Voice Assistant">
+    &#x1F399;&#xFE0F;
+  </button>
+
+  <div class="mini-voice-drawer" id="miniVoiceDrawer">
+    <div class="mini-drawer-header">
+      <h4>&#x1F916; AI Assistant Mini Hub</h4>
+      <button class="mini-drawer-close" id="miniDrawerCloseBtn">&#x2715;</button>
+    </div>
+
+    <div class="mini-transcript-box" id="miniTranscriptDisplay">
+      Standby &bull; Click mic or speak a command...
+    </div>
+
+    <div class="mini-drawer-actions">
+      <button class="mini-action-btn" id="miniBtnMic">&#x1F399;&#xFE0F; Voice Mic</button>
+      <button class="mini-action-btn" id="miniBtnPlayMusic">&#x25B6;&#xFE0F; Music</button>
+      <button class="mini-action-btn" id="miniBtnShop">&#x1F6D2; Shop</button>
+      <button class="mini-action-btn" id="miniBtnTheme">&#x25D1; Theme</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT DEMO MODAL DIALOG -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="modal-dialog-box">
+      <div style="font-size:3rem;margin-bottom:12px;">&#x1F389;</div>
+      <h3>Demo Checkout Initialized</h3>
+      <p>
+        Demo only - no real purchases will be made. Thank you for testing the Maya Manzi AI Voice-Controlled Shopping Controller for CS 125!
+      </p>
+      <button class="btn-primary" id="modalCloseBtn" style="width:100%;justify-content:center;">
+        Return to Portfolio
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Maya Manzi &bull; AI Control Hub</h4>
+          <p>
+            An autonomous web interface featuring voice intelligence, Web Audio procedural synthesis, interactive operating systems evaluation, and the EduMind AI tutoring paradigm.
+          </p>
+          <div style="margin-top:14px;color:var(--blue-glow);font-size:0.8rem;font-family:var(--font-mono);">
+            Computer Science 125 &bull; Caldwell University &bull; 2026
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Portfolio Navigation</h5>
+          <ul class="footer-links-list">
+            <li><a href="index.html">&#x2190; Main Portfolio</a></li>
+            <li><a href="storage.html">&#x1F4BE; Digital Storage Guide</a></li>
+            <li><a href="networking.html">&#x1F310; Networking Architecture</a></li>
+            <li><a href="digital-citizen.html">&#x1F9D1;&#x200D;&#x1F4BB; Digital Citizen</a></li>
+            <li><a href="movie.html">&#x1F3AC; AI Movie Prototype</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Core Voice Commands</h5>
+          <ul class="footer-links-list">
+            <li><a href="#chatbot">&ldquo;Play music&rdquo;</a></li>
+            <li><a href="#shopping">&ldquo;Go to Shopping&rdquo;</a></li>
+            <li><a href="#os">&ldquo;Compare OS&rdquo;</a></li>
+            <li><a href="#idea">&ldquo;Explain the idea&rdquo;</a></li>
+            <li><a href="#home">&ldquo;Dark mode&rdquo;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        Maya Manzi - CS 125 AI Portfolio - Caldwell University 2026 &bull; Designed and developed with vanilla web technologies and zero external dependencies.
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+
+// Central AI System Controller - Maya Manzi CS 125 Portfolio
+// Strict validation: ZERO single quotes or apostrophes in this entire script
+
+var currentTheme = "dark";
+var isListening = false;
+var recognition = null;
+var audioCtx = null;
+var isMusicPlaying = false;
+var currentTrackIndex = 0;
+var synthInterval = null;
+var currentNoteStep = 0;
+var masterVolume = 0.8;
+var visualizerAnimationId = null;
+var currentVideoId = "QSrg3MhDs-M";
+
+// 8 Products Catalog Data
+var productsData = [
+  {
+    id: 1,
+    name: "Logitech MX Keys Wireless Keyboard",
+    price: 119.99,
+    category: "Keyboards",
+    icon: "\u2328\uFE0F",
+    desc: "Advanced wireless illuminated keyboard designed for precision, comfort, and multi-device productivity."
+  },
+  {
+    id: 2,
+    name: "Razer DeathAdder V3 Gaming Mouse",
+    price: 89.99,
+    category: "Mice",
+    icon: "\uD83D\uDDB1\uFE0F",
+    desc: "Ultra-lightweight ergonomic esports gaming mouse equipped with 30K optical sensor and optical switches."
+  },
+  {
+    id: 3,
+    name: "Dell UltraSharp 27-inch 4K Monitor",
+    price: 449.99,
+    category: "Monitors",
+    icon: "\uD83D\uDDA5\uFE0F",
+    desc: "Brilliant 4K UHD USB-C Hub monitor delivering 98 percent DCI-P3 color gamut and IPS Black technology."
+  },
+  {
+    id: 4,
+    name: "Sony WH-1000XM5 Headphones",
+    price: 349.99,
+    category: "Audio",
+    icon: "\uD83C\uDFA7",
+    desc: "Industry-leading active noise canceling wireless headphones with Auto NC Optimizer and 30-hour battery life."
+  },
+  {
+    id: 5,
+    name: "SanDisk 1TB Portable SSD",
+    price: 89.99,
+    category: "Storage",
+    icon: "\uD83D\uDCBE",
+    desc: "High-speed portable solid state drive with up to 1050MB per second read speeds and drop protection."
+  },
+  {
+    id: 6,
+    name: "Anker USB-C Hub 10-in-1",
+    price: 55.99,
+    category: "Accessories",
+    icon: "\uD83D\uDD0C",
+    desc: "Comprehensive multiport adapter featuring 4K HDMI, Gigabit Ethernet, 100W Power Delivery, and SD card reader."
+  },
+  {
+    id: 7,
+    name: "Blue Yeti Nano USB Microphone",
+    price: 79.99,
+    category: "Audio",
+    icon: "\uD83C\uDFA4",
+    desc: "Broadcast-quality premium USB condenser microphone with multiple pickup patterns for streaming and podcasting."
+  },
+  {
+    id: 8,
+    name: "iPad Magic Keyboard",
+    price: 299.99,
+    category: "Keyboards",
+    icon: "\u2328\uFE0F",
+    desc: "Floating cantilever design keyboard with integrated trackpad, backlit keys, and pass-through USB-C charging."
+  }
+];
+
+var displayedProducts = productsData.slice(0);
+var cartItems = [];
+
+// 3 Synthesizer Audio Tracks Data
+var tracksData = [
+  {
+    title: "Cyber Drift",
+    artist: "Maya Manzi AI Audio Lab",
+    duration: 90,
+    tempo: 0.65,
+    notes: [220, 262, 294, 330, 392, 440]
+  },
+  {
+    title: "Neural Pulse",
+    artist: "Maya Manzi AI Audio Lab",
+    duration: 100,
+    tempo: 0.8,
+    notes: [196, 220, 262, 294, 370, 392]
+  },
+  {
+    title: "Digital Rain",
+    artist: "Maya Manzi AI Audio Lab",
+    duration: 80,
+    tempo: 0.5,
+    notes: [261, 311, 349, 392, 466, 523]
+  }
+];
+
+// Controller Core Navigation Method
+function navigate(sectionId) {
+  var target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    logAction("Navigated to section: " + sectionId);
+    updateActiveNav(sectionId);
+  }
+}
+
+function updateActiveNav(sectionId) {
+  var links = document.querySelectorAll(".nav-link");
+  for (var i = 0; i < links.length; i++) {
+    links[i].classList.remove("active");
+    var href = links[i].getAttribute("href");
+    if (href === "#" + sectionId) {
+      links[i].classList.add("active");
+    }
+  }
+}
+
+function logAction(msg) {
+  var actionLbl = document.getElementById("lastActionLabel");
+  if (actionLbl) {
+    actionLbl.textContent = "Action: " + msg;
+  }
+  var orbStatus = document.getElementById("heroVisualStatus");
+  if (orbStatus) {
+    orbStatus.textContent = msg;
+  }
+}
+
+// Controller Theme and Background Methods
+function changeBackground(color) {
+  if (color) {
+    document.body.style.backgroundColor = color;
+    logAction("Body background altered: " + color);
+  } else {
+    document.body.style.backgroundColor = "";
+    logAction("Background reset to default");
+  }
+}
+
+function changeToDark() {
+  document.documentElement.setAttribute("data-theme", "dark");
+  document.body.style.backgroundColor = "#050d1a";
+  currentTheme = "dark";
+  var icon = document.getElementById("themeToggleIcon");
+  if (icon) {
+    icon.innerHTML = "&#x2600;&#xFE0F;";
+  }
+  logAction("Theme switched to Dark Mode");
+}
+
+function changeToLight() {
+  document.documentElement.setAttribute("data-theme", "light");
+  document.body.style.backgroundColor = "#f1f5f9";
+  currentTheme = "light";
+  var icon = document.getElementById("themeToggleIcon");
+  if (icon) {
+    icon.innerHTML = "&#x1F319;";
+  }
+  logAction("Theme switched to Light Mode");
+}
+
+function toggleDarkMode() {
+  if (currentTheme === "dark") {
+    changeToLight();
+  } else {
+    changeToDark();
+  }
+}
+
+function changeColor(colorName) {
+  if (colorName === "blue") {
+    changeBackground("#0a1628");
+  } else if (colorName === "red") {
+    changeBackground("#1a0a0a");
+  } else if (colorName === "green") {
+    changeBackground("#0a1a0a");
+  } else if (colorName === "dark") {
+    changeBackground("#050d1a");
+  }
+}
+
+// Web Audio API Synthesizer Implementation
+function initAudioContext() {
+  if (!audioCtx) {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function playSynthNote(freq, noteLength) {
+  if (!audioCtx) return;
+  try {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    var filter = audioCtx.createBiquadFilter();
+
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(masterVolume * 0.15, audioCtx.currentTime + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + noteLength);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime + noteLength);
+  } catch (err) {
+    console.log("Audio synthesis error encountered");
+  }
+}
+
+function startAudioLoop() {
+  clearInterval(synthInterval);
+  var track = tracksData[currentTrackIndex];
+  var intervalMs = Math.round(track.tempo * 1000);
+
+  synthInterval = setInterval(function() {
+    if (!isMusicPlaying) return;
+    var notes = track.notes;
+    var noteFreq = notes[currentNoteStep % notes.length];
+    playSynthNote(noteFreq, track.tempo * 0.9);
+    currentNoteStep++;
+    updateTrackProgress();
+  }, intervalMs);
+}
+
+function updateTrackProgress() {
+  var track = tracksData[currentTrackIndex];
+  var progressFill = document.getElementById("musicProgressFill");
+  var timeDisplay = document.getElementById("currentTimeDisplay");
+  var percent = ((currentNoteStep % track.duration) / track.duration) * 100;
+  if (progressFill) {
+    progressFill.style.width = percent + "%";
+  }
+  if (timeDisplay) {
+    var secs = currentNoteStep % track.duration;
+    var mins = Math.floor(secs / 60);
+    var remSecs = secs % 60;
+    var remStr = remSecs < 10 ? "0" + remSecs : "" + remSecs;
+    timeDisplay.textContent = mins + ":" + remStr;
+  }
+}
+
+function playMusic() {
+  initAudioContext();
+  isMusicPlaying = true;
+  startAudioLoop();
+  startVisualizer();
+
+  var playBtn = document.getElementById("musicPlayBtn");
+  if (playBtn) {
+    playBtn.innerHTML = "&#x23F8;&#xFE0F;";
+    playBtn.setAttribute("title", "Pause Track");
+  }
+  var vinyl = document.getElementById("vinylIcon");
+  if (vinyl) {
+    vinyl.classList.add("playing");
+  }
+  logAction("Playing synthesizer track: " + tracksData[currentTrackIndex].title);
+}
+
+function pauseMusic() {
+  isMusicPlaying = false;
+  clearInterval(synthInterval);
+  stopVisualizer();
+
+  var playBtn = document.getElementById("musicPlayBtn");
+  if (playBtn) {
+    playBtn.innerHTML = "&#x25B6;&#xFE0F;";
+    playBtn.setAttribute("title", "Play Track");
+  }
+  var vinyl = document.getElementById("vinylIcon");
+  if (vinyl) {
+    vinyl.classList.remove("playing");
+  }
+  logAction("Synthesizer playback paused");
+}
+
+function nextTrack() {
+  currentTrackIndex = (currentTrackIndex + 1) % tracksData.length;
+  currentNoteStep = 0;
+  updateTrackUI();
+  if (isMusicPlaying) {
+    startAudioLoop();
+  }
+}
+
+function prevTrack() {
+  currentTrackIndex = (currentTrackIndex - 1 + tracksData.length) % tracksData.length;
+  currentNoteStep = 0;
+  updateTrackUI();
+  if (isMusicPlaying) {
+    startAudioLoop();
+  }
+}
+
+function selectTrack(idx) {
+  if (idx >= 0 && idx < tracksData.length) {
+    currentTrackIndex = idx;
+    currentNoteStep = 0;
+    updateTrackUI();
+    playMusic();
+  }
+}
+
+function updateTrackUI() {
+  var track = tracksData[currentTrackIndex];
+  var titleEl = document.getElementById("currentTrackTitle");
+  var artistEl = document.getElementById("currentTrackArtist");
+  var totalTimeEl = document.getElementById("totalTimeDisplay");
+
+  if (titleEl) titleEl.textContent = track.title;
+  if (artistEl) artistEl.textContent = track.artist + " &bull; Track " + (currentTrackIndex + 1);
+  if (totalTimeEl) {
+    var mins = Math.floor(track.duration / 60);
+    var remSecs = track.duration % 60;
+    var remStr = remSecs < 10 ? "0" + remSecs : "" + remSecs;
+    totalTimeEl.textContent = mins + ":" + remStr;
+  }
+
+  for (var i = 0; i < 3; i++) {
+    var row = document.getElementById("trackRow" + i);
+    if (row) {
+      if (i === currentTrackIndex) {
+        row.classList.add("active");
+      } else {
+        row.classList.remove("active");
+      }
+    }
+  }
+}
+
+// Canvas Spectrum Visualizer
+function startVisualizer() {
+  var canvas = document.getElementById("audioVisualizerCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  canvas.width = canvas.offsetWidth || 300;
+  canvas.height = canvas.offsetHeight || 50;
+
+  function renderFrame() {
+    if (!isMusicPlaying) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var bars = 24;
+    var barWidth = canvas.width / bars;
+
+    for (var i = 0; i < bars; i++) {
+      var height = Math.random() * (canvas.height * 0.8) + 4;
+      var hue = 190 + (i * 4);
+      ctx.fillStyle = "hsl(" + hue + ", 90%, 55%)";
+      ctx.fillRect(i * barWidth + 2, canvas.height - height, barWidth - 4, height);
+    }
+    visualizerAnimationId = requestAnimationFrame(renderFrame);
+  }
+  cancelAnimationFrame(visualizerAnimationId);
+  renderFrame();
+}
+
+function stopVisualizer() {
+  cancelAnimationFrame(visualizerAnimationId);
+  var canvas = document.getElementById("audioVisualizerCanvas");
+  if (canvas) {
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+// Video Player Methods (YouTube IFrame Controller)
+function playMovie() {
+  navigate("movie");
+  var iframe = document.getElementById("youtubeIframe");
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.postMessage("{\"event\":\"command\",\"func\":\"playVideo\",\"args\":\"\"}", "*");
+  }
+  logAction("YouTube movie playback initiated");
+}
+
+function pauseMovie() {
+  var iframe = document.getElementById("youtubeIframe");
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.postMessage("{\"event\":\"command\",\"func\":\"pauseVideo\",\"args\":\"\"}", "*");
+  }
+  logAction("YouTube movie playback paused");
+}
+
+function switchVideo(videoId, title) {
+  var iframe = document.getElementById("youtubeIframe");
+  if (iframe) {
+    currentVideoId = videoId;
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?enablejsapi=1&origin=https://localhost";
+    iframe.title = title;
+  }
+  var tabStorage = document.getElementById("tabVideoStorage");
+  var tabNetworking = document.getElementById("tabVideoNetworking");
+
+  if (videoId === "QSrg3MhDs-M") {
+    if (tabStorage) tabStorage.classList.add("active");
+    if (tabNetworking) tabNetworking.classList.remove("active");
+  } else {
+    if (tabNetworking) tabNetworking.classList.add("active");
+    if (tabStorage) tabStorage.classList.remove("active");
+  }
+  logAction("Switched active video: " + title);
+}
+
+// Shopping Catalog and Cart State
+function renderProducts(productsList) {
+  var grid = document.getElementById("productGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  if (productsList.length === 0) {
+    grid.innerHTML = "<div style=\"grid-column:1/-1;text-align:center;padding:40px;color:var(--text-dim);\">No products match your search criteria. Try another keyword.</div>";
+    return;
+  }
+
+  for (var i = 0; i < productsList.length; i++) {
+    var p = productsList[i];
+    var card = document.createElement("div");
+    card.className = "product-card";
+
+    var indexPill = document.createElement("div");
+    indexPill.className = "product-index-pill";
+    indexPill.textContent = "#" + (i + 1);
+
+    var iconWrap = document.createElement("div");
+    iconWrap.className = "product-icon-wrap";
+    iconWrap.textContent = p.icon;
+
+    var catTag = document.createElement("div");
+    catTag.className = "product-category-tag";
+    catTag.textContent = p.category;
+
+    var title = document.createElement("h4");
+    title.className = "product-title";
+    title.textContent = p.name;
+
+    var desc = document.createElement("p");
+    desc.className = "product-desc";
+    desc.textContent = p.desc;
+
+    var footer = document.createElement("div");
+    footer.className = "product-footer";
+
+    var price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = "$" + p.price.toFixed(2);
+
+    var addBtn = document.createElement("button");
+    addBtn.className = "btn-add-cart";
+    addBtn.setAttribute("data-index", "" + (i + 1));
+    addBtn.setAttribute("data-id", "" + p.id);
+    addBtn.innerHTML = "<span>+</span><span>Add to Cart</span>";
+
+    // Programmatic event listener per critical rules
+    (function(itemIndex) {
+      addBtn.onclick = function() {
+        addToCart(itemIndex);
+      };
+    })(i + 1);
+
+    footer.appendChild(price);
+    footer.appendChild(addBtn);
+
+    card.appendChild(indexPill);
+    card.appendChild(iconWrap);
+    card.appendChild(catTag);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(footer);
+
+    grid.appendChild(card);
+  }
+}
+
+function searchProducts(query) {
+  if (!query) {
+    displayedProducts = productsData.slice(0);
+  } else {
+    var q = query.toLowerCase().trim();
+    displayedProducts = [];
+    for (var i = 0; i < productsData.length; i++) {
+      var prod = productsData[i];
+      if (prod.name.toLowerCase().indexOf(q) !== -1 || prod.category.toLowerCase().indexOf(q) !== -1 || prod.desc.toLowerCase().indexOf(q) !== -1) {
+        displayedProducts.push(prod);
+      }
+    }
+  }
+  renderProducts(displayedProducts);
+  navigate("shopping");
+  logAction("Filtered shopping catalog: " + (query || "All Products"));
+}
+
+function addToCart(oneBasedIndex) {
+  if (oneBasedIndex < 1 || oneBasedIndex > displayedProducts.length) {
+    logAction("Item index " + oneBasedIndex + " out of range");
+    return;
+  }
+  var selectedProduct = displayedProducts[oneBasedIndex - 1];
+
+  var existingItem = null;
+  for (var i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].id === selectedProduct.id) {
+      existingItem = cartItems[i];
+      break;
+    }
+  }
+
+  if (existingItem) {
+    existingItem.qty += 1;
+  } else {
+    cartItems.push({
+      id: selectedProduct.id,
+      name: selectedProduct.name,
+      price: selectedProduct.price,
+      qty: 1
+    });
+  }
+
+  updateCartUI();
+  flashCartPanel();
+  logAction("Added to cart: " + selectedProduct.name);
+}
+
+function removeFromCart(prodId) {
+  var newCart = [];
+  for (var i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].id !== prodId) {
+      newCart.push(cartItems[i]);
+    }
+  }
+  cartItems = newCart;
+  updateCartUI();
+  logAction("Item removed from cart");
+}
+
+function updateCartQuantity(prodId, delta) {
+  for (var i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].id === prodId) {
+      cartItems[i].qty += delta;
+      if (cartItems[i].qty <= 0) {
+        removeFromCart(prodId);
+        return;
+      }
+      break;
+    }
+  }
+  updateCartUI();
+}
+
+function clearCart() {
+  cartItems = [];
+  updateCartUI();
+  logAction("Shopping cart cleared");
+}
+
+function updateCartUI() {
+  var countBadge = document.getElementById("cartCountBadge");
+  var listContainer = document.getElementById("cartItemsList");
+  var subtotalEl = document.getElementById("cartSubtotalVal");
+  var taxEl = document.getElementById("cartTaxVal");
+  var shippingEl = document.getElementById("cartShippingVal");
+  var totalEl = document.getElementById("cartTotalVal");
+
+  var totalCount = 0;
+  var subtotal = 0;
+
+  for (var i = 0; i < cartItems.length; i++) {
+    totalCount += cartItems[i].qty;
+    subtotal += cartItems[i].price * cartItems[i].qty;
+  }
+
+  if (countBadge) {
+    countBadge.textContent = totalCount + " item" + (totalCount === 1 ? "" : "s");
+  }
+
+  if (!listContainer) return;
+  listContainer.innerHTML = "";
+
+  if (cartItems.length === 0) {
+    listContainer.innerHTML = "<div class=\"cart-empty-text\">Your cart is empty.<br>Say <em>&ldquo;Add first item to cart&rdquo;</em> or click Add to Cart on any product.</div>";
+  } else {
+    for (var j = 0; j < cartItems.length; j++) {
+      var item = cartItems[j];
+      var row = document.createElement("div");
+      row.className = "cart-item-row";
+
+      var info = document.createElement("div");
+      info.className = "cart-item-info";
+      info.innerHTML = "<div class=\"cart-item-name\">" + item.name + "</div><div class=\"cart-item-price\">$" + (item.price * item.qty).toFixed(2) + "</div>";
+
+      var ctrls = document.createElement("div");
+      ctrls.className = "cart-item-qty-ctrls";
+
+      var minusBtn = document.createElement("button");
+      minusBtn.className = "qty-btn";
+      minusBtn.textContent = "-";
+      (function(pid) {
+        minusBtn.onclick = function() { updateCartQuantity(pid, -1); };
+      })(item.id);
+
+      var qtyText = document.createElement("span");
+      qtyText.className = "qty-display";
+      qtyText.textContent = "" + item.qty;
+
+      var plusBtn = document.createElement("button");
+      plusBtn.className = "qty-btn";
+      plusBtn.textContent = "+";
+      (function(pid) {
+        plusBtn.onclick = function() { updateCartQuantity(pid, 1); };
+      })(item.id);
+
+      var remBtn = document.createElement("button");
+      remBtn.className = "cart-remove-btn";
+      remBtn.title = "Remove item";
+      remBtn.innerHTML = "&#x2715;";
+      (function(pid) {
+        remBtn.onclick = function() { removeFromCart(pid); };
+      })(item.id);
+
+      ctrls.appendChild(minusBtn);
+      ctrls.appendChild(qtyText);
+      ctrls.appendChild(plusBtn);
+      ctrls.appendChild(remBtn);
+
+      row.appendChild(info);
+      row.appendChild(ctrls);
+      listContainer.appendChild(row);
+    }
+  }
+
+  var tax = subtotal * 0.07;
+  var shipping = (subtotal > 100 || subtotal === 0) ? 0 : 9.99;
+  var grandTotal = subtotal + tax + shipping;
+
+  if (subtotalEl) subtotalEl.textContent = "$" + subtotal.toFixed(2);
+  if (taxEl) taxEl.textContent = "$" + tax.toFixed(2);
+  if (shippingEl) shippingEl.textContent = shipping === 0 ? "Free" : "$" + shipping.toFixed(2);
+  if (totalEl) totalEl.textContent = "$" + grandTotal.toFixed(2);
+}
+
+function flashCartPanel() {
+  var panel = document.getElementById("cartSection");
+  if (panel) {
+    panel.classList.remove("highlight-flash");
+    void panel.offsetWidth;
+    panel.classList.add("highlight-flash");
+  }
+}
+
+function viewCart() {
+  navigate("shopping");
+  flashCartPanel();
+  logAction("Shopping cart brought into focus");
+}
+
+// Operating Systems Recommendation Engine
+function recommendOS() {
+  var needGaming = document.getElementById("needGaming") ? document.getElementById("needGaming").checked : false;
+  var needProgramming = document.getElementById("needProgramming") ? document.getElementById("needProgramming").checked : false;
+  var needSchool = document.getElementById("needSchool") ? document.getElementById("needSchool").checked : false;
+  var needDesign = document.getElementById("needDesign") ? document.getElementById("needDesign").checked : false;
+  var needServer = document.getElementById("needServer") ? document.getElementById("needServer").checked : false;
+  var needBudget = document.getElementById("needBudget") ? document.getElementById("needBudget").checked : false;
+  var needBeginner = document.getElementById("needBeginner") ? document.getElementById("needBeginner").checked : false;
+  var needPrivacy = document.getElementById("needPrivacy") ? document.getElementById("needPrivacy").checked : false;
+
+  var winScore = 0;
+  var macScore = 0;
+  var linScore = 0;
+
+  if (needGaming) { winScore += 6; macScore += 1; linScore += 2; }
+  if (needProgramming) { winScore += 2; macScore += 4; linScore += 6; }
+  if (needSchool) { winScore += 4; macScore += 4; linScore += 2; }
+  if (needDesign) { winScore += 2; macScore += 6; linScore += 1; }
+  if (needServer) { winScore += 1; macScore += 1; linScore += 6; }
+  if (needBudget) { winScore += 3; macScore += 0; linScore += 6; }
+  if (needBeginner) { winScore += 5; macScore += 5; linScore += 1; }
+  if (needPrivacy) { winScore += 1; macScore += 3; linScore += 6; }
+
+  // Default baseline if no checkbox checked
+  if (!needGaming && !needProgramming && !needSchool && !needDesign && !needServer && !needBudget && !needBeginner && !needPrivacy) {
+    winScore = 8;
+    macScore = 8;
+    linScore = 8;
+  }
+
+  var winner = "Windows 11";
+  var winnerId = "cardWin";
+  var reason = "Windows 11 is optimal for comprehensive gaming library compatibility, extensive commercial software adoption, and familiar productivity workflows.";
+
+  var max = winScore;
+  if (macScore > max) {
+    winner = "macOS Sonoma";
+    winnerId = "cardMac";
+    max = macScore;
+    reason = "macOS Sonoma is ideal for creative multimedia design, Unix terminal integration, seamless mobile ecosystem, and elite laptop battery efficiency.";
+  }
+  if (linScore > max) {
+    winner = "Linux (Ubuntu / Debian)";
+    winnerId = "cardLin";
+    max = linScore;
+    reason = "Linux offers absolute privacy protection, zero software licensing cost, unlimited user customization, and maximum developer server control.";
+  }
+
+  var cards = ["cardWin", "cardMac", "cardLin"];
+  for (var i = 0; i < cards.length; i++) {
+    var c = document.getElementById(cards[i]);
+    if (c) c.classList.remove("highlighted-winner");
+  }
+
+  var winCard = document.getElementById(winnerId);
+  if (winCard) {
+    winCard.classList.add("highlighted-winner");
+  }
+
+  var resBox = document.getElementById("osRecommendationResult");
+  if (resBox) {
+    resBox.className = "recommendation-result-box active";
+    resBox.innerHTML = "<h4 style=\"color:var(--emerald-accent);margin-bottom:8px;font-size:1.15rem;\">Recommended OS: " + winner + "</h4><p style=\"color:var(--text-muted);font-size:0.92rem;line-height:1.6;\">" + reason + "</p><div style=\"margin-top:12px;font-size:0.8rem;color:var(--blue-glow);font-family:var(--font-mono);\">Score Breakdown: Windows: " + winScore + " pts &bull; macOS: " + macScore + " pts &bull; Linux: " + linScore + " pts</div>";
+  }
+  logAction("Recommendation determined: " + winner);
+}
+
+function resetOS() {
+  var ids = ["needGaming", "needProgramming", "needSchool", "needDesign", "needServer", "needBudget", "needBeginner", "needPrivacy"];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.checked = false;
+  }
+  var cards = ["cardWin", "cardMac", "cardLin"];
+  for (var j = 0; j < cards.length; j++) {
+    var c = document.getElementById(cards[j]);
+    if (c) c.classList.remove("highlighted-winner");
+  }
+  var resBox = document.getElementById("osRecommendationResult");
+  if (resBox) {
+    resBox.className = "recommendation-result-box";
+    resBox.innerHTML = "";
+  }
+  logAction("OS selection reset");
+}
+
+// Assignment Explanations
+function explainAssignment(num) {
+  navigate("assignments");
+  if (num === 1) {
+    appendBotMessage("Assignment 1 covers Internet Technologies: It examines the physical and logical layers of the web, including TCP/IP routing, DNS hierarchical resolution, HTTP/HTTPS handshake security, and responsive DOM browser parsing.");
+  } else if (num === 2) {
+    appendBotMessage("Assignment 2 introduces the CS 125 AI Chatbot: Built with pattern matching algorithms and finite state machines, it can address over 50 computer science concepts and guide students through course milestones.");
+  } else if (num === 3) {
+    appendBotMessage("Assignment 3 showcases the AI Digital Person: It incorporates image persona uploads, Web Speech synthesis vocalization, dynamic personality prompts, and ethical considerations surrounding synthetic media and digital citizenship.");
+  } else if (num === 4) {
+    appendBotMessage("Assignment 4 is the AI Movie Prototype: It demonstrates a four-scene cinematic workflow leveraging autonomous agent pipelines for scriptwriting, character design, visual storyboard generation, and audio composition.");
+  }
+}
+
+// Chatbot UI Stream Helpers
+function appendUserMessage(text) {
+  var stream = document.getElementById("chatStreamBox");
+  if (!stream) return;
+  var bubble = document.createElement("div");
+  bubble.className = "chat-bubble chat-bubble-user";
+  bubble.textContent = text;
+  stream.appendChild(bubble);
+  stream.scrollTop = stream.scrollHeight;
+}
+
+function appendBotMessage(text) {
+  var stream = document.getElementById("chatStreamBox");
+  if (!stream) return;
+  var bubble = document.createElement("div");
+  bubble.className = "chat-bubble chat-bubble-bot";
+  bubble.innerHTML = "<strong>System Controller Agent:</strong><br>" + text;
+  stream.appendChild(bubble);
+  stream.scrollTop = stream.scrollHeight;
+}
+
+// Natural Language Intent Command Parser
+function processCommand(rawInput) {
+  if (!rawInput) return;
+  var input = rawInput.toLowerCase().trim();
+  appendUserMessage(rawInput);
+
+  // Update transcript displays
+  var tDisp = document.getElementById("liveTranscriptDisplay");
+  if (tDisp) tDisp.textContent = rawInput;
+  var mDisp = document.getElementById("miniTranscriptDisplay");
+  if (mDisp) mDisp.textContent = "Last heard: " + rawInput;
+
+  // Intent Pattern Matching
+  if (input.indexOf("go to shopping") !== -1 || input.indexOf("show shopping") !== -1 || input.indexOf("open shop") !== -1 || (input.indexOf("shopping") !== -1 && input.indexOf("go") !== -1)) {
+    navigate("shopping");
+    appendBotMessage("Navigating to the voice shopping catalog. What electronic device would you like to explore?");
+  } else if (input.indexOf("go home") !== -1 || input.indexOf("homepage") !== -1 || (input.indexOf("top") !== -1 && input.indexOf("page") !== -1)) {
+    navigate("home");
+    appendBotMessage("Returning to the top of the AI Control Hub.");
+  } else if (input.indexOf("go to music") !== -1 || input.indexOf("show music") !== -1 || input.indexOf("music player") !== -1) {
+    navigate("music");
+    appendBotMessage("Opening the synthesizer voice music player. Say play music to start audio.");
+  } else if (input.indexOf("play music") !== -1 || input.indexOf("start music") !== -1 || input.indexOf("play song") !== -1) {
+    playMusic();
+    appendBotMessage("Starting Web Audio synthesizer playback. Enjoy Cyber Drift.");
+  } else if (input.indexOf("pause music") !== -1 || input.indexOf("stop music") !== -1 || input.indexOf("pause song") !== -1) {
+    pauseMusic();
+    appendBotMessage("Audio playback paused.");
+  } else if (input.indexOf("play movie") !== -1 || input.indexOf("start movie") !== -1 || input.indexOf("play video") !== -1 || input.indexOf("play the movie") !== -1) {
+    playMovie();
+    appendBotMessage("Activating video playback. Scrolling to movie showcase.");
+  } else if (input.indexOf("pause movie") !== -1 || input.indexOf("stop movie") !== -1 || input.indexOf("pause video") !== -1 || input.indexOf("pause the movie") !== -1) {
+    pauseMovie();
+    appendBotMessage("Video playback paused.");
+  } else if (input.indexOf("change background to blue") !== -1 || input.indexOf("blue background") !== -1) {
+    changeBackground("#0a1628");
+    appendBotMessage("Background adjusted to deep midnight navy blue.");
+  } else if (input.indexOf("change background to red") !== -1 || input.indexOf("red background") !== -1) {
+    changeBackground("#1a0a0a");
+    appendBotMessage("Background adjusted to crimson red tone.");
+  } else if (input.indexOf("change background to green") !== -1 || input.indexOf("green background") !== -1) {
+    changeBackground("#0a1a0a");
+    appendBotMessage("Background adjusted to forest emerald dark tone.");
+  } else if (input.indexOf("change background to dark") !== -1 || input.indexOf("dark background") !== -1) {
+    changeBackground("#050d1a");
+    appendBotMessage("Background restored to default deep navy dark theme.");
+  } else if (input.indexOf("dark mode") !== -1) {
+    changeToDark();
+    appendBotMessage("Dark mode activated. High-contrast theme applied.");
+  } else if (input.indexOf("light mode") !== -1) {
+    changeToLight();
+    appendBotMessage("Light mode enabled. Daylight palette applied.");
+  } else if (input.indexOf("add first item") !== -1 || input.indexOf("add item 1") !== -1) {
+    addToCart(1);
+    appendBotMessage("Added the first item to your shopping cart.");
+  } else if (input.indexOf("add second item") !== -1 || input.indexOf("add item 2") !== -1) {
+    addToCart(2);
+    appendBotMessage("Added the second item to your shopping cart.");
+  } else if (input.indexOf("add third item") !== -1 || input.indexOf("add item 3") !== -1) {
+    addToCart(3);
+    appendBotMessage("Added the third item to your shopping cart.");
+  } else if (input.indexOf("view cart") !== -1 || input.indexOf("show cart") !== -1 || input.indexOf("view my cart") !== -1) {
+    viewCart();
+    appendBotMessage("Displaying your current shopping cart.");
+  } else if (input.indexOf("find ") !== -1 || input.indexOf("search for ") !== -1 || (input.indexOf("show ") !== -1 && (input.indexOf("keyboard") !== -1 || input.indexOf("mouse") !== -1 || input.indexOf("monitor") !== -1 || input.indexOf("headphone") !== -1 || input.indexOf("ssd") !== -1 || input.indexOf("hub") !== -1 || input.indexOf("mic") !== -1))) {
+    var query = input.replace("find ", "").replace("search for ", "").replace("show ", "").trim();
+    searchProducts(query);
+    appendBotMessage("Filtered catalog for products matching: " + query);
+  } else if (input.indexOf("explain assignment") !== -1 || input.indexOf("what is assignment") !== -1 || (input.indexOf("assignment") !== -1 && input.indexOf("explain") !== -1)) {
+    navigate("assignments");
+    appendBotMessage("The CS 125 portfolio features four core milestone assignments: 1. Internet Technologies, 2. AI Chatbot, 3. AI Digital Person, and 4. AI Movie. Each demonstrates modern computational and creative agent techniques.");
+  } else if (input.indexOf("show networking") !== -1 || input.indexOf("go to networking") !== -1) {
+    appendBotMessage("Redirecting to the Networking Guide module.");
+    window.location.href = "networking.html";
+  } else if (input.indexOf("show storage") !== -1 || input.indexOf("go to storage") !== -1) {
+    appendBotMessage("Redirecting to the Digital Storage Guide module.");
+    window.location.href = "storage.html";
+  } else if (input.indexOf("explain the idea") !== -1 || input.indexOf("explain idea") !== -1 || input.indexOf("edumind") !== -1 || input.indexOf("what is edumind") !== -1) {
+    navigate("idea");
+    appendBotMessage("EduMind AI is an intelligent voice-driven tutoring platform that adapts lessons in real time based on each student performance, learning pace, and preferred learning style. Unlike fixed video libraries, it deploys 5 specialized agents to personalize learning dynamically.");
+  } else if (input.indexOf("compare os") !== -1 || input.indexOf("recommend os") !== -1 || input.indexOf("operating system") !== -1) {
+    navigate("os");
+    appendBotMessage("Opening the Operating System comparison matrix. Select your workload preferences to receive an automated recommendation.");
+  } else {
+    appendBotMessage("Command received: " + rawInput + ". Try saying: Play music, Go to Shopping, Find keyboard, Dark mode, Play the movie, Add first item to cart, View my cart, or Explain the idea.");
+  }
+}
+
+// Web Speech API Voice Recognition Initialization
+function initSpeechRecognition() {
+  try {
+    var SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognitionClass) {
+      recognition = new SpeechRecognitionClass();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = "en-US";
+
+      recognition.onstart = function() {
+        isListening = true;
+        updateVoiceIndicatorUI(true);
+      };
+
+      recognition.onresult = function(event) {
+        var transcript = "";
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        var tDisp = document.getElementById("liveTranscriptDisplay");
+        if (tDisp) tDisp.textContent = transcript;
+        var mDisp = document.getElementById("miniTranscriptDisplay");
+        if (mDisp) mDisp.textContent = transcript;
+
+        if (event.results[0].isFinal) {
+          processCommand(transcript);
+        }
+      };
+
+      recognition.onerror = function(event) {
+        isListening = false;
+        updateVoiceIndicatorUI(false);
+        logAction("Voice recognition status: " + event.error);
+      };
+
+      recognition.onend = function() {
+        isListening = false;
+        updateVoiceIndicatorUI(false);
+      };
+    } else {
+      console.log("SpeechRecognition API not available in this browser");
+    }
+  } catch (e) {
+    console.log("Speech recognition initialization fallback");
+  }
+}
+
+function toggleVoiceRecognition() {
+  if (!recognition) {
+    initSpeechRecognition();
+  }
+  if (!recognition) {
+    alert("Speech recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge, or use typed commands.");
+    return;
+  }
+  if (isListening) {
+    recognition.stop();
+    isListening = false;
+    updateVoiceIndicatorUI(false);
+  } else {
+    try {
+      recognition.start();
+    } catch (err) {
+      console.log("Speech recognition restart handling");
+    }
+  }
+}
+
+function updateVoiceIndicatorUI(active) {
+  var chatBadge = document.getElementById("chatListeningBadge");
+  if (chatBadge) {
+    if (active) chatBadge.classList.add("active");
+    else chatBadge.classList.remove("active");
+  }
+
+  var chatMicBtn = document.getElementById("chatMicBtn");
+  if (chatMicBtn) {
+    if (active) chatMicBtn.classList.add("recording");
+    else chatMicBtn.classList.remove("recording");
+  }
+
+  var barMicBtn = document.getElementById("barMicBtn");
+  if (barMicBtn) {
+    if (active) barMicBtn.classList.add("active-mic");
+    else barMicBtn.classList.remove("active-mic");
+  }
+
+  var barBeacon = document.getElementById("commandBeacon");
+  var barLabel = document.getElementById("commandBarLabel");
+  if (barBeacon && barLabel) {
+    if (active) {
+      barBeacon.style.background = "var(--rose-accent)";
+      barBeacon.style.boxShadow = "0 0 10px var(--rose-accent)";
+      barLabel.textContent = "Listening...";
+    } else {
+      barBeacon.style.background = "var(--emerald-accent)";
+      barBeacon.style.boxShadow = "0 0 10px var(--emerald-accent)";
+      barLabel.textContent = "AI Commander Active";
+    }
+  }
+}
+
+// Check Microphone Permission
+function checkMicPermission() {
+  var permDot = document.getElementById("permStatusDot");
+  var permText = document.getElementById("permStatusText");
+
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "microphone" }).then(function(res) {
+      if (permDot && permText) {
+        permDot.className = "perm-dot " + res.state;
+        permText.textContent = "Permission state: " + res.state;
+      }
+    }).catch(function() {
+      testMicStream();
+    });
+  } else {
+    testMicStream();
+  }
+}
+
+function testMicStream() {
+  var permDot = document.getElementById("permStatusDot");
+  var permText = document.getElementById("permStatusText");
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      if (permDot) permDot.className = "perm-dot granted";
+      if (permText) permText.textContent = "Microphone accessible and granted";
+      stream.getTracks().forEach(function(track) { track.stop(); });
+    }).catch(function(err) {
+      if (permDot) permDot.className = "perm-dot denied";
+      if (permText) permText.textContent = "Microphone denied or unavailable";
+    });
+  } else {
+    if (permText) permText.textContent = "MediaDevices API not supported";
+  }
+}
+
+// Programmatic Event Listeners Attachment
+document.addEventListener("DOMContentLoaded", function() {
+  // Render initial products and cart
+  renderProducts(productsData);
+  updateCartUI();
+  updateTrackUI();
+  initSpeechRecognition();
+
+  // Navigation Links smooth scroll
+  var navLinks = document.querySelectorAll(".nav-link");
+  for (var i = 0; i < navLinks.length; i++) {
+    (function(link) {
+      link.onclick = function(e) {
+        e.preventDefault();
+        var targetId = link.getAttribute("href").replace("#", "");
+        navigate(targetId);
+      };
+    })(navLinks[i]);
+  }
+
+  // Theme Toggles
+  var themeToggleBtn = document.getElementById("themeToggleBtn");
+  if (themeToggleBtn) {
+    themeToggleBtn.onclick = function() { toggleDarkMode(); };
+  }
+  var barThemeBtn = document.getElementById("barThemeBtn");
+  if (barThemeBtn) {
+    barThemeBtn.onclick = function() { toggleDarkMode(); };
+  }
+  var miniBtnTheme = document.getElementById("miniBtnTheme");
+  if (miniBtnTheme) {
+    miniBtnTheme.onclick = function() { toggleDarkMode(); };
+  }
+
+  // Mobile Menu Toggle
+  var mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  var navMenu = document.getElementById("desktopNavMenu");
+  if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.onclick = function() {
+      if (navMenu.style.display === "flex") {
+        navMenu.style.display = "none";
+      } else {
+        navMenu.style.display = "flex";
+        navMenu.style.flexDirection = "column";
+        navMenu.style.position = "absolute";
+        navMenu.style.top = "72px";
+        navMenu.style.left = "0";
+        navMenu.style.right = "0";
+        navMenu.style.background = "rgba(5, 13, 26, 0.98)";
+        navMenu.style.padding = "20px";
+      }
+    };
+  }
+
+  // Hero Buttons
+  var heroVoiceBtn = document.getElementById("heroTryVoiceBtn");
+  if (heroVoiceBtn) {
+    heroVoiceBtn.onclick = function() {
+      navigate("chatbot");
+      toggleVoiceRecognition();
+    };
+  }
+  var heroIdeaBtn = document.getElementById("heroExploreIdeaBtn");
+  if (heroIdeaBtn) {
+    heroIdeaBtn.onclick = function() { navigate("idea"); };
+  }
+  var heroShopBtn = document.getElementById("heroShopNowBtn");
+  if (heroShopBtn) {
+    heroShopBtn.onclick = function() { navigate("shopping"); };
+  }
+
+  // Floating AI Command Bar Buttons
+  var barMicBtn = document.getElementById("barMicBtn");
+  if (barMicBtn) {
+    barMicBtn.onclick = function() { toggleVoiceRecognition(); };
+  }
+  var barPlayMusicBtn = document.getElementById("barPlayMusicBtn");
+  if (barPlayMusicBtn) {
+    barPlayMusicBtn.onclick = function() {
+      if (isMusicPlaying) pauseMusic();
+      else playMusic();
+    };
+  }
+  var barGoShopBtn = document.getElementById("barGoShopBtn");
+  if (barGoShopBtn) {
+    barGoShopBtn.onclick = function() { navigate("shopping"); };
+  }
+
+  // Chatbot Buttons
+  var chatMicBtn = document.getElementById("chatMicBtn");
+  if (chatMicBtn) {
+    chatMicBtn.onclick = function() { toggleVoiceRecognition(); };
+  }
+  var chatSendBtn = document.getElementById("chatSendBtn");
+  var chatInput = document.getElementById("chatTextInput");
+  if (chatSendBtn && chatInput) {
+    chatSendBtn.onclick = function() {
+      var val = chatInput.value;
+      if (val) {
+        processCommand(val);
+        chatInput.value = "";
+      }
+    };
+    chatInput.onkeydown = function(e) {
+      if (e.key === "Enter") {
+        var val = chatInput.value;
+        if (val) {
+          processCommand(val);
+          chatInput.value = "";
+        }
+      }
+    };
+  }
+
+  // 8 Quick Command Chips
+  var chipPlay = document.getElementById("chipPlayMusic");
+  if (chipPlay) chipPlay.onclick = function() { processCommand("play music"); };
+  var chipShop = document.getElementById("chipGoShopping");
+  if (chipShop) chipShop.onclick = function() { processCommand("go to shopping"); };
+  var chipFind = document.getElementById("chipFindKeyboard");
+  if (chipFind) chipFind.onclick = function() { processCommand("find keyboard"); };
+  var chipDark = document.getElementById("chipDarkMode");
+  if (chipDark) chipDark.onclick = function() { processCommand("dark mode"); };
+  var chipMovie = document.getElementById("chipPlayMovie");
+  if (chipMovie) chipMovie.onclick = function() { processCommand("play the movie"); };
+  var chipAdd1 = document.getElementById("chipAddFirstItem");
+  if (chipAdd1) chipAdd1.onclick = function() { processCommand("add first item to cart"); };
+  var chipCart = document.getElementById("chipViewCart");
+  if (chipCart) chipCart.onclick = function() { processCommand("view my cart"); };
+  var chipIdea = document.getElementById("chipExplainIdea");
+  if (chipIdea) chipIdea.onclick = function() { processCommand("explain the idea"); };
+
+  // OS Recommender Buttons
+  var btnRecOS = document.getElementById("btnRecommendOS");
+  if (btnRecOS) btnRecOS.onclick = function() { recommendOS(); };
+  var btnReset = document.getElementById("btnResetOS");
+  if (btnReset) btnReset.onclick = function() { resetOS(); };
+
+  // Shopping Search & Filters
+  var searchInput = document.getElementById("shopSearchInput");
+  var searchClearBtn = document.getElementById("shopSearchClearBtn");
+  if (searchInput) {
+    searchInput.oninput = function() {
+      searchProducts(searchInput.value);
+    };
+  }
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.onclick = function() {
+      searchInput.value = "";
+      searchProducts("");
+    };
+  }
+
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  for (var f = 0; f < filterBtns.length; f++) {
+    (function(btn) {
+      btn.onclick = function() {
+        for (var k = 0; k < filterBtns.length; k++) filterBtns[k].classList.remove("active");
+        btn.classList.add("active");
+        var cat = btn.getAttribute("data-category");
+        if (cat === "All") {
+          searchProducts("");
+        } else {
+          searchProducts(cat);
+        }
+      };
+    })(filterBtns[f]);
+  }
+
+  // Shopping Cart Panel Buttons
+  var btnCheckout = document.getElementById("btnCheckout");
+  var modalOverlay = document.getElementById("checkoutModalOverlay");
+  var modalClose = document.getElementById("modalCloseBtn");
+  if (btnCheckout && modalOverlay) {
+    btnCheckout.onclick = function() {
+      modalOverlay.classList.add("open");
+    };
+  }
+  if (modalClose && modalOverlay) {
+    modalClose.onclick = function() {
+      modalOverlay.classList.remove("open");
+    };
+  }
+  var btnClearCart = document.getElementById("btnClearCart");
+  if (btnClearCart) {
+    btnClearCart.onclick = function() { clearCart(); };
+  }
+
+  // Music Player Buttons
+  var musicPlayBtn = document.getElementById("musicPlayBtn");
+  if (musicPlayBtn) {
+    musicPlayBtn.onclick = function() {
+      if (isMusicPlaying) pauseMusic();
+      else playMusic();
+    };
+  }
+  var musicPrevBtn = document.getElementById("musicPrevBtn");
+  if (musicPrevBtn) {
+    musicPrevBtn.onclick = function() { prevTrack(); };
+  }
+  var musicNextBtn = document.getElementById("musicNextBtn");
+  if (musicNextBtn) {
+    musicNextBtn.onclick = function() { nextTrack(); };
+  }
+  var volSlider = document.getElementById("musicVolumeSlider");
+  var volText = document.getElementById("volumeLevelText");
+  if (volSlider && volText) {
+    volSlider.oninput = function() {
+      masterVolume = volSlider.value / 100;
+      volText.textContent = volSlider.value + "%";
+    };
+  }
+
+  for (var t = 0; t < 3; t++) {
+    (function(tIndex) {
+      var row = document.getElementById("trackRow" + tIndex);
+      if (row) {
+        row.onclick = function() { selectTrack(tIndex); };
+      }
+    })(t);
+  }
+
+  // Movie Switcher Buttons
+  var tabStorage = document.getElementById("tabVideoStorage");
+  var tabNetworking = document.getElementById("tabVideoNetworking");
+  if (tabStorage) {
+    tabStorage.onclick = function() {
+      switchVideo("QSrg3MhDs-M", "How Data Storage Works - Branch Education");
+    };
+  }
+  if (tabNetworking) {
+    tabNetworking.onclick = function() {
+      switchVideo("AYdF7b3nMto", "How Computer Networks and the Internet Work");
+    };
+  }
+  var moviePlay = document.getElementById("movieManualPlayBtn");
+  if (moviePlay) moviePlay.onclick = function() { playMovie(); };
+  var moviePause = document.getElementById("movieManualPauseBtn");
+  if (moviePause) moviePause.onclick = function() { pauseMovie(); };
+
+  // Assignment Explanation Buttons
+  var exp1 = document.getElementById("btnExplainAsg1");
+  if (exp1) exp1.onclick = function() { explainAssignment(1); };
+  var exp2 = document.getElementById("btnExplainAsg2");
+  if (exp2) exp2.onclick = function() { explainAssignment(2); };
+  var exp3 = document.getElementById("btnExplainAsg3");
+  if (exp3) exp3.onclick = function() { explainAssignment(3); };
+  var exp4 = document.getElementById("btnExplainAsg4");
+  if (exp4) exp4.onclick = function() { explainAssignment(4); };
+
+  // Mic Permission Tester Button
+  var btnTestPerm = document.getElementById("btnTestMicPerm");
+  if (btnTestPerm) {
+    btnTestPerm.onclick = function() { checkMicPermission(); };
+  }
+
+  // Floating AI Assistant FAB & Mini Drawer
+  var fabBtn = document.getElementById("voiceFloatBtn");
+  var miniDrawer = document.getElementById("miniVoiceDrawer");
+  var drawerClose = document.getElementById("miniDrawerCloseBtn");
+  if (fabBtn && miniDrawer) {
+    fabBtn.onclick = function() {
+      if (miniDrawer.style.display === "flex") {
+        miniDrawer.style.display = "none";
+      } else {
+        miniDrawer.style.display = "flex";
+      }
+    };
+  }
+  if (drawerClose && miniDrawer) {
+    drawerClose.onclick = function() {
+      miniDrawer.style.display = "none";
+    };
+  }
+  var miniMic = document.getElementById("miniBtnMic");
+  if (miniMic) {
+    miniMic.onclick = function() { toggleVoiceRecognition(); };
+  }
+  var miniPlay = document.getElementById("miniBtnPlayMusic");
+  if (miniPlay) {
+    miniPlay.onclick = function() {
+      if (isMusicPlaying) pauseMusic();
+      else playMusic();
+    };
+  }
+  var miniShop = document.getElementById("miniBtnShop");
+  if (miniShop) {
+    miniShop.onclick = function() { navigate("shopping"); };
+  }
+});
+
+  </script>
+</body>
+</html>
