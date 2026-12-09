@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Python with Maya: An AI-Assisted Teaching Video | Maya Manzi CS 125</title>
+<meta name="description" content="A self-playing narrated Python teaching video by Maya Manzi for CS 125: intro, fundamentals, interactive demos, and a website walkthrough, with Google Flow production notes.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d1a;--panel:#121732;--line:#262d55;--txt:#e6e9ff;--mut:#9aa3d6;--a:#7c5cff;--b:#22d3ee;--c:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,sans-serif;background:radial-gradient(circle at 20% 0%,#1d1650,transparent 50%),radial-gradient(circle at 90% 30%,#0b3a4a,transparent 45%),var(--bg);color:var(--txt);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);position:sticky;top:0;background:#0a0d1acc;z-index:5}
+header a{color:var(--mut);text-decoration:none;margin-left:18px;font-weight:600}header a:hover{color:var(--b)}
+.logo{font-weight:800;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+main{max-width:1200px;margin:auto;padding:30px 5vw}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:.2em 0;background:linear-gradient(90deg,#fff,var(--b));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut)}
+.player{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:20px}
+.stage{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008,0 0 40px #7c5cff33;position:relative}
+canvas{width:100%;display:block;aspect-ratio:16/9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--panel)}
+button{background:#1b2150;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .9rem Outfit;cursor:pointer;transition:.2s}
+button:hover{background:var(--a);transform:translateY(-1px)}button.on{background:linear-gradient(90deg,var(--a),var(--b))}
+#rec.recording{background:#e11d48;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.prog{flex:1 1 100%;height:8px;background:#222a5a;border-radius:6px;cursor:pointer;overflow:hidden}.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+#timer{font-family:"JetBrains Mono";color:var(--mut);margin-left:auto}
+.chapters{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:640px;overflow:auto}
+.chapters h3{margin:6px 8px}.ch{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--mut)}
+.ch:hover{background:#1b2150}.ch.act{background:linear-gradient(90deg,#7c5cff55,transparent);color:#fff;border-left:3px solid var(--b)}
+section.notes{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+section.notes h2{color:var(--b)}pre,code{font-family:"JetBrains Mono";font-size:.85rem}
+.prompt{background:#0d1130;border-left:3px solid var(--a);padding:10px 14px;border-radius:8px;margin:8px 0}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mut);padding:30px}
+@media(max-width:900px){.player{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span class="logo">Maya Manzi · CS 125</span><nav><a href="index.html">Home</a><a href="python.html">Python Course</a><a href="#notes">Production Notes</a></nav></header>
+<main>
+<h1>Learn Python with Maya: An AI-Assisted Teaching Video</h1>
+<p class="sub">By Maya Manzi · CS 125 · Narrated canvas video with subtitles and music · <span id="totalLen"></span></p>
+<div class="player">
+ <div class="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div class="bar">
+   <div class="prog" id="prog"><div id="progFill"></div></div>
+   <button id="play">▶ Play</button><button id="prev">⏮ Prev</button><button id="next">Next ⏭</button>
+   <button id="subs" class="on">CC</button><button id="mute">🔊 Voice</button><button id="music" class="on">♪ Music</button>
+   <button id="fs">⛶ Fullscreen</button><button id="rec">⏺ Record to .webm</button>
+   <span id="timer">0:00 / 0:00</span>
+  </div>
+ </div>
+ <aside class="chapters"><h3>Chapters</h3><div id="chList"></div></aside>
+</div>
+
+<section class="notes" id="notes">
+<h2>Google Flow Production Notes</h2>
+<p>This video was designed to be rebuilt in <a href="https://labs.google/flow" style="color:var(--c)">Google Flow (labs.google/flow)</a>. The in-browser version above is the reference cut; each segment below lists the Flow prompt used to generate the matching visual clip.</p>
+<h3>How to rebuild it in Google Flow</h3>
+<ol>
+<li>Open labs.google/flow, create a new project named “Learn Python with Maya”.</li>
+<li>Set a consistent style: “dark navy studio, neon violet and cyan accents, clean code-editor overlays, 16:9”. Save it as an ingredient/style reference.</li>
+<li>For each segment, paste the Flow prompt below into Text-to-Video, generate 8-second clips, and extend them in Scenebuilder until they match the listed duration.</li>
+<li>Add the narration script as voiceover (record yourself or use generated audio), then add subtitles from the transcript.</li>
+<li>Arrange clips in Scenebuilder in chapter order, add soft lo-fi background music at about -20 dB, and export at 1080p.</li>
+<li>Alternatively, press “Record to .webm” above to export this canvas version directly (music + visuals; voice captured if your browser routes speech to the tab audio — otherwise add voice in an editor).</li>
+</ol>
+<h3>Segment prompts &amp; narration</h3>
+<div id="promptList"></div>
+<details><summary>Full transcript</summary><div id="transcript"></div></details>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="python.html" style="color:var(--b)">Practice on python.html</a> · <a href="index.html" style="color:var(--b)">Back to portfolio</a></footer>
+
+<script>
+const S = [];
+function add(ch, title, dur, type, data, say, flow) { S.push({ ch, title, dur, type, data, say, flow }); }
+
+// Part 1
+add("Intro", "Learn Python with Maya", 14, "title", { sub: "An AI-Assisted Teaching Video · Maya Manzi · CS 125" },
+ "Hi, I am Maya Manzi, and welcome to Learn Python with Maya, an AI assisted teaching video for CS 125. In the next few minutes, we will go from zero to writing real Python programs.",
+ "Cinematic title card, glowing Python logo assembling from cyan particles on a dark navy background, text 'Learn Python with Maya'.");
+add("Part 1: Intro to Python", "What is Python?", 15, "bullets", ["A high-level, general-purpose language", "Readable syntax that looks like English", "Created by Guido van Rossum in 1991", "Interpreted: runs line by line"],
+ "So what is Python? Python is a high level, general purpose programming language. Its syntax is clean and readable, almost like English. It was created by Guido van Rossum in 1991, and it is interpreted, which means your code runs line by line.",
+ "Animated bullet list appearing beside a friendly snake mascot, neon violet highlights, minimal dark UI.");
+add("Part 1: Intro to Python", "Why is Python used?", 15, "bullets", ["Web development (Django, Flask)", "Data science & AI (pandas, TensorFlow)", "Automation and scripting", "Education: perfect first language"],
+ "Why do people use Python? It powers websites with Django and Flask, data science and artificial intelligence with pandas and TensorFlow, everyday automation scripts, and it is one of the best first languages for students.",
+ "Four floating glass cards labeled Web, Data, Automation, Education orbiting a central Python logo.");
+add("Part 1: Intro to Python", "Setting up your environment", 15, "bullets", ["Download Python 3 from python.org", "Use an editor: VS Code, IDLE, or Thonny", "Or code online on python.html", "Check: python3 --version"],
+ "To set up your environment, download Python 3 from python dot org. Then pick an editor like VS Code, IDLE, or Thonny. You can also code right in your browser on my python dot html page. Check your install by typing python3 dash dash version.",
+ "Screen-style animation of a terminal typing 'python3 --version', VS Code window sliding in.");
+add("Part 1: Intro to Python", "How to start", 14, "code", { code: `print("Hello, World!")`, out: "Hello, World!" },
+ "Every journey starts with one line. Type print, open parenthesis, Hello World in quotes, close parenthesis. Run it, and Python prints Hello World. Congratulations, you are a programmer!",
+ "Code editor close-up typing print Hello World, output panel glowing as text appears, confetti burst.");
+
+// Part 2
+const P2 = "Part 2: Fundamentals";
+add(P2, "Variables & Data Types", 18, "code", { code: `name = "Maya"        # str\nage = 20             # int\ngpa = 3.8            # float\nis_student = True    # bool\nprint(name, age, gpa, is_student)\nprint(type(gpa))`, out: "Maya 20 3.8 True\n<class 'float'>" },
+ "Variables store data. Here name holds a string, age holds an integer, gpa holds a float, and is student holds a boolean. Python figures out the type automatically. The type function confirms gpa is a float.",
+ "Labeled boxes dropping into memory slots, each tagged str, int, float, bool, beside typed code.");
+add(P2, "Input & Output", 16, "code", { code: `name = input("What is your name? ")\nprint("Nice to meet you,", name)\nprint(f"{name} has {len(name)} letters")`, out: "What is your name? Sam\nNice to meet you, Sam\nSam has 3 letters" },
+ "Input lets your program listen. The input function shows a prompt and returns what the user types, always as a string. Print shows output, and f strings let you drop variables right inside text with curly braces.",
+ "Chat-bubble animation: computer asks 'What is your name?', user types 'Sam', reply appears.");
+add(P2, "If / Else", 17, "code", { code: `score = 85\nif score >= 90:\n    print("Grade: A")\nelif score >= 80:\n    print("Grade: B")\nelse:\n    print("Keep practicing!")`, out: "Grade: B" },
+ "If statements let programs make decisions. Python checks each condition in order. Score is 85, which is not 90 or more, but it is at least 80, so we print Grade B. Notice the colon and the indentation, they matter in Python.",
+ "Branching road diagram with a glowing ball choosing the 'B' path, code highlighted line by line.");
+add(P2, "For & While Loops", 18, "code", { code: `for i in range(1, 4):\n    print("Lap", i)\n\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint("Liftoff!")`, out: "Lap 1\nLap 2\nLap 3\n3\n2\n1\nLiftoff!" },
+ "Loops repeat work. A for loop walks through a sequence, here range one to four gives one, two, three. A while loop keeps going as long as its condition is true. We count down from three, then print liftoff.",
+ "Race car doing three laps, then a rocket countdown 3-2-1 with liftoff, synced to code.");
+add(P2, "Functions", 17, "code", { code: `def greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\nprint(greet("Maya"))\nprint(greet("Alex", "Welcome"))`, out: "Hello, Maya!\nWelcome, Alex!" },
+ "Functions are reusable blocks of code. Use def, a name, and parameters. Greeting has a default value of Hello. Return sends a result back. Call it with different arguments to reuse the same logic.",
+ "A machine with an input funnel and output chute; names go in, greetings come out.");
+add(P2, "Lists & Dictionaries", 18, "code", { code: `fruits = ["apple", "banana"]\nfruits.append("cherry")\nprint(fruits[0], len(fruits))\n\nstudent = {"name": "Maya", "class": "CS 125"}\nstudent["grade"] = "A"\nfor key, value in student.items():\n    print(key, "->", value)`, out: "apple 3\nname -> Maya\nclass -> CS 125\ngrade -> A" },
+ "Lists hold ordered items. Append adds to the end, and index zero is the first item. Dictionaries store key value pairs, like a real dictionary. You can add new keys and loop through them with items.",
+ "Train cars labeled 0,1,2 for a list; a filing cabinet with labeled drawers for a dictionary.");
+add(P2, "OOP: Classes & Objects", 20, "code", { code: `class Dog:\n    def __init__(self, name, breed):\n        self.name = name\n        self.breed = breed\n\n    def bark(self):\n        return f"{self.name} says Woof!"\n\nbuddy = Dog("Buddy", "Golden Retriever")\nprint(buddy.bark())\nprint(buddy.breed)`, out: "Buddy says Woof!\nGolden Retriever" },
+ "Object oriented programming groups data and behavior together. A class is a blueprint. The init method sets up each new dog with a name and breed. Bark is a method. We create Buddy, a golden retriever, and call buddy dot bark.",
+ "Blueprint of a dog morphing into a cute cartoon golden retriever named Buddy with a 'Woof!' speech bubble.");
+
+// Part 3
+const P3 = "Part 3: Interactive Demos";
+add(P3, "Write & Execute Step by Step", 18, "code", { code: `numbers = [4, 8, 15]\ntotal = 0\nfor n in numbers:\n    total += n\n    print("running total:", total)\nprint("average:", total / len(numbers))`, out: "running total: 4\nrunning total: 12\nrunning total: 27\naverage: 9.0" },
+ "Let us write and run a program step by step. We start total at zero, then add each number. Watch the running total grow: four, twelve, twenty seven. Finally we divide by the length to get an average of nine point zero. Always predict the output before you run.",
+ "Debugger-style step-through, a highlight bar moving line by line with a variables panel updating.");
+add(P3, "Common Error: SyntaxError", 15, "error", { bad: `print("Hello"`, err: "SyntaxError: '(' was never closed", fix: `print("Hello")` },
+ "Now, common errors. A SyntaxError means Python cannot understand your code. Here we forgot the closing parenthesis. The fix is simple: close it.",
+ "Red error banner shaking, then a missing parenthesis flying into place and the banner turning green.");
+add(P3, "Common Error: IndentationError", 15, "error", { bad: `if True:\nprint("Yes")`, err: "IndentationError: expected an indented block", fix: `if True:\n    print("Yes")` },
+ "An IndentationError happens when code blocks are not indented. After a colon, Python expects the next line to be indented by four spaces. Add the indent, and it works.",
+ "Code line sliding right by four spaces with a ruler guide, error clearing.");
+add(P3, "Common Error: NameError", 15, "error", { bad: `print(mesage)`, err: "NameError: name 'mesage' is not defined", fix: `message = "Hi"\nprint(message)` },
+ "A NameError means you used a name Python does not know, often a typo or a variable you never created. Define the variable and spell it correctly.",
+ "Magnifying glass scanning a misspelled word, letters rearranging into the correct spelling.");
+add(P3, "Common Error: TypeError", 15, "error", { bad: `age = 20\nprint("Age: " + age)`, err: "TypeError: can only concatenate str (not \"int\") to str", fix: `age = 20\nprint("Age: " + str(age))` },
+ "A TypeError means you mixed incompatible types, like adding a string and an integer. Convert the number with str, or use an f string instead.",
+ "Puzzle pieces of different shapes refusing to fit, then one reshaping labeled str().");
+add(P3, "Practice Question 1", 16, "quiz", { q: `x = 5\nx = x * 2 + 1\nprint(x)`, a: "11" },
+ "Practice time. Pause the video and predict the output. x starts at five, then x becomes x times two plus one. Ready? The answer is eleven.",
+ "Countdown timer ring around a question card, answer card flipping over to reveal 11.");
+add(P3, "Practice Question 2", 16, "quiz", { q: `words = ["hi", "python", "go"]\nprint(len(words[1]))`, a: "6" },
+ "Question two. What does this print? words index one is python, and the length of python is six letters. The answer is six.",
+ "Question card with three word tiles, the second tile glowing and splitting into 6 letters.");
+add(P3, "Practice Question 3", 16, "quiz", { q: `def f(n):\n    return n if n < 3 else f(n - 1)\nprint(f(5))`, a: "2" },
+ "Final challenge. This function calls itself, called recursion. f of five calls f of four, then f of three, then f of two. Two is less than three, so it returns two.",
+ "Nested boxes zooming inward f(5) to f(2), then the value 2 bubbling back out.");
+
+// Part 4
+const P4 = "Part 4: Website Demo";
+add(P4, "Navigating python.html", 16, "site", { focus: "nav", label: "Navigation bar: Lessons · Editor · Exercises · Quiz · Chatbot · Videos" },
+ "Now let us tour my website, python dot html. At the top, the navigation bar takes you to lessons, the code editor, exercises, quizzes, the chatbot, and the video center.",
+ "Mock website screen recording, cursor gliding across a neon navigation bar, each tab highlighting.");
+add(P4, "Lessons", 15, "site", { focus: "lessons", label: "Lessons: step-by-step topics from basics to OOP" },
+ "The lessons section walks through every topic we covered today, from variables to classes, with examples you can copy.",
+ "Cards of lessons sliding up in a grid, cursor clicking 'Variables'.");
+add(P4, "Live Code Editor", 15, "site", { focus: "editor", label: "Editor: write Python and press Run to see output" },
+ "The live editor lets you write Python and press run to see output instantly, right in the browser. No installation needed.",
+ "Code editor panel with Run button pulsing, output console printing results.");
+add(P4, "Exercises & Quiz", 16, "site", { focus: "quiz", label: "Exercises & Quiz: practice problems with instant feedback" },
+ "Exercises give you practice problems, and the quiz checks your understanding with instant feedback and a score.",
+ "Multiple-choice quiz with a green check animation and a score meter filling.");
+add(P4, "AI Chatbot & Video Center", 16, "site", { focus: "chat", label: "AI Chatbot answers questions · Video Center hosts lessons" },
+ "Stuck? Ask the AI chatbot to explain an error or a concept. And the video center collects teaching videos like this one so you can rewatch anytime.",
+ "Chat bubbles appearing in a sidebar assistant; a video thumbnail grid below.");
+add(P4, "Practice Independently", 16, "bullets", ["Code a little every day", "Predict output before running", "Read error messages carefully", "Build small projects: calculator, quiz game"],
+ "To practice independently, code a little every day, predict output before you run, read error messages carefully, and build small projects like a calculator or a quiz game.",
+ "Calendar with daily check marks, small project icons popping up: calculator, game controller.");
+add("Outro", "Thanks for watching!", 14, "title", { sub: "Keep coding · python.html · Maya Manzi, CS 125" },
+ "Thank you for watching Learn Python with Maya. Visit python dot html to keep practicing. Happy coding!",
+ "Outro card with the Python logo, sparkles, and text 'Keep coding!' fading to dark.");
+
+const TOTAL = S.reduce((a, s) => a + s.dur, 0);
+const starts = []; { let t = 0; S.forEach(s => { starts.push(t); t += s.dur; }); }
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const W = 1280, H = 720;
+let t = 0, playing = false, last = 0, cur = -1, subsOn = true, voiceOn = true, musicOn = true;
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+document.getElementById("totalLen").textContent = "Runtime " + fmt(TOTAL);
+
+// chapters list + notes
+const chList = document.getElementById("chList");
+S.forEach((s, i) => {
+ const d = document.createElement("div"); d.className = "ch"; d.id = "ch" + i;
+ d.textContent = fmt(starts[i]) + "  " + s.title; d.title = s.ch;
+ d.onclick = () => seek(starts[i]); chList.appendChild(d);
+ const p = document.createElement("div");
+ p.innerHTML = `<h4>${i + 1}. ${s.ch} — ${s.title} (${s.dur}s)</h4><div class="prompt"><b>Flow prompt:</b> ${s.flow}</div><p><b>Narration:</b> ${s.say}</p>`;
+ document.getElementById("promptList").appendChild(p);
+ const tp = document.createElement("p"); tp.innerHTML = `<b>[${fmt(starts[i])}]</b> ${s.say}`;
+ document.getElementById("transcript").appendChild(tp);
+});
+
+// audio
+let ac, master, musicGain, dest;
+function initAudio() {
+ if (ac) return;
+ ac = new (window.AudioContext || window.webkitAudioContext)();
+ master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+ dest = ac.createMediaStreamDestination(); master.connect(dest);
+ musicGain = ac.createGain(); musicGain.gain.value = 0.05; musicGain.connect(master);
+ const chords = [[220, 277, 330], [196, 247, 294], [175, 220, 262], [196, 247, 330]];
+ let ci = 0;
+ function chord() {
+  if (playing && musicOn) {
+   chords[ci % 4].forEach(f => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1);
+    g.gain.linearRampToValueAtTime(0, ac.currentTime + 3.9);
+    o.connect(g); g.connect(musicGain); o.start(); o.stop(ac.currentTime + 4);
+   });
+   ci++;
+  }
+  setTimeout(chord, 4000);
+ }
+ chord();
+}
+function speak(text) {
+ if (!("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
+ if (!voiceOn || !playing) return;
+ const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; u.pitch = 1.05;
+ const v = speechSynthesis.getVoices().find(v => /en/i.test(v.lang) && /female|samantha|google us/i.test(v.name));
+ if (v) u.voice = v;
+ speechSynthesis.speak(u);
+}
+
+function sceneAt(time) { for (let i = S.length - 1; i >= 0; i--) if (time >= starts[i]) return i; return 0; }
+function seek(time) {
+ t = Math.max(0, Math.min(TOTAL - 0.01, time)); cur = -1;
+ if (!playing) togglePlay(); update();
+}
+function togglePlay() {
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ playing = !playing;
+ document.getElementById("play").textContent = playing ? "⏸ Pause" : "▶ Play";
+ if (playing) { last = performance.now(); cur = -1; } else speechSynthesis.cancel();
+}
+
+// drawing helpers
+function bg(time) {
+ const g = ctx.createLinearGradient(0, 0, W, H);
+ g.addColorStop(0, "#0b0f2a"); g.addColorStop(1, "#0a1f2e"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+ for (let i = 0; i < 24; i++) {
+  const x = (i * 173 + time * 12 * (1 + i % 3)) % (W + 100) - 50, y = (i * 97) % H;
+  ctx.fillStyle = i % 2 ? "rgba(124,92,255,0.08)" : "rgba(34,211,238,0.07)";
+  ctx.beginPath(); ctx.arc(x, y, 30 + (i % 5) * 14, 0, 7); ctx.fill();
+ }
+}
+function header(s) {
+ ctx.fillStyle = "#22d3ee"; ctx.font = "600 22px Outfit"; ctx.fillText(s.ch.toUpperCase(), 60, 60);
+ ctx.fillStyle = "#fff"; ctx.font = "800 46px Outfit"; ctx.fillText(s.title, 60, 115);
+ const g = ctx.createLinearGradient(60, 0, 360, 0); g.addColorStop(0, "#7c5cff"); g.addColorStop(1, "#22d3ee");
+ ctx.fillStyle = g; ctx.fillRect(60, 132, 300, 4);
+}
+function panel(x, y, w, h, title, col) {
+ ctx.fillStyle = "rgba(13,17,48,0.92)"; ctx.strokeStyle = col || "#262d55"; ctx.lineWidth = 2;
+ ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+ ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 20 + i * 18, y + 18, 6, 0, 7); ctx.fill(); });
+ ctx.fillStyle = "#9aa3d6"; ctx.font = "16px JetBrains Mono"; ctx.fillText(title, x + 80, y + 24);
+}
+const KW = /\b(def|class|return|if|elif|else|for|while|in|print|True|False|import)\b/;
+function codeLines(code, x, y, chars, size) {
+ ctx.font = (size || 22) + "px JetBrains Mono"; let n = 0;
+ code.split("\n").forEach((line, li) => {
+  const vis = line.slice(0, Math.max(0, chars - n)); n += line.length + 1;
+  let cx = x;
+  vis.split(/(\s+|[()[\]{},:.=+\-*/<>])/).forEach(tok => {
+   if (!tok) return;
+   ctx.fillStyle = tok.startsWith("#") ? "#6b7399" : KW.test(tok) && tok.match(KW)[0] === tok ? "#c792ea" : /^["f]/.test(tok) && /"/.test(tok) ? "#a5e844" : /^\d/.test(tok) ? "#f78c6c" : "#e6e9ff";
+   ctx.fillText(tok, cx, y + li * (size || 22) * 1.45); cx += ctx.measureText(tok).width;
+  });
+ });
+ return n;
+}
+function textLines(txt, x, y, col, size) {
+ ctx.fillStyle = col; ctx.font = (size || 22) + "px JetBrains Mono";
+ txt.split("\n").forEach((l, i) => ctx.fillText(l, x, y + i * (size || 22) * 1.45));
+}
+
+function draw(s, lt) {
+ bg(t);
+ const k = Math.min(1, lt / 0.8);
+ ctx.globalAlpha = k;
+ if (s.type === "title") {
+  ctx.textAlign = "center";
+  ctx.save(); ctx.translate(W / 2, 250); ctx.rotate(Math.sin(lt) * 0.05);
+  ctx.fillStyle = "#3776ab"; ctx.beginPath(); ctx.roundRect(-70, -70, 140, 70, 20); ctx.fill();
+  ctx.fillStyle = "#ffd43b"; ctx.beginPath(); ctx.roundRect(-70, 0, 140, 70, 20); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "800 60px Outfit"; ctx.fillText("Py", 0, 22); ctx.restore();
+  const g = ctx.createLinearGradient(300, 0, 980, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#22d3ee");
+  ctx.fillStyle = g; ctx.font = "800 64px Outfit"; ctx.fillText(s.title, W / 2, 420);
+  ctx.fillStyle = "#9aa3d6"; ctx.font = "28px Outfit"; ctx.fillText(s.data.sub, W / 2, 475);
+  ctx.textAlign = "left";
+ } else if (s.type === "bullets") {
+  header(s);
+  s.data.forEach((b, i) => {
+   const a = Math.max(0, Math.min(1, (lt - 1 - i * 2.2) / 0.6)); if (!a) return;
+   ctx.globalAlpha = a; const x = 100 + (1 - a) * 60, y = 220 + i * 95;
+   ctx.fillStyle = "rgba(124,92,255,0.18)"; ctx.beginPath(); ctx.roundRect(x - 30, y - 45, 1000, 70, 14); ctx.fill();
+   ctx.fillStyle = "#22d3ee"; ctx.font = "800 30px Outfit"; ctx.fillText("0" + (i + 1), x - 10, y);
+   ctx.fillStyle = "#fff"; ctx.font = "600 32px Outfit"; ctx.fillText(b, x + 50, y);
+  });
+ } else if (s.type === "code") {
+  header(s);
+  panel(60, 160, 740, 460, "main.py");
+  const chars = Math.floor(Math.max(0, lt - 0.8) * 28);
+  const total = codeLines(s.data.code, 90, 225, chars, 22);
+  if (chars < total && Math.floor(lt * 2) % 2) { ctx.fillStyle = "#22d3ee"; ctx.fillRect(90, 210, 0, 0); }
+  panel(830, 160, 390, 460, "Output", chars >= total ? "#22d3ee" : null);
+  if (chars >= total) {
+   ctx.fillStyle = "#28c840"; ctx.font = "600 18px Outfit"; ctx.fillText("▶ Run", 860, 215);
+   const outChars = Math.floor((lt - (total / 28 + 1.2)) * 40);
+   textLines(s.data.out.slice(0, Math.max(0, outChars)), 860, 255, "#a5e844", 20);
+  }
+ } else if (s.type === "error") {
+  header(s);
+  const fixed = lt > s.dur * 0.55;
+  panel(60, 170, 560, 300, fixed ? "fixed.py ✓" : "broken.py ✗", fixed ? "#28c840" : "#e11d48");
+  codeLines(fixed ? s.data.fix : s.data.bad, 90, 240, 999, 24);
+  ctx.fillStyle = fixed ? "rgba(40,200,64,0.15)" : "rgba(225,29,72,0.18)";
+  const sh = fixed ? 0 : Math.sin(lt * 30) * Math.max(0, 1 - lt) * 8;
+  ctx.beginPath(); ctx.roundRect(650 + sh, 170, 570, 300, 14); ctx.fill();
+  ctx.fillStyle = fixed ? "#28c840" : "#ff6b81"; ctx.font = "800 30px Outfit";
+  ctx.fillText(fixed ? "✓ Fixed!" : "✗ Error", 680 + sh, 225);
+  ctx.font = "19px JetBrains Mono"; ctx.fillStyle = "#fff";
+  const msg = fixed ? "Program runs successfully." : s.data.err;
+  msg.match(/.{1,46}(\s|$)/g).forEach((l, i) => ctx.fillText(l, 680 + sh, 275 + i * 30));
+  ctx.fillStyle = "#facc15"; ctx.font = "600 24px Outfit";
+  ctx.fillText(fixed ? "Tip: read the last line of the traceback first." : "What went wrong? Watch the fix…", 60, 530);
+ } else if (s.type === "quiz") {
+  header(s);
+  panel(60, 170, 620, 320, "question.py");
+  codeLines(s.data.q, 90, 240, 999, 24);
+  const revealAt = s.dur * 0.62, cx = 950, cy = 330;
+  if (lt < revealAt) {
+   const left = Math.ceil(revealAt - lt);
+   ctx.strokeStyle = "#262d55"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, 7); ctx.stroke();
+   ctx.strokeStyle = "#7c5cff"; ctx.beginPath(); ctx.arc(cx, cy, 110, -1.57, -1.57 + 6.283 * (lt / revealAt)); ctx.stroke();
+   ctx.fillStyle = "#fff"; ctx.font = "800 70px Outfit"; ctx.textAlign = "center"; ctx.fillText(left, cx, cy + 25);
+   ctx.font = "600 24px Outfit"; ctx.fillStyle = "#facc15"; ctx.fillText("⏸ Pause & predict the output!", cx, cy + 170);
+  } else {
+   ctx.textAlign = "center"; ctx.fillStyle = "rgba(40,200,64,0.18)"; ctx.beginPath(); ctx.roundRect(cx - 200, cy - 130, 400, 260, 20); ctx.fill();
+   ctx.fillStyle = "#28c840"; ctx.font = "600 28px Outfit"; ctx.fillText("Answer", cx, cy - 60);
+   ctx.fillStyle = "#fff"; ctx.font = "800 100px JetBrains Mono"; ctx.fillText(s.data.a, cx, cy + 60);
+  }
+  ctx.textAlign = "left";
+ } else if (s.type === "site") {
+  header(s);
+  panel(60, 160, 1160, 470, "localhost / python.html");
+  const tabs = ["Lessons", "Editor", "Exercises", "Quiz", "Chatbot", "Videos"];
+  const map = { nav: -1, lessons: 0, editor: 1, quiz: 3, chat: 4 };
+  const fi = map[s.data.focus];
+  tabs.forEach((tb, i) => {
+   const hl = fi === -1 ? Math.floor(lt * 0.8) % 6 === i : fi === i || (s.data.focus === "quiz" && i === 2) || (s.data.focus === "chat" && i === 5);
+   ctx.fillStyle = hl ? "#7c5cff" : "#1b2150"; ctx.beginPath(); ctx.roundRect(90 + i * 150, 200, 135, 40, 10); ctx.fill();
+   ctx.fillStyle = "#fff"; ctx.font = "600 18px Outfit"; ctx.fillText(tb, 110 + i * 150, 227);
+  });
+  const f = s.data.focus;
+  if (f === "nav" || f === "lessons") {
+   ["Variables", "Input/Output", "If/Else", "Loops", "Functions", "Lists & Dicts", "OOP", "Errors"].forEach((l, i) => {
+    const a = Math.max(0, Math.min(1, lt - 1 - i * 0.3)); ctx.globalAlpha = a;
+    const x = 90 + (i % 4) * 280, y = 270 + Math.floor(i / 4) * 150 + (1 - a) * 30;
+    ctx.fillStyle = "#162055"; ctx.beginPath(); ctx.roundRect(x, y, 260, 130, 12); ctx.fill();
+    ctx.fillStyle = "#22d3ee"; ctx.font = "600 16px Outfit"; ctx.fillText("Lesson " + (i + 1), x + 20, y + 40);
+    ctx.fillStyle = "#fff"; ctx.font = "800 24px Outfit"; ctx.fillText(l, x + 20, y + 80);
+   });
+   ctx.globalAlpha = 1;
+  } else if (f === "editor") {
+   ctx.fillStyle = "#0a0d22"; ctx.fillRect(90, 270, 640, 320);
+   codeLines(`for i in range(3):\n    print("Hi", i)`, 110, 320, Math.floor(lt * 15), 22);
+   ctx.fillStyle = lt > 4 ? "#28c840" : "#1b2150"; ctx.beginPath(); ctx.roundRect(760, 270, 140, 50, 10); ctx.fill();
+   ctx.fillStyle = "#fff"; ctx.font = "800 22px Outfit"; ctx.fillText("▶ Run", 790, 303);
+   ctx.fillStyle = "#000"; ctx.fillRect(760, 340, 430, 250);
+   if (lt > 4.5) textLines("Hi 0\nHi 1\nHi 2", 780, 380, "#a5e844", 22);
+  } else if (f === "quiz") {
+   ctx.fillStyle = "#fff"; ctx.font = "600 26px Outfit"; ctx.fillText("Q: What does len([1, 2, 3]) return?", 90, 310);
+   ["2", "3", "4", "Error"].forEach((o, i) => {
+    const ok = i === 1 && lt > 5;
+    ctx.fillStyle = ok ? "#28c840" : "#1b2150"; ctx.beginPath(); ctx.roundRect(90, 340 + i * 62, 500, 50, 10); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "22px Outfit"; ctx.fillText(String.fromCharCode(65 + i) + ")  " + o + (ok ? "   ✓ Correct!" : ""), 110, 373 + i * 62);
+   });
+   ctx.fillStyle = "#1b2150"; ctx.fillRect(700, 400, 440, 30);
+   ctx.fillStyle = "#22d3ee"; ctx.fillRect(700, 400, 440 * Math.min(0.8, lt / 12), 30);
+   ctx.fillStyle = "#fff"; ctx.fillText("Score", 700, 385);
+  } else if (f === "chat") {
+   const msgs = [["You", "What is a TypeError?"], ["AI", "It happens when types don't mix, e.g. \"a\" + 1."], ["You", "How do I fix it?"], ["AI", "Convert with str(1) or use an f-string!"]];
+   msgs.forEach((m, i) => {
+    if (lt < 1 + i * 2) return;
+    const me = m[0] === "You", x = me ? 90 : 160;
+    ctx.fillStyle = me ? "#7c5cff" : "#164e63"; ctx.beginPath(); ctx.roundRect(x, 270 + i * 62, 560, 50, 14); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "20px Outfit"; ctx.fillText(m[0] + ": " + m[1], x + 18, 302 + i * 62);
+   });
+   for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = "#162055"; ctx.beginPath(); ctx.roundRect(800, 270 + i * 110, 380, 95, 12); ctx.fill();
+    ctx.fillStyle = "#facc15"; ctx.font = "30px Outfit"; ctx.fillText("▶", 825, 330 + i * 110);
+    ctx.fillStyle = "#fff"; ctx.font = "600 20px Outfit"; ctx.fillText(["Python Basics", "Loops Explained", "This Video!"][i], 870, 327 + i * 110);
+   }
+  }
+  ctx.fillStyle = "#facc15"; ctx.font = "600 22px Outfit"; ctx.fillText(s.data.label, 60, 665);
+ }
+ ctx.globalAlpha = 1;
+ // subtitles
+ if (subsOn) {
+  const words = s.say.split(" "), per = s.dur / words.length;
+  const idx = Math.floor(lt / per), chunk = 14, st = Math.floor(idx / chunk) * chunk;
+  const line = words.slice(st, st + chunk).join(" ");
+  ctx.font = "600 26px Outfit"; const w = ctx.measureText(line).width;
+  ctx.fillStyle = "rgba(0,0,0,0.7)"; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 16, H - 66, w + 32, 44, 10); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(line, W / 2, H - 35); ctx.textAlign = "left";
+ }
+ // watermark
+ ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.font = "16px Outfit"; ctx.fillText("Maya Manzi · CS 125", W - 190, 40);
+}
+
+function update() {
+ const i = sceneAt(t);
+ if (i !== cur) {
+  cur = i; speak(S[i].say);
+  document.querySelectorAll(".ch").forEach(e => e.classList.remove("act"));
+  const el = document.getElementById("ch" + i); el.classList.add("act"); el.scrollIntoView({ block: "nearest" });
+ }
+ draw(S[i], t - starts[i]);
+ document.getElementById("progFill").style.width = (t / TOTAL * 100) + "%";
+ document.getElementById("timer").textContent = fmt(t) + " / " + fmt(TOTAL);
+}
+function loop(now) {
+ if (playing) {
+  t += (now - last) / 1000;
+  if (t >= TOTAL) { t = TOTAL - 0.01; togglePlay(); if (recorder && recorder.state === "recording") recorder.stop(); }
+ }
+ last = now; update(); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// controls
+const $ = id => document.getElementById(id);
+$("play").onclick = togglePlay;
+$("prev").onclick = () => seek(starts[Math.max(0, sceneAt(t) - 1)]);
+$("next").onclick = () => seek(starts[Math.min(S.length - 1, sceneAt(t) + 1)]);
+$("prog").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); };
+$("subs").onclick = e => { subsOn = !subsOn; e.target.classList.toggle("on", subsOn); };
+$("mute").onclick = e => { voiceOn = !voiceOn; e.target.textContent = voiceOn ? "🔊 Voice" : "🔇 Voice"; if (!voiceOn) speechSynthesis.cancel(); else cur = -1; };
+$("music").onclick = e => { musicOn = !musicOn; e.target.classList.toggle("on", musicOn); };
+$("fs").onclick = () => { const st = document.querySelector(".stage"); document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen(); };
+document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); togglePlay(); } });
+
+let recorder = null, chunks = [];
+$("rec").onclick = () => {
+ if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ const stream = cv.captureStream(30);
+ dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+ const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
+ recorder = new MediaRecorder(stream, { mimeType: mime }); chunks = [];
+ recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+ recorder.onstop = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+  a.download = "learn-python-with-maya.webm"; a.click();
+  $("rec").classList.remove("recording"); $("rec").textContent = "⏺ Record to .webm";
+ };
+ recorder.start(1000); $("rec").classList.add("recording"); $("rec").textContent = "⏹ Stop & Save";
+ t = 0; cur = -1; if (!playing) togglePlay();
+};
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>

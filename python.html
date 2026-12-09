@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Program Development | Maya Manzi – CS 125</title>
+<meta name="description" content="Interactive Python program development guide by Maya Manzi (CS 125): program life cycle, IPO, live Python editor, exercises, flowcharts, videos, quiz and AI assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d17;--bg2:#121527;--card:rgba(255,255,255,.04);--bd:rgba(255,255,255,.09);--tx:#e6e8f2;--mu:#9aa0b8;--a1:#7c5cff;--a2:#22d3ee;--a3:#f472b6;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:radial-gradient(circle at 15% 0%,#1c1840 0,transparent 45%),radial-gradient(circle at 90% 30%,#0e2a3a 0,transparent 40%),var(--bg);color:var(--tx);line-height:1.65}
+code,pre,textarea,.mono{font-family:"Fira Code",monospace}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,13,23,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 20px;overflow-x:auto}
+.brand{font-weight:800;margin-right:12px;white-space:nowrap;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;color:transparent}
+nav a{color:var(--mu);text-decoration:none;font-size:.85rem;padding:6px 10px;border-radius:8px;white-space:nowrap;transition:.2s}
+nav a:hover,nav a.active{color:#fff;background:rgba(124,92,255,.2)}
+header{max-width:1200px;margin:auto;padding:80px 20px 40px;text-align:center}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;background:linear-gradient(90deg,#fff,var(--a2),var(--a1));-webkit-background-clip:text;color:transparent}
+header p{color:var(--mu);max-width:700px;margin:14px auto}
+.badge{display:inline-block;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;font-size:.8rem;color:var(--a2);margin-bottom:14px}
+section{max-width:1200px;margin:auto;padding:60px 20px;scroll-margin-top:60px}
+h2{font-size:2rem;margin-bottom:8px}
+h2 span{color:var(--a2)}
+h3{margin:18px 0 8px;color:#fff}
+.sub{color:var(--mu);margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;transition:.25s}
+.card:hover{border-color:rgba(124,92,255,.45);transform:translateY(-2px)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a1),var(--a2));font-weight:700;margin-right:8px;font-size:.9rem}
+p{margin:6px 0}ul{margin:8px 0 8px 20px}
+pre{background:#070912;border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto;font-size:.88rem;color:#c9d1ff}
+textarea,input[type=text],input[type=number],select{width:100%;background:#070912;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:.92rem;outline:none}
+textarea{min-height:180px;resize:vertical;tab-size:4}
+textarea:focus,input:focus,select:focus{border-color:var(--a1)}
+.btn{background:linear-gradient(135deg,var(--a1),#5b3fe0);color:#fff;border:0;padding:9px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-family:Inter;transition:.2s;font-size:.88rem}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.sec{background:rgba(255,255,255,.08);border:1px solid var(--bd)}
+.btn.cy{background:linear-gradient(135deg,#0ea5b7,var(--a2));color:#04121a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.out{background:#04060c;border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:60px;white-space:pre-wrap;font-family:"Fira Code";font-size:.88rem;color:var(--ok)}
+.out.err{color:var(--bad)}
+.status{font-size:.82rem;color:var(--warn)}
+.status.ready{color:var(--ok)}
+svg text{font-family:Inter;fill:#fff}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tag{font-size:.75rem;color:var(--a3);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.q-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.03);color:var(--tx);cursor:pointer;font-family:Inter;font-size:.95rem;transition:.2s}
+.q-opt:hover{border-color:var(--a1)}
+.q-opt.correct{border-color:var(--ok);background:rgba(52,211,153,.12)}
+.q-opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.progress{height:6px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:.4s}
+.code-lines div{padding:2px 8px;border-radius:6px;font-family:"Fira Code";font-size:.88rem;white-space:pre;transition:.25s}
+.code-lines div.hl{background:rgba(251,191,36,.2);color:var(--warn)}
+.fnode{transition:.25s}
+.fnode.hl rect,.fnode.hl ellipse,.fnode.hl polygon{stroke:var(--warn);stroke-width:4;filter:drop-shadow(0 0 8px #fbbf24)}
+.chat{display:flex;flex-direction:column;height:520px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;animation:pop .25s}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--a1),#5b3fe0)}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--bd)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.chip{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:var(--a2);padding:6px 12px;border-radius:99px;font-size:.8rem;cursor:pointer}
+.chip:hover{background:rgba(34,211,238,.2)}
+.hidden{display:none}
+footer{text-align:center;color:var(--mu);padding:40px;border-top:1px solid var(--bd);font-size:.85rem}
+.legend div{display:flex;gap:12px;align-items:center;margin:8px 0}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+<span class="brand">Maya Manzi · CS 125</span>
+<a href="index.html">← Home</a>
+<a href="#intro">Intro</a><a href="#ipo">IPO</a><a href="#editor">Editor</a><a href="#fundamentals">Fundamentals</a><a href="#exercises">Exercises</a><a href="#flowcharts">Flowcharts</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a><a href="#chatbot">AI Assistant</a>
+</div></nav>
+
+<header>
+<span class="badge">CS 125 · Python Program Development</span>
+<h1>Learn Python Program Development</h1>
+<p>An interactive guide by <strong>Maya Manzi</strong> — from problem identification to running real Python code in your browser.</p>
+<div class="row" style="justify-content:center"><a href="#editor" class="btn">Open the Editor</a><a href="#quiz" class="btn sec">Take the Quiz</a></div>
+</header>
+
+<main>
+<!-- 1 INTRO -->
+<section id="intro">
+<h2>1. Introduction to <span>Program Development</span></h2>
+<p class="sub">How ideas become working software.</p>
+<div class="grid">
+<div class="card"><h3>What is Program Development?</h3><p>Program development is the structured process of planning, designing, writing, testing and maintaining a computer program that solves a specific problem.</p></div>
+<div class="card"><h3>What is a Computer Program?</h3><p>A computer program is a set of step-by-step instructions that tells a computer exactly what to do, written so that the machine can execute it.</p></div>
+<div class="card"><h3>What is a Programming Language?</h3><p>A programming language (like Python) is a formal language with rules (syntax) and meaning (semantics) used by humans to write instructions a computer can understand.</p></div>
+<div class="card"><h3>Why is it Important?</h3><p>Following a development process reduces errors, saves time and money, produces readable and maintainable code, and makes sure the program actually solves the real problem.</p></div>
+</div>
+<h3 style="margin-top:34px">Major Steps of the Program Development Life Cycle</h3>
+<div class="g2" style="align-items:center">
+<div>
+<div class="card" style="margin-bottom:10px"><span class="num">1</span><b>Problem identification</b><p>Clearly define what problem needs solving and who it is for.</p></div>
+<div class="card" style="margin-bottom:10px"><span class="num">2</span><b>Problem analysis</b><p>Determine the inputs, required outputs, processing and constraints.</p></div>
+<div class="card" style="margin-bottom:10px"><span class="num">3</span><b>Algorithm design</b><p>Write a precise step-by-step solution (often as pseudocode).</p></div>
+<div class="card" style="margin-bottom:10px"><span class="num">4</span><b>Flowchart development</b><p>Draw the algorithm visually using standard symbols to show logic flow.</p></div>
+<div class="card" style="margin-bottom:10px"><span class="num">5</span><b>Coding &amp; implementation</b><p>Translate the algorithm into a programming language like Python.</p></div>
+<div class="card" style="margin-bottom:10px"><span class="num">6</span><b>Testing &amp; debugging</b><p>Run the program with test data, find errors (bugs) and fix them.</p></div>
+<div class="card"><span class="num">7</span><b>Documentation &amp; maintenance</b><p>Write comments and guides; update and improve the program over time.</p></div>
+</div>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 440 440" width="100%" style="max-width:440px" role="img" aria-label="Program development life cycle diagram">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<circle cx="220" cy="220" r="150" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2" stroke-dasharray="6 6"/>
+<g id="cycle"></g>
+<text x="220" y="212" text-anchor="middle" font-size="18" font-weight="800">Program</text>
+<text x="220" y="236" text-anchor="middle" font-size="18" font-weight="800">Life Cycle</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 2 IPO -->
+<section id="ipo">
+<h2>2. Input → <span>Process</span> → Output</h2>
+<p class="sub">Every program takes input, processes it, and produces output.</p>
+<div class="g2">
+<div class="card">
+<pre>name = input("Enter your name: ")
+print("Hello,", name)</pre>
+<svg viewBox="0 0 460 120" width="100%" style="margin-top:14px">
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker></defs>
+<rect x="5" y="30" width="120" height="60" rx="12" fill="#7c5cff"/><text x="65" y="57" text-anchor="middle" font-weight="700">INPUT</text><text x="65" y="76" text-anchor="middle" font-size="11">name typed</text>
+<line x1="128" y1="60" x2="165" y2="60" stroke="#22d3ee" stroke-width="3" marker-end="url(#ar2)"/>
+<rect x="170" y="30" width="120" height="60" rx="12" fill="#0e7490"/><text x="230" y="57" text-anchor="middle" font-weight="700">PROCESS</text><text x="230" y="76" text-anchor="middle" font-size="11">join "Hello," + name</text>
+<line x1="293" y1="60" x2="330" y2="60" stroke="#22d3ee" stroke-width="3" marker-end="url(#ar2)"/>
+<rect x="335" y="30" width="120" height="60" rx="12" fill="#be185d"/><text x="395" y="57" text-anchor="middle" font-weight="700">OUTPUT</text><text x="395" y="76" text-anchor="middle" font-size="11">Hello, Maya</text>
+</svg>
+<p><b style="color:#a78bfa">Input:</b> <code>input()</code> pauses and reads text the user types; it is stored in the variable <code>name</code>.</p>
+<p><b style="color:var(--a2)">Process:</b> the program prepares the message by combining "Hello," with the stored name.</p>
+<p><b style="color:var(--a3)">Output:</b> <code>print()</code> displays the result on the screen.</p>
+</div>
+<div class="card">
+<h3>Try it yourself</h3>
+<input type="text" id="ipoName" placeholder="Enter your name...">
+<div class="row"><button class="btn" id="ipoBtn">Run Program</button></div>
+<div class="out" id="ipoOut">Output will appear here</div>
+</div>
+</div>
+<h3 style="margin-top:30px">Real-World IPO Examples</h3>
+<div class="grid">
+<div class="card"><span class="tag">Calculator</span><p><b>I:</b> two numbers · <b>P:</b> add · <b>O:</b> sum</p>
+<div class="row"><input type="number" id="c1" placeholder="a" style="width:45%"><input type="number" id="c2" placeholder="b" style="width:45%"></div>
+<button class="btn cy" id="calcBtn">Calculate</button><div class="out" id="calcOut" style="margin-top:8px"></div></div>
+<div class="card"><span class="tag">Student Grade</span><p><b>I:</b> score · <b>P:</b> compare to criteria · <b>O:</b> letter</p>
+<input type="number" id="gScore" placeholder="Score 0-100"><div class="row"><button class="btn cy" id="gradeBtn">Get Grade</button></div><div class="out" id="gradeOut"></div></div>
+<div class="card"><span class="tag">Shopping Total</span><p><b>I:</b> price, quantity · <b>P:</b> price × qty + 7% tax · <b>O:</b> total</p>
+<div class="row"><input type="number" id="sp" placeholder="Price" style="width:45%"><input type="number" id="sq" placeholder="Qty" style="width:45%"></div>
+<button class="btn cy" id="shopBtn">Compute Total</button><div class="out" id="shopOut" style="margin-top:8px"></div></div>
+</div>
+</section>
+
+<!-- 3 EDITOR -->
+<section id="editor">
+<h2>3. Interactive <span>Python Editor</span></h2>
+<p class="sub">Real Python running in your browser via Pyodide. <code>input()</code> opens a prompt box.</p>
+<div class="g2">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span class="status" id="pyStatus">⏳ Loading Python (Pyodide)...</span>
+<select id="exSelect" style="width:auto"><option value="">Load example...</option><option value="hello">Hello Name</option><option value="calc">Simple Calculator</option><option value="loop">Countdown Loop</option><option value="func">Area Function</option></select></div>
+<textarea id="code" spellcheck="false" style="min-height:280px"></textarea>
+<div class="row"><button class="btn" id="runBtn">▶ Run</button><button class="btn sec" id="resetBtn">↺ Reset</button></div>
+</div>
+<div class="card"><h3>Output</h3><div class="out" id="pyOut" style="min-height:220px">Press Run to execute your code.</div>
+<h3>Instructions</h3><ul><li>Type or edit Python code on the left.</li><li>Click <b>Run</b>; when <code>input()</code> runs, a prompt box asks for a value.</li><li>Use the dropdown to load examples, or <b>Reset</b> for the starter program.</li><li>Press Tab to indent with 4 spaces.</li></ul></div>
+</div>
+</section>
+
+<!-- 4 FUNDAMENTALS -->
+<section id="fundamentals">
+<h2>4. Python <span>Fundamentals</span></h2>
+<p class="sub">Core building blocks — click "Try it" to load each into the editor.</p>
+<div class="grid" id="fundGrid"></div>
+</section>
+
+<!-- 5 EXERCISES -->
+<section id="exercises">
+<h2>5. Practice <span>Exercises</span></h2>
+<p class="sub">Write, run and check your solutions.</p>
+<div id="exList" style="display:grid;gap:18px"></div>
+</section>
+
+<!-- 6 FLOWCHARTS -->
+<section id="flowcharts">
+<h2>6. <span>Flowcharts</span></h2>
+<p class="sub">Visual algorithms mapped to Python code.</p>
+<div class="card legend" style="margin-bottom:18px"><h3>Flowchart Symbols</h3>
+<div class="grid">
+<div><svg width="70" height="40"><ellipse cx="35" cy="20" rx="32" ry="16" fill="#7c5cff"/></svg><span><b>Oval (Terminal)</b> – Start or End of the program.</span></div>
+<div><svg width="70" height="40"><polygon points="14,4 68,4 56,36 2,36" fill="#0e7490"/></svg><span><b>Parallelogram</b> – Input or Output (input(), print()).</span></div>
+<div><svg width="70" height="40"><rect x="4" y="4" width="62" height="32" rx="3" fill="#475569"/></svg><span><b>Rectangle</b> – Process / calculation.</span></div>
+<div><svg width="70" height="40"><polygon points="35,2 68,20 35,38 2,20" fill="#b45309"/></svg><span><b>Diamond</b> – Decision (yes/no, if).</span></div>
+<div><svg width="70" height="40"><line x1="5" y1="20" x2="60" y2="20" stroke="#22d3ee" stroke-width="3" marker-end="url(#ar2)"/></svg><span><b>Arrow</b> – Direction of flow.</span></div>
+</div></div>
+<h3>Even / Odd Flowchart</h3>
+<div class="g2">
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 400 560" width="100%" style="max-width:380px">
+<defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker></defs>
+<g stroke="#22d3ee" stroke-width="2.5" fill="none">
+<line x1="200" y1="60" x2="200" y2="95" marker-end="url(#ar3)"/><line x1="200" y1="155" x2="200" y2="190" marker-end="url(#ar3)"/><line x1="200" y1="240" x2="200" y2="275" marker-end="url(#ar3)"/>
+<polyline points="120,330 80,330 80,385" marker-end="url(#ar3)"/><polyline points="280,330 320,330 320,385" marker-end="url(#ar3)"/>
+<polyline points="80,445 80,480 165,480" marker-end="url(#ar3)"/><polyline points="320,445 320,480 235,480"/>
+</g>
+<text x="95" y="320" font-size="13" fill="#34d399">Yes</text><text x="285" y="320" font-size="13" fill="#f87171">No</text>
+<g class="fnode" id="ef0"><ellipse cx="200" cy="35" rx="70" ry="25" fill="#7c5cff" stroke="transparent"/><text x="200" y="40" text-anchor="middle">Start</text></g>
+<g class="fnode" id="ef1"><polygon points="140,100 320,100 260,150 80,150" fill="#0e7490" stroke="transparent"/><text x="200" y="130" text-anchor="middle" font-size="13">Input num</text></g>
+<g class="fnode" id="ef2"><rect x="120" y="195" width="160" height="45" rx="4" fill="#475569" stroke="transparent"/><text x="200" y="222" text-anchor="middle" font-size="13">r = num % 2</text></g>
+<g class="fnode" id="ef3"><polygon points="200,280 280,330 200,380 120,330" fill="#b45309" stroke="transparent"/><text x="200" y="335" text-anchor="middle" font-size="13">r == 0 ?</text></g>
+<g class="fnode" id="ef4"><polygon points="40,390 170,390 120,445 -10,445" fill="#0e7490" stroke="transparent"/><text x="80" y="422" text-anchor="middle" font-size="12">Print "Even"</text></g>
+<g class="fnode" id="ef5"><polygon points="280,390 410,390 360,445 230,445" fill="#0e7490" stroke="transparent"/><text x="320" y="422" text-anchor="middle" font-size="12">Print "Odd"</text></g>
+<g class="fnode" id="ef6"><ellipse cx="200" cy="510" rx="70" ry="25" fill="#7c5cff" stroke="transparent"/><text x="200" y="515" text-anchor="middle">End</text></g>
+</svg></div>
+<div class="card"><h3>Mapped Python Code</h3>
+<div class="code-lines" id="eoCode"></div>
+<div class="row" style="margin-top:16px"><input type="number" id="eoNum" placeholder="Enter a number" style="width:160px"><button class="btn" id="eoStep">Step ▶</button><button class="btn sec" id="eoReset">Reset</button></div>
+<div class="out" id="eoOut">Enter a number and click Step to trace the algorithm.</div>
+<ul style="margin-top:12px;color:var(--mu);font-size:.9rem"><li>Oval Start/End ↔ program begins/finishes</li><li>Parallelogram ↔ <code>input()</code> / <code>print()</code></li><li>Rectangle ↔ <code>num % 2</code></li><li>Diamond ↔ <code>if ... else</code></li></ul>
+</div></div>
+<h3 style="margin-top:30px">Grade Calculator Flowchart</h3>
+<div class="g2"><div class="card" style="text-align:center">
+<svg viewBox="0 0 520 600" width="100%" style="max-width:500px">
+<g stroke="#22d3ee" stroke-width="2.5" fill="none">
+<line x1="160" y1="55" x2="160" y2="80" marker-end="url(#ar3)"/><line x1="160" y1="125" x2="160" y2="150" marker-end="url(#ar3)"/>
+<line x1="160" y1="220" x2="160" y2="240" marker-end="url(#ar3)"/><line x1="160" y1="310" x2="160" y2="330" marker-end="url(#ar3)"/><line x1="160" y1="400" x2="160" y2="420" marker-end="url(#ar3)"/><line x1="160" y1="490" x2="160" y2="510" marker-end="url(#ar3)"/>
+<line x1="225" y1="185" x2="300" y2="185" marker-end="url(#ar3)"/><line x1="225" y1="275" x2="300" y2="275" marker-end="url(#ar3)"/><line x1="225" y1="365" x2="300" y2="365" marker-end="url(#ar3)"/><line x1="225" y1="455" x2="300" y2="455" marker-end="url(#ar3)"/>
+<polyline points="420,185 470,185 470,570 230,570" marker-end="url(#ar3)"/><line x1="420" y1="275" x2="470" y2="275"/><line x1="420" y1="365" x2="470" y2="365"/><line x1="420" y1="455" x2="470" y2="455"/>
+<line x1="160" y1="545" x2="160" y2="550"/>
+</g>
+<ellipse cx="160" cy="32" rx="60" ry="22" fill="#7c5cff"/><text x="160" y="37" text-anchor="middle">Start</text>
+<polygon points="110,82 250,82 210,125 70,125" fill="#0e7490"/><text x="160" y="108" text-anchor="middle" font-size="13">Input score</text>
+<g font-size="12">
+<polygon points="160,150 225,185 160,220 95,185" fill="#b45309"/><text x="160" y="189" text-anchor="middle">≥ 90?</text>
+<polygon points="160,240 225,275 160,310 95,275" fill="#b45309"/><text x="160" y="279" text-anchor="middle">≥ 80?</text>
+<polygon points="160,330 225,365 160,400 95,365" fill="#b45309"/><text x="160" y="369" text-anchor="middle">≥ 70?</text>
+<polygon points="160,420 225,455 160,490 95,455" fill="#b45309"/><text x="160" y="459" text-anchor="middle">≥ 60?</text>
+<polygon points="320,165 430,165 410,205 300,205" fill="#0e7490"/><text x="365" y="190" text-anchor="middle">Print A</text>
+<polygon points="320,255 430,255 410,295 300,295" fill="#0e7490"/><text x="365" y="280" text-anchor="middle">Print B</text>
+<polygon points="320,345 430,345 410,385 300,385" fill="#0e7490"/><text x="365" y="370" text-anchor="middle">Print C</text>
+<polygon points="320,435 430,435 410,475 300,475" fill="#0e7490"/><text x="365" y="460" text-anchor="middle">Print D</text>
+<polygon points="120,510 220,510 200,545 100,545" fill="#0e7490"/><text x="160" y="532" text-anchor="middle">Print F</text>
+<text x="235" y="178" fill="#34d399">Yes</text><text x="235" y="268" fill="#34d399">Yes</text><text x="235" y="358" fill="#34d399">Yes</text><text x="235" y="448" fill="#34d399">Yes</text>
+<text x="168" y="235" fill="#f87171">No</text><text x="168" y="325" fill="#f87171">No</text><text x="168" y="415" fill="#f87171">No</text><text x="168" y="505" fill="#f87171">No</text>
+</g>
+<ellipse cx="160" cy="575" rx="60" ry="20" fill="#7c5cff" opacity=".95"/><text x="160" y="580" text-anchor="middle">End</text>
+</svg></div>
+<div class="card"><h3>Matching Python Code</h3>
+<pre>score = int(input("Enter score: "))
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")</pre>
+<p>Each diamond is one <code>if</code>/<code>elif</code> test. The first "Yes" path prints a grade and jumps to End; the final "No" path is the <code>else</code>.</p>
+<button class="btn" data-try="grade" style="margin-top:10px">Try it in Editor</button>
+</div></div>
+</section>
+
+<!-- 7 VIDEOS -->
+<section id="videos">
+<h2>7. Video <span>Learning Center</span></h2>
+<p class="sub">Curated tutorials organized by topic.</p>
+<div class="g2" id="videoGrid"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section id="quiz">
+<h2>8. Knowledge <span>Quiz</span></h2>
+<p class="sub">Test what you have learned.</p>
+<div class="card" style="max-width:760px;margin:auto">
+<div class="row" style="justify-content:space-between"><span id="qCount" class="mono"></span><span id="qScore" class="mono" style="color:var(--ok)"></span></div>
+<div class="progress"><div id="qBar" style="width:0"></div></div>
+<div id="qBody"></div>
+<div class="row"><button class="btn" id="qNext" disabled>Next →</button><button class="btn sec" id="qRestart">Restart</button></div>
+</div>
+</section>
+
+<!-- 9 CHATBOT -->
+<section id="chatbot">
+<h2>9. AI <span>Programming Assistant</span></h2>
+<p class="sub">🔒 Local AI assistant — runs entirely in your browser. No API key is used or exposed. Paste code for a line-by-line explanation.</p>
+<div class="card chat" style="max-width:860px;margin:auto">
+<div class="msgs" id="msgs"></div>
+<div class="row" id="chips"></div>
+<div class="row"><textarea id="chatIn" placeholder="Ask a Python question or paste code..." style="min-height:52px;flex:1;width:auto"></textarea><button class="btn" id="chatSend">Send</button></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · Python Program Development · <a href="index.html" style="color:var(--a2)">Back to Portfolio</a></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Life cycle SVG ---------- */
+(function () {
+  const stages = ["Problem Identification", "Problem Analysis", "Algorithm Design", "Flowchart", "Coding", "Testing & Debugging", "Documentation"];
+  const g = $("cycle"); let s = "";
+  stages.forEach((st, i) => {
+    const a = (i / stages.length) * Math.PI * 2 - Math.PI / 2;
+    const a2 = ((i + 1) / stages.length) * Math.PI * 2 - Math.PI / 2;
+    const x = 220 + 150 * Math.cos(a), y = 220 + 150 * Math.sin(a);
+    const am = (a + a2) / 2;
+    const ax1 = 220 + 150 * Math.cos(a + 0.28), ay1 = 220 + 150 * Math.sin(a + 0.28);
+    const ax2 = 220 + 150 * Math.cos(a2 - 0.3), ay2 = 220 + 150 * Math.sin(a2 - 0.3);
+    s += `<path d="M${ax1},${ay1} A150,150 0 0 1 ${ax2},${ay2}" stroke="#22d3ee" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>`;
+    const words = st.split(" ");
+    s += `<circle cx="${x}" cy="${y}" r="40" fill="url(#lg)" stroke="#0b0d17" stroke-width="3"/><text x="${x}" y="${y - 20}" text-anchor="middle" font-size="12" font-weight="800">${i + 1}</text>`;
+    words.slice(0, 3).forEach((w, j) => { s += `<text x="${x}" y="${y - 4 + j * 12}" text-anchor="middle" font-size="9.5" font-weight="600">${w}</text>`; });
+  });
+  g.innerHTML = s;
+})();
+
+/* ---------- IPO ---------- */
+$("ipoBtn").onclick = () => { const n = $("ipoName").value.trim() || "World"; $("ipoOut").textContent = `Enter your name: ${n}\nHello, ${n}`; };
+$("calcBtn").onclick = () => { const a = parseFloat($("c1").value), b = parseFloat($("c2").value); $("calcOut").textContent = isNaN(a) || isNaN(b) ? "Please enter two numbers." : `${a} + ${b} = ${a + b}`; };
+function letter(s) { return s >= 90 ? "A" : s >= 80 ? "B" : s >= 70 ? "C" : s >= 60 ? "D" : "F"; }
+$("gradeBtn").onclick = () => { const s = parseFloat($("gScore").value); $("gradeOut").textContent = isNaN(s) ? "Enter a score." : `Score ${s} → Grade ${letter(s)}`; };
+$("shopBtn").onclick = () => { const p = parseFloat($("sp").value), q = parseInt($("sq").value); if (isNaN(p) || isNaN(q)) { $("shopOut").textContent = "Enter price and quantity."; return; } const sub = p * q, tax = sub * 0.07; $("shopOut").textContent = `Subtotal: $${sub.toFixed(2)}\nTax (7%): $${tax.toFixed(2)}\nTotal: $${(sub + tax).toFixed(2)}`; };
+
+/* ---------- Pyodide ---------- */
+const STARTER = `name = input("Enter your name: ")
+print("Hello,", name)`;
+const EXAMPLES = {
+  hello: STARTER,
+  calc: `a = float(input("First number: "))
+b = float(input("Second number: "))
+print("Sum:", a + b)
+print("Difference:", a - b)
+print("Product:", a * b)
+if b != 0:
+    print("Quotient:", a / b)`,
+  loop: `n = int(input("Count down from: "))
+while n > 0:
+    print(n)
+    n = n - 1
+print("Liftoff!")`,
+  func: `def area(length, width):
+    return length * width
+
+l = float(input("Length: "))
+w = float(input("Width: "))
+print("Area =", area(l, w))`,
+  grade: `score = int(input("Enter score: "))
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")`
+};
+let pyodide = null;
+const pyReady = (async () => {
+  try {
+    pyodide = await loadPyodide();
+    pyodide.runPython(`import builtins, js
+def _inp(p=""):
+    r = js.prompt(str(p))
+    r = "" if r is None else str(r)
+    print(str(p) + r)
+    return r
+builtins.input = _inp`);
+    $("pyStatus").textContent = "✅ Python ready"; $("pyStatus").classList.add("ready");
+    document.querySelectorAll(".ex-status").forEach((e) => { e.textContent = "✅ Python ready"; e.classList.add("ready"); });
+  } catch (e) { $("pyStatus").textContent = "❌ Failed to load Pyodide (check internet)."; }
+})();
+async function runPy(code, outEl) {
+  outEl.classList.remove("err");
+  if (!pyodide) { outEl.textContent = "⏳ Python is still loading, please wait..."; await pyReady; if (!pyodide) { outEl.textContent = "Python failed to load."; outEl.classList.add("err"); return; } }
+  let buf = "";
+  pyodide.setStdout({ batched: (s) => { buf += s + "\n"; } });
+  pyodide.setStderr({ batched: (s) => { buf += s + "\n"; } });
+  try { await pyodide.runPythonAsync(code); outEl.textContent = buf || "(no output)"; }
+  catch (e) { const m = String(e.message || e).split("\n").filter((l) => l.trim()); outEl.textContent = buf + m.slice(-3).join("\n"); outEl.classList.add("err"); }
+}
+$("code").value = STARTER;
+$("runBtn").onclick = () => runPy($("code").value, $("pyOut"));
+$("resetBtn").onclick = () => { $("code").value = STARTER; $("pyOut").textContent = "Press Run to execute your code."; $("pyOut").classList.remove("err"); };
+$("exSelect").onchange = (e) => { if (EXAMPLES[e.target.value]) $("code").value = EXAMPLES[e.target.value]; };
+function loadEditor(code) { $("code").value = code; location.hash = "#editor"; $("editor").scrollIntoView({ behavior: "smooth" }); }
+document.addEventListener("keydown", (e) => { if (e.key === "Tab" && e.target.tagName === "TEXTAREA" && e.target.id !== "chatIn") { e.preventDefault(); const t = e.target, s = t.selectionStart; t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4; } });
+document.querySelectorAll("[data-try]").forEach((b) => b.onclick = () => loadEditor(EXAMPLES[b.dataset.try]));
+
+/* ---------- Fundamentals ---------- */
+const FUND = [
+  { t: "Variables & Data Types", d: "A variable is a named storage location. Python has int (whole numbers), float (decimals), str (text) and bool (True/False).", c: `age = 19            # int
+gpa = 3.75          # float
+name = "Maya"       # str
+is_student = True   # bool
+print(type(age), type(gpa), type(name), type(is_student))` },
+  { t: "Arithmetic Operators", d: "+ add, - subtract, * multiply, / divide, // floor divide, % remainder, ** power.", c: `a = 17
+b = 5
+print(a + b, a - b, a * b)
+print(a / b, a // b, a % b, a ** 2)` },
+  { t: "Comparison & Logical Operators", d: "Comparisons (==, !=, <, >, <=, >=) give booleans. Logical operators and, or, not combine them.", c: `x = 15
+print(x > 10, x == 15, x != 3)
+print(x > 10 and x < 20)
+print(x < 5 or x > 12)
+print(not x > 10)` },
+  { t: "if / elif / else", d: "Conditionals choose which block to run based on a condition. Indentation defines the block.", c: `temp = int(input("Temperature: "))
+if temp > 85:
+    print("Hot day!")
+elif temp > 60:
+    print("Nice weather.")
+else:
+    print("Bring a jacket.")` },
+  { t: "for Loops", d: "A for loop repeats over a sequence, e.g. range(start, stop).", c: `for i in range(1, 6):
+    print("Iteration", i)
+fruits = ["apple", "mango", "kiwi"]
+for f in fruits:
+    print(f.upper())` },
+  { t: "while Loops", d: "A while loop repeats as long as its condition is True. Update the variable to avoid infinite loops.", c: `total = 0
+n = 1
+while n <= 5:
+    total = total + n
+    n = n + 1
+print("Sum 1..5 =", total)` },
+  { t: "Functions", d: "Define with def, accept parameters, return a value, and call by name.", c: `def greet(name, course):
+    message = "Hi " + name + ", welcome to " + course
+    return message
+
+result = greet("Maya", "CS 125")
+print(result)` },
+  { t: "input() and print()", d: "input() always returns a string, so convert with int() or float() for math. print() shows values, separated by spaces.", c: `age = int(input("Your age: "))
+print("Next year you will be", age + 1)
+print("A", "B", "C", sep="-")` }
+];
+$("fundGrid").innerHTML = FUND.map((f, i) => `<div class="card"><h3>${f.t}</h3><p style="color:var(--mu)">${f.d}</p><pre>${f.c.replace(/</g, "&lt;")}</pre><button class="btn" style="margin-top:10px" data-fund="${i}">Try it ▶</button></div>`).join("");
+document.querySelectorAll("[data-fund]").forEach((b) => b.onclick = () => loadEditor(FUND[b.dataset.fund].c));
+
+/* ---------- Exercises ---------- */
+const EXS = [
+  { t: "Greeting Program", p: "Ask the user for their name and print a personalized greeting.", si: "Maya", so: "Hello, Maya! Welcome to Python.", st: `# Write your code here
+`, sol: `name = input("Enter your name: ")
+print("Hello, " + name + "! Welcome to Python.")` },
+  { t: "Simple Calculator", p: "Read two numbers and print their sum, difference, product and quotient (avoid dividing by zero).", si: "8 and 2", so: "Sum: 10.0\nDifference: 6.0\nProduct: 16.0\nQuotient: 4.0", st: `# Write your code here
+`, sol: EXAMPLES.calc },
+  { t: "Grade Calculator", p: "Read a numeric score and print the letter grade. Criteria: A >= 90, B >= 80, C >= 70, D >= 60, otherwise F.", si: "85", so: "Grade: B", st: `# Write your code here
+`, sol: `score = float(input("Enter score: "))
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+elif score >= 60:
+    grade = "D"
+else:
+    grade = "F"
+print("Grade:", grade)` },
+  { t: "Even or Odd", p: "Read an integer and print whether it is Even or Odd using the % operator.", si: "7", so: "7 is Odd", st: `# Write your code here
+`, sol: `num = int(input("Enter a number: "))
+if num % 2 == 0:
+    print(num, "is Even")
+else:
+    print(num, "is Odd")` },
+  { t: "Multiplication Table", p: "Read a number and print its multiplication table from 1 to 10 using a for loop.", si: "3", so: "3 x 1 = 3\n3 x 2 = 6\n...\n3 x 10 = 30", st: `# Write your code here
+`, sol: `n = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)` }
+];
+$("exList").innerHTML = EXS.map((e, i) => `<div class="card"><span class="tag">Exercise ${i + 1}</span><h3>${e.t}</h3><p>${e.p}</p>
+<div class="g2" style="margin-top:10px"><div><textarea id="exc${i}" spellcheck="false">${e.st}</textarea>
+<div class="row"><button class="btn" data-exrun="${i}">▶ Run</button><button class="btn sec" data-exreset="${i}">↺ Reset</button><button class="btn cy" data-exsol="${i}">Show Solution</button><span class="status ex-status">⏳ Loading Python...</span></div></div>
+<div><p><b>Sample input:</b> <code>${e.si}</code></p><p><b>Expected output:</b></p><pre>${e.so}</pre><p style="margin-top:8px"><b>Your output:</b></p><div class="out" id="exo${i}"></div></div></div></div>`).join("");
+document.querySelectorAll("[data-exrun]").forEach((b) => b.onclick = () => { const i = b.dataset.exrun; runPy($("exc" + i).value, $("exo" + i)); });
+document.querySelectorAll("[data-exreset]").forEach((b) => b.onclick = () => { const i = b.dataset.exreset; $("exc" + i).value = EXS[i].st; $("exo" + i).textContent = ""; });
+document.querySelectorAll("[data-exsol]").forEach((b) => b.onclick = () => { const i = b.dataset.exsol; $("exc" + i).value = EXS[i].sol; });
+
+/* ---------- Even/Odd step-through ---------- */
+const EO_LINES = ["# Start", "num = int(input(\"Enter a number: \"))", "r = num % 2", "if r == 0:", "    print(\"Even\")", "else:", "    print(\"Odd\")", "# End"];
+$("eoCode").innerHTML = EO_LINES.map((l, i) => `<div id="eol${i}">${l}</div>`).join("");
+let eoSteps = [], eoIdx = -1;
+function eoClear() { document.querySelectorAll(".fnode").forEach((n) => n.classList.remove("hl")); document.querySelectorAll(".code-lines div").forEach((n) => n.classList.remove("hl")); }
+$("eoStep").onclick = () => {
+  const v = parseInt($("eoNum").value);
+  if (isNaN(v)) { $("eoOut").textContent = "Please enter a whole number first."; return; }
+  if (eoIdx === -1) {
+    const r = ((v % 2) + 2) % 2, even = r === 0;
+    eoSteps = [
+      { n: 0, l: [0], m: "Start the program." },
+      { n: 1, l: [1], m: `Input: num = ${v}` },
+      { n: 2, l: [2], m: `Process: r = ${v} % 2 = ${r}` },
+      { n: 3, l: [3], m: `Decision: is ${r} == 0? ${even ? "Yes" : "No"}` },
+      even ? { n: 4, l: [4], m: "Output: Even" } : { n: 5, l: [5, 6], m: "Output: Odd" },
+      { n: 6, l: [7], m: "End of program." }
+    ];
+  }
+  eoIdx++;
+  if (eoIdx >= eoSteps.length) { eoIdx = -1; eoClear(); $("eoOut").textContent += "\n— Trace complete. Click Step to run again."; return; }
+  const s = eoSteps[eoIdx]; eoClear();
+  $("ef" + s.n).classList.add("hl"); s.l.forEach((l) => $("eol" + l).classList.add("hl"));
+  $("eoOut").textContent = `Step ${eoIdx + 1}/${eoSteps.length}: ${s.m}`;
+};
+$("eoReset").onclick = () => { eoIdx = -1; eoClear(); $("eoOut").textContent = "Enter a number and click Step to trace the algorithm."; };
+
+/* ---------- Videos ---------- */
+const VIDS = [
+  { topic: "Python Basics", id: "rfscVS0vtbw", t: "Learn Python – Full Course for Beginners", c: "freeCodeCamp.org", d: "A complete beginner course covering installation, variables, data types, input, loops, functions and more.", w: ["Variables store data and Python infers the type automatically.", "input() returns a string, so numbers must be converted with int() or float().", "Building small projects (like a calculator) reinforces each concept."] },
+  { topic: "Getting Started", id: "kqtD5dpn9C8", t: "Python for Beginners – Learn Python in 1 Hour", c: "Programming with Mosh", d: "A fast, clear introduction to Python syntax, expressions, strings, and control flow.", w: ["Clean, readable code matters as much as working code.", "Strings have useful methods like upper(), lower() and find().", "Arithmetic follows operator precedence, just like math."] },
+  { topic: "Conditionals & Loops", id: "Zp5MuPOtsSY", t: "Python If/Else and Loops", c: "CS Dojo", d: "Explains decision-making with if/elif/else and repetition with for and while loops through simple examples.", w: ["Indentation defines which statements belong to an if block or loop.", "for loops are best for a known number of repetitions; while loops for unknown.", "Comparison operators produce True or False values that drive decisions."] },
+  { topic: "Functions", id: "9Os0o3wzS_I", t: "Python Tutorial: Functions", c: "Corey Schafer", d: "How to define functions, pass parameters and arguments, return values, and keep code DRY.", w: ["def creates a reusable block of code with a name.", "Parameters receive values; return sends a result back to the caller.", "Functions keep programs organized and avoid repeating code."] }
+];
+$("videoGrid").innerHTML = VIDS.map((v) => `<div class="card"><span class="tag">${v.topic}</span><h3>${v.t}</h3><p style="color:var(--a2);font-size:.85rem">by ${v.c}</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/${v.id}" title="${v.t}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<p>${v.d}</p><h3 style="font-size:1rem">What I Learned</h3><ul>${v.w.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+/* ---------- Quiz ---------- */
+const QZ = [
+  { q: "Which stage comes first in the program development life cycle?", o: ["Coding", "Problem identification", "Testing", "Documentation"], a: 1, e: "You must clearly identify the problem before analyzing or solving it." },
+  { q: "In the IPO model, what does the P stand for?", o: ["Print", "Program", "Process", "Python"], a: 2, e: "IPO = Input, Process, Output. Processing transforms input into output." },
+  { q: "Which is a valid Python variable name?", o: ["2name", "my-name", "my_name", "class"], a: 2, e: "Names can contain letters, digits and underscores, cannot start with a digit, and cannot be keywords." },
+  { q: "What is the data type of 3.14?", o: ["int", "float", "str", "bool"], a: 1, e: "Numbers with a decimal point are floats." },
+  { q: "What does 17 % 5 evaluate to?", o: ["3.4", "3", "2", "85"], a: 2, e: "% gives the remainder: 17 = 5*3 + 2." },
+  { q: "Which keyword checks another condition after an if?", o: ["else if", "elif", "elseif", "then"], a: 1, e: "Python uses elif for additional conditions." },
+  { q: "How many times does for i in range(1, 5) run?", o: ["5", "4", "6", "1"], a: 1, e: "range(1, 5) produces 1, 2, 3, 4 — the stop value is excluded." },
+  { q: "Which keyword sends a value back from a function?", o: ["send", "output", "return", "yield back"], a: 2, e: "return ends the function and gives a value to the caller." },
+  { q: "What type does input() always return?", o: ["int", "float", "str", "Depends on what is typed"], a: 2, e: "input() always returns a string; convert it with int() or float()." },
+  { q: "Which flowchart symbol represents a decision?", o: ["Oval", "Rectangle", "Parallelogram", "Diamond"], a: 3, e: "A diamond has Yes/No branches, like an if statement." },
+  { q: "What is an algorithm?", o: ["A programming language", "A step-by-step procedure to solve a problem", "A type of computer", "A syntax error"], a: 1, e: "An algorithm is a finite, ordered set of steps that solves a problem." },
+  { q: "Which stage involves finding and fixing errors?", o: ["Algorithm design", "Testing & debugging", "Problem analysis", "Flowcharting"], a: 1, e: "Testing reveals bugs; debugging fixes them." }
+];
+let qi = 0, qs = 0, answered = false;
+function renderQ() {
+  if (qi >= QZ.length) {
+    const pct = Math.round((qs / QZ.length) * 100);
+    $("qBody").innerHTML = `<h3 style="font-size:1.6rem">🎉 Quiz Complete!</h3><p style="font-size:1.2rem">You scored <b>${qs}/${QZ.length}</b> (${pct}%).</p><p>${pct >= 80 ? "Excellent work!" : pct >= 60 ? "Good job — review the missed topics." : "Keep practicing — revisit the sections above."}</p>`;
+    $("qNext").disabled = true; $("qBar").style.width = "100%"; $("qCount").textContent = "Finished"; return;
+  }
+  const q = QZ[qi]; answered = false; $("qNext").disabled = true;
+  $("qCount").textContent = `Question ${qi + 1} of ${QZ.length}`; $("qScore").textContent = `Score: ${qs}`;
+  $("qBar").style.width = `${(qi / QZ.length) * 100}%`;
+  $("qBody").innerHTML = `<h3>${q.q}</h3>${q.o.map((o, i) => `<button class="q-opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}<div id="qFb"></div>`;
+  document.querySelectorAll(".q-opt").forEach((b) => b.onclick = () => {
+    if (answered) return; answered = true; const i = +b.dataset.i;
+    const btns = document.querySelectorAll(".q-opt"); btns[q.a].classList.add("correct");
+    if (i === q.a) qs++; else b.classList.add("wrong");
+    $("qFb").innerHTML = `<p style="margin-top:10px;color:${i === q.a ? "var(--ok)" : "var(--bad)"}"><b>${i === q.a ? "✔ Correct!" : "✘ Incorrect."}</b> ${q.e}</p>`;
+    $("qScore").textContent = `Score: ${qs}`; $("qNext").disabled = false;
+  });
+}
+$("qNext").onclick = () => { qi++; renderQ(); };
+$("qRestart").onclick = () => { qi = 0; qs = 0; renderQ(); };
+renderQ();
+
+/* ---------- Chatbot ---------- */
+const KB = [
+  { k: ["program development", "development life cycle", "pdlc", "stages", "steps", "life cycle"], a: "The program development life cycle has 7 stages:\n1. Problem identification – define the problem\n2. Problem analysis – find inputs, outputs, processing\n3. Algorithm design – step-by-step solution\n4. Flowchart development – draw the logic\n5. Coding & implementation – write the Python code\n6. Testing & debugging – find and fix errors\n7. Documentation & maintenance – comment and update" },
+  { k: ["ipo", "input process output"], a: "IPO = Input → Process → Output.\n• Input: data the program receives (input())\n• Process: calculations/decisions on that data\n• Output: results shown (print())\nExample: read a price and quantity, multiply, print the total." },
+  { k: ["variable", "variables", "assign"], a: "A variable is a name that stores a value:\n  age = 19\nRules: start with a letter or _, no spaces, case-sensitive, not a keyword. Python decides the type automatically." },
+  { k: ["data type", "data types", "int", "float", "str", "bool", "string", "integer", "boolean"], a: "Python basic data types:\n• int – whole numbers: 42\n• float – decimals: 3.14\n• str – text: \"hello\"\n• bool – True or False\nUse type(x) to check, and int()/float()/str() to convert." },
+  { k: ["operator", "operators", "arithmetic", "modulus", "%", "floor division"], a: "Arithmetic: + - * / // (floor) % (remainder) ** (power)\nComparison: == != < > <= >=\nLogical: and, or, not\nExample: 17 // 5 = 3, 17 % 5 = 2, 2 ** 3 = 8" },
+  { k: ["if", "elif", "else", "conditional", "condition", "decision"], a: "Conditionals choose a path:\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"Keep going\")\nRemember the colon and indent the block 4 spaces." },
+  { k: ["for loop", "for", "range"], a: "A for loop repeats over a sequence:\nfor i in range(1, 6):\n    print(i)\nrange(start, stop) stops BEFORE stop, so this prints 1–5." },
+  { k: ["while", "while loop", "infinite"], a: "A while loop repeats while a condition is True:\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nAlways update the variable or you get an infinite loop." },
+  { k: ["loop", "loops", "repeat", "iteration"], a: "Python has two loops:\n• for – iterate a known number of times or over a list\n• while – repeat until a condition becomes False\nUse break to exit early and continue to skip to the next iteration." },
+  { k: ["function", "functions", "def", "return", "parameter", "argument"], a: "Functions package reusable code:\ndef add(a, b):      # a, b are parameters\n    return a + b    # return sends the result back\nprint(add(2, 3))    # call with arguments → 5" },
+  { k: ["input", "input()", "user input"], a: "input() shows a prompt and returns what the user types as a STRING:\nname = input(\"Name: \")\nFor numbers convert it: age = int(input(\"Age: \"))" },
+  { k: ["print", "print()", "output", "display"], a: "print() displays values:\nprint(\"Hello,\", name)   # items separated by a space\nprint(\"a\", \"b\", sep=\"-\")  # custom separator\nprint(f\"Total: {total}\")   # f-string formatting" },
+  { k: ["algorithm", "pseudocode"], a: "An algorithm is a finite, ordered list of steps to solve a problem. Example (even/odd):\n1. Start\n2. Read num\n3. If num % 2 == 0 print Even else print Odd\n4. End" },
+  { k: ["flowchart", "symbol", "diamond", "oval", "parallelogram"], a: "Flowchart symbols:\n• Oval – Start/End\n• Parallelogram – Input/Output\n• Rectangle – Process\n• Diamond – Decision (Yes/No)\n• Arrows – flow direction" },
+  { k: ["syntaxerror", "syntax error", "invalid syntax"], a: "SyntaxError means Python cannot understand the code's structure. Common causes:\n• Missing colon after if/for/while/def\n• Unclosed quotes or parentheses\n• Using = instead of == in a condition\nCheck the line shown in the error (and the one before it)." },
+  { k: ["indentationerror", "indentation", "indent", "unexpected indent"], a: "IndentationError: Python uses indentation to define blocks.\n• Indent code inside if/for/while/def by 4 spaces\n• Do not mix tabs and spaces\n• Lines in the same block must line up exactly" },
+  { k: ["nameerror", "not defined", "name error"], a: "NameError: name 'x' is not defined — you used a variable or function before creating it, or misspelled it. Python is case-sensitive: Name ≠ name." },
+  { k: ["typeerror", "type error", "can only concatenate", "unsupported operand"], a: "TypeError: an operation used the wrong type, e.g. \"Age: \" + 5.\nFix: convert types — \"Age: \" + str(5), or use print(\"Age:\", 5). Also remember input() returns a string, so convert before math." },
+  { k: ["valueerror", "value error", "invalid literal"], a: "ValueError: the type is right but the value is not, e.g. int(\"abc\") or int(\"3.5\").\nFix: make sure the user enters a valid number, or use try/except:\ntry:\n    n = int(input())\nexcept ValueError:\n    print(\"Please enter a whole number\")" },
+  { k: ["zerodivisionerror", "zero division", "divide by zero", "division by zero"], a: "ZeroDivisionError: you divided by 0. Check first:\nif b != 0:\n    print(a / b)\nelse:\n    print(\"Cannot divide by zero\")" },
+  { k: ["error", "errors", "bug", "debug", "debugging", "exception"], a: "Debugging tips:\n1. Read the LAST line of the error — it names the error type.\n2. Look at the line number shown.\n3. Add print() statements to see values.\n4. Test with simple inputs.\nAsk me about SyntaxError, IndentationError, NameError, TypeError, ValueError or ZeroDivisionError." },
+  { k: ["greeting exercise", "greeting"], a: "Greeting exercise: read a name and print a message.\nname = input(\"Enter your name: \")\nprint(\"Hello, \" + name + \"! Welcome to Python.\")\nIPO: input name → join strings → print greeting." },
+  { k: ["calculator exercise", "calculator"], a: "Calculator exercise: convert inputs with float(), then compute +, -, *, /. Guard the division with if b != 0 to avoid ZeroDivisionError." },
+  { k: ["grade exercise", "grade calculator", "grade", "letter grade"], a: "Grade calculator: use if/elif/else from highest to lowest:\nA >= 90, B >= 80, C >= 70, D >= 60, else F.\nOrder matters — checking >= 60 first would give everyone a D!" },
+  { k: ["even", "odd", "even odd"], a: "Even/Odd: use the remainder operator.\nif num % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\nAn even number has remainder 0 when divided by 2." },
+  { k: ["multiplication table", "multiplication", "times table"], a: "Multiplication table: loop from 1 to 10 with range(1, 11):\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)" },
+  { k: ["python", "what is python"], a: "Python is a high-level, readable, general-purpose programming language used for web development, data science, AI, automation and education. Its clean syntax makes it great for beginners." },
+  { k: ["hello", "hi", "hey"], a: "Hi! 👋 I am your local Python assistant. Ask me about stages of development, IPO, variables, loops, functions, errors, or paste code for a line-by-line explanation." }
+];
+function looksLikeCode(t) { return /\n/.test(t.trim()) && /(=|print\(|input\(|def |if |for |while |return)/.test(t) || /^\s*(print|def |for |while |if )/.test(t) && /[:(]/.test(t); }
+function explainLine(l) {
+  const s = l.trim(); let m;
+  if (!s) return null;
+  if (s.startsWith("#")) return "Comment — ignored by Python, used for notes.";
+  if ((m = s.match(/^def\s+(\w+)\s*\(([^)]*)\)/))) return `Defines a function named ${m[1]}${m[2] ? " with parameter(s) " + m[2] : " with no parameters"}. The indented lines below form its body.`;
+  if ((m = s.match(/^return\s*(.*)/))) return `Returns ${m[1] || "nothing"} from the function back to the caller.`;
+  if ((m = s.match(/^elif\s+(.*):/))) return `Otherwise, if ${m[1]} is True, run the indented block.`;
+  if ((m = s.match(/^if\s+(.*):/))) return `Decision: checks whether ${m[1]} is True; if so, the indented block runs.`;
+  if (/^else\s*:/.test(s)) return "Runs the indented block when none of the conditions above were True.";
+  if ((m = s.match(/^for\s+(\w+)\s+in\s+(.*):/))) return `Loop: repeats the indented block once for each value of ${m[1]} in ${m[2]}.`;
+  if ((m = s.match(/^while\s+(.*):/))) return `Loop: keeps repeating the indented block while ${m[1]} is True.`;
+  if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(\s*input\((.*)\)\s*\)/))) return `Input: shows the prompt ${m[3] || "(none)"}, reads the user's text, converts it to ${m[2]}, and stores it in ${m[1]}.`;
+  if ((m = s.match(/^(\w+)\s*=\s*input\((.*)\)/))) return `Input: shows the prompt ${m[2] || "(none)"} and stores the typed text (a string) in variable ${m[1]}.`;
+  if ((m = s.match(/^print\((.*)\)/))) return `Output: displays ${m[1]} on the screen.`;
+  if ((m = s.match(/^(\w+)\s*([+\-*/]=)\s*(.*)/))) return `Updates ${m[1]} using ${m[2]} with ${m[3]}.`;
+  if ((m = s.match(/^(\w+)\s*=\s*(.*)/))) return `Assignment: calculates ${m[2]} and stores the result in variable ${m[1]}.`;
+  if (/^(break)$/.test(s)) return "Exits the loop immediately.";
+  if (/^(continue)$/.test(s)) return "Skips to the next loop iteration.";
+  if ((m = s.match(/^(\w+)\((.*)\)/))) return `Calls the function ${m[1]} with argument(s) ${m[2] || "none"}.`;
+  return "Executes this statement.";
+}
+function explainCode(t) {
+  const lines = t.split("\n"); let out = "Here is a step-by-step explanation of your code:\n"; let n = 0;
+  lines.forEach((l) => { const e = explainLine(l); if (e) { n++; out += `\nLine ${n}: ${l.trim()}\n   → ${e}`; } });
+  if (/(if|for|while|def|else|elif)[^:\n]*$/m.test(t) && !/:\s*$/m.test(t)) out += "\n\n⚠ Tip: check that if/for/while/def lines end with a colon.";
+  return out + "\n\nRun it in the editor above to see the output!";
+}
+function botAnswer(t) {
+  if (looksLikeCode(t)) return explainCode(t);
+  const q = t.toLowerCase(); let best = null, bs = 0;
+  KB.forEach((e) => { let sc = 0; e.k.forEach((k) => { const re = new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z])"); if (re.test(q)) sc += k.split(" ").length * 2 + k.length / 10; }); if (sc > bs) { bs = sc; best = e; } });
+  return best ? best.a : "I am not sure about that one yet. Try asking about: program development stages, IPO, variables, data types, operators, if/else, loops, functions, input/print, flowcharts, common errors (SyntaxError, TypeError...), or paste code for an explanation.";
+}
+function addMsg(t, who) { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = t; $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight; }
+function send(text) {
+  const t = (text !== undefined ? text : $("chatIn").value).trim(); if (!t) return;
+  addMsg(t, "user"); $("chatIn").value = "";
+  setTimeout(() => addMsg(botAnswer(t), "bot"), 350);
+}
+$("chatSend").onclick = () => send();
+$("chatIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+const CHIPS = ["What are the stages of program development?", "What is a TypeError?", "How do for loops work?", "Explain the grade calculator exercise", "name = input(\"Enter your name: \")\nprint(\"Hello,\", name)"];
+$("chips").innerHTML = CHIPS.map((c, i) => `<span class="chip" data-chip="${i}">${i === 4 ? "Explain my code" : c}</span>`).join("");
+document.querySelectorAll("[data-chip]").forEach((c) => c.onclick = () => send(CHIPS[c.dataset.chip]));
+addMsg("Hi! I am your local AI programming assistant (runs in your browser, no API key). Ask me a Python question or paste code and I will explain it line by line.", "bot");
+
+/* ---------- Nav active ---------- */
+const navLinks = document.querySelectorAll("nav a[href^='#']");
+const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>

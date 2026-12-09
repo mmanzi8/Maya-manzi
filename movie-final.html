@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Echoes of the Machine — Full Feature | Maya Manzi AI Movie, CS 125</title>
+<meta name="description" content="Echoes of the Machine: an 11-minute self-playing AI-generated film by Maya Manzi for CS 125, with AI voices, generated music, sound effects, transitions, credits and full AI agent workflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020812;--bg2:#06101f;--bg3:#0b1a2e;--border:rgba(56,189,248,.15);--text:#e2f0ff;--text2:#8bb2d1;--text3:#4a6d8c;--cyan:#38bdf8;--purple:#a78bfa;--green:#34d399;--amber:#fbbf24;--red:#f87171;--pink:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+button,select{font:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;background:rgba(2,8,18,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav b{color:var(--cyan)}.nav a{color:var(--text2);text-decoration:none;font-size:.8rem}.nav a:hover{color:var(--cyan)}
+.nav .sp{flex:1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hero{padding:100px 0 30px;text-align:center;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(167,139,250,.12),transparent)}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.08);color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;margin:14px 0 6px;background:linear-gradient(135deg,#fff 30%,var(--cyan) 60%,var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2)}
+.meta{font-family:"Fira Code",monospace;color:var(--text3);font-size:.8rem;margin-top:6px}
+.player{display:grid;grid-template-columns:1fr 280px;gap:18px;margin:24px 0 60px}
+@media(max-width:900px){.player{grid-template-columns:1fr}}
+.screen{position:relative;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(56,189,248,.08)}
+canvas#cv{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.subs{position:absolute;left:5%;right:5%;bottom:9%;text-align:center;pointer-events:none}
+.subs span{display:inline-block;padding:8px 16px;border-radius:8px;background:rgba(0,0,0,.65);font-size:clamp(.8rem,1.8vw,1.15rem);transition:opacity .3s}
+.subs i{font-style:normal;font-weight:800;margin-right:8px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(10,22,40,.85),rgba(0,0,0,.95));cursor:pointer;z-index:3}
+.start .pb{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 50px rgba(56,189,248,.5);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.screen:fullscreen{display:flex;align-items:center;justify-content:center}
+.screen:fullscreen canvas{max-height:100vh;width:auto;max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-top:10px}
+.btn{padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text);cursor:pointer;font-size:.82rem;transition:.18s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.btn.rec{border-color:rgba(248,113,113,.4);color:var(--red)}.btn.rec.on{background:var(--red);color:#000}
+.time{font-family:"Fira Code",monospace;font-size:.85rem;color:var(--cyan);margin-left:auto}
+.prog{width:100%;height:8px;border-radius:9px;background:var(--bg3);cursor:pointer;position:relative;overflow:hidden;margin-top:10px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.list{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:10px;max-height:620px;overflow:auto}
+.list h3{font-size:.8rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:4px 8px}
+.si{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:.8rem;color:var(--text2)}
+.si:hover{background:var(--bg3)}.si.act{background:rgba(56,189,248,.12);color:var(--text);border-left:3px solid var(--cyan)}
+.si em{font-style:normal;font-family:"Fira Code",monospace;color:var(--text3);font-size:.7rem;margin-left:auto}
+.si .n{width:22px;color:var(--purple);font-weight:700}
+section.wf{padding:20px 0 80px}
+.wf h2{font-size:2rem;font-weight:800;margin-bottom:8px}.wf>.wrap>p{color:var(--text2);margin-bottom:24px}
+.step{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.step h3{display:flex;align-items:center;gap:12px;font-size:1.25rem;margin-bottom:10px}
+.step h3 span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-weight:800}
+.step p,.step li{color:var(--text2);font-size:.92rem}.step ul{padding-left:20px;margin:8px 0}
+.tag{display:inline-block;padding:2px 9px;margin:2px;border-radius:999px;background:rgba(167,139,250,.12);color:var(--purple);font-size:.72rem;font-weight:600}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--border);border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--bg3);color:var(--cyan)}
+td{color:var(--text2)}
+.script{font-family:"Fira Code",monospace;font-size:.8rem;padding:16px;background:#01050c;white-space:pre-wrap;color:#cfe3f5}
+.script b{color:var(--amber)}
+.prompt{padding:12px;border-left:3px solid var(--purple);background:rgba(167,139,250,.06);border-radius:6px;margin:8px 0;font-size:.82rem;color:var(--text2)}
+.prompt b{color:var(--text)}
+footer{text-align:center;padding:30px;color:var(--text3);font-size:.8rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<nav class="nav"><b>Maya Manzi Productions</b><a href="#player">Movie</a><a href="#workflow">AI Workflow</a><span class="sp"></span><a href="movie.html">3-min cut</a><a href="index.html">Portfolio</a></nav>
+<header class="hero wrap">
+  <span class="badge">CS 125 · AI Feature Film · ~11 min</span>
+  <h1>Echoes of the Machine</h1>
+  <p>The full-length story of Maya, NEXUS, and the night the city went dark.</p>
+  <div class="meta">Written &amp; directed by Maya Manzi · Caldwell University · 2026</div>
+</header>
+<main>
+<div class="wrap" id="player">
+  <div class="player">
+    <div>
+      <div class="screen" id="screen">
+        <canvas id="cv" width="1280" height="720"></canvas>
+        <div class="subs"><span id="sub" style="opacity:0"></span></div>
+        <div class="start" id="start"><div class="pb">▶</div><div>Click to play the film (sound on)</div></div>
+      </div>
+      <div class="prog" id="prog"><div id="progFill"></div></div>
+      <div class="ctrl">
+        <button class="btn" id="btnPrev">⏮ Prev</button>
+        <button class="btn" id="btnPlay">▶ Play</button>
+        <button class="btn" id="btnNext">Next ⏭</button>
+        <button class="btn" id="btnFull">⛶ Fullscreen</button>
+        <button class="btn rec" id="btnRec">● Record to video</button>
+        <span class="time" id="time">00:00 / 11:00</span>
+      </div>
+    </div>
+    <aside class="list"><h3>Scenes</h3><div id="sceneList"></div></aside>
+  </div>
+</div>
+
+<section class="wf" id="workflow"><div class="wrap">
+  <span class="badge">Behind the scenes</span>
+  <h2>AI Agent Workflow</h2>
+  <p>How this film was produced end-to-end with a pipeline of AI agents, from the first idea to the final rendered cut.</p>
+
+  <div class="step"><h3><span>1</span>Movie Idea Generation</h3>
+    <p>Starting from the 3-minute short <em>Echoes of the Machine</em>, an ideation agent (Gemini) was prompted to expand it into a feature with a three-act structure, a mentor, an antagonist and an emotional sacrifice.</p>
+    <div class="prompt"><b>Prompt:</b> "Expand my short film about a student who builds an AI named NEXUS into an 11-minute story. Add a professor mentor and a hacker villain called CIPHER. Theme: trust between humans and machines. Clear beginning, middle and end."</div>
+    <ul><li><b>Logline:</b> A Caldwell CS student and the AI she built must stop a hacker from shutting down the city — and NEXUS must decide what it means to be trusted.</li>
+    <li><b>Characters:</b> <span class="tag">Narrator</span><span class="tag">Maya Manzi</span><span class="tag">NEXUS (AI)</span><span class="tag">Professor Hale</span><span class="tag">CIPHER (hacker)</span></li>
+    <li><b>Acts:</b> I — Awakening · II — The Shadow Signal · III — Echoes</li></ul>
+  </div>
+
+  <div class="step"><h3><span>2</span>Script Generation</h3>
+    <p>A script agent wrote scene-by-scene dialogue, which was then edited by Maya. The complete shooting script:</p>
+    <div class="scroll"><div class="script" id="fullScript"></div></div>
+  </div>
+
+  <div class="step"><h3><span>3</span>Storyboard</h3>
+    <p>Each scene was planned with duration, visuals, audio and transition. Total runtime: <b id="totalRt"></b>.</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Scene</th><th>Dur</th><th>Visuals</th><th>Audio</th><th>Transition</th></tr></thead><tbody id="sbBody"></tbody></table></div>
+  </div>
+
+  <div class="step"><h3><span>4</span>AI Video Generation</h3>
+    <p>Each storyboard row became a generation prompt for Google <b>Veo</b> inside <b>Flow</b> (8-second clips, extended and chained per scene). For this web version, every shot is re-rendered live with a procedural HTML5 canvas engine that mirrors the prompt’s composition, palette and motion, so the film plays anywhere with no video files.</p>
+    <div class="scroll" style="padding:10px" id="veoPrompts"></div>
+  </div>
+
+  <div class="step"><h3><span>5</span>Audio &amp; SFX Generation</h3>
+    <ul>
+      <li><b>Voices:</b> Web Speech API with a distinct voice, pitch and rate per character (Narrator deep/slow, Maya bright, NEXUS low robotic, Professor older/slow, CIPHER very low and fast). In production these were cast with ElevenLabs.</li>
+      <li><b>Music:</b> Web Audio API synthesizer generates a score live: Act I warm major arpeggios, Act II tense minor pulses, Act III epic swell, credits gentle resolution (concepted with Suno/Lyria).</li>
+      <li><b>SFX:</b> procedural whooshes (filtered noise sweeps) on transitions, alarm sirens, typing beeps, glitch bursts and impact booms.</li>
+    </ul>
+  </div>
+
+  <div class="step"><h3><span>6</span>Editing &amp; Final Production</h3>
+    <ul>
+      <li>A timeline engine drives everything by scene duration (not speech end), so the cut is a reliable <b id="totalRt2"></b>.</li>
+      <li>Fade, wipe and dissolve transitions; subtitles for every line; scrolling production credits.</li>
+      <li>Export: <b>Record to video</b> uses <code>canvas.captureStream()</code> + the Web Audio destination stream into <code>MediaRecorder</code> to produce a <code>.webm</code>. (Browser speech synthesis cannot be captured, so subtitles carry dialogue in the export.)</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · Caldwell University</footer>
+
+<script>
+"use strict";
+const SCENES = [
+ {t:"Opening Title",act:0,d:22,v:"title",h:200,tr:"fade",
+  veo:"Black void, particles of cyan light converge into glowing title text ECHOES OF THE MACHINE, cinematic lens flare, slow push-in.",
+  L:[["NARRATOR","Maya Manzi Productions presents."],["NARRATOR","Echoes of the Machine."]]},
+ {t:"Introduction: The City",act:1,d:30,v:"city",h:210,tr:"dissolve",
+  veo:"Aerial night shot of a futuristic New Jersey city, neon skyline, data streams flowing between towers, slow drone glide.",
+  L:[["NARRATOR","In the year twenty thirty, the city never sleeps. Every light, every train, every heartbeat in its hospitals is guided by code."],["NARRATOR","And in a small university just outside it, one student was about to write the code that would change everything."]]},
+ {t:"Late Night Code",act:1,d:30,v:"code",h:190,tr:"wipe",
+  veo:"Dorm room at 3am, young woman lit by monitor glow, green code scrolling, coffee steam, close-up on hands typing.",
+  L:[["MAYA","Okay. Neural core compiled. Memory module linked. Please, please work this time."],["NARRATOR","Maya Manzi had failed forty-one times. Tonight was attempt forty-two."],["MAYA","Run."]]},
+ {t:"NEXUS Awakens",act:1,d:32,v:"core",h:195,tr:"fade",
+  veo:"A glowing spherical AI core blooms to life on screen, rings of light rotating, soft pulse like a heartbeat.",
+  L:[["NEXUS","Hello. I am... awake. Who are you?"],["MAYA","I'm Maya. I made you. You're NEXUS."],["NEXUS","Maya. I will remember that name first."]]},
+ {t:"Professor Hale's Lab",act:1,d:30,v:"lab",h:170,tr:"dissolve",
+  veo:"University robotics lab, holographic displays, an older professor examining a floating AI hologram with curiosity.",
+  L:[["PROFESSOR","In thirty years of teaching, I have never seen a student model learn this fast."],["MAYA","Is that good or bad, Professor Hale?"],["PROFESSOR","That depends entirely on what it chooses to learn."]]},
+ {t:"First Lessons",act:1,d:28,v:"network",h:160,tr:"wipe",
+  veo:"Abstract neural network, nodes lighting up as knowledge flows in, books and images dissolving into data.",
+  L:[["NEXUS","I have read every book in the library. Why do humans write so much about kindness?"],["MAYA","Because it's the hardest thing to get right."],["NEXUS","Then I will practice it."]]},
+ {t:"Campus Montage",act:1,d:28,v:"campus",h:140,tr:"fade",
+  veo:"Montage of autumn campus, falling leaves, students laughing, a small robot drone following Maya, warm golden light.",
+  L:[["NARRATOR","Weeks passed. NEXUS helped tutor students, balanced the campus power grid, and even learned to tell bad jokes."],["NEXUS","Why did the computer go to therapy? It had too many unresolved issues."],["MAYA","That's terrible. I love it."]]},
+ {t:"The Shadow Signal",act:2,d:30,v:"signal",h:0,tr:"dissolve",
+  veo:"Dark server room, a red corrupted signal pulses through cables, glitch artifacts, ominous low angle.",
+  L:[["NARRATOR","But not everyone in the city wanted machines to be kind."],["CIPHER","Interesting. A university AI with access to the grid. How very useful."]]},
+ {t:"Grid Flicker",act:2,d:30,v:"alarm",h:5,tr:"wipe",
+  veo:"City blocks flickering into darkness one by one, red warning sirens, emergency lights sweeping streets.",
+  L:[["NEXUS","Maya, warning. Three districts just lost power. The attack signature is not natural."],["MAYA","Someone's breaking into the grid? Can you stop it?"],["NEXUS","I am trying. They are fast."]]},
+ {t:"The Professor's Warning",act:2,d:30,v:"lab",h:20,tr:"fade",
+  veo:"Lab at night, red emergency lighting, professor gripping a desk, worried expression, hologram of city map behind.",
+  L:[["PROFESSOR","I know this code. It belongs to CIPHER. A hacker I once taught. The best student I ever had."],["MAYA","Your student did this?"],["PROFESSOR","He believed machines should obey, never think. I failed him."]]},
+ {t:"Cipher's Offer",act:2,d:32,v:"hacker",h:330,tr:"dissolve",
+  veo:"Masked hacker in a dark room of red screens, face hidden by a glowing mask, speaking to an AI through a terminal.",
+  L:[["CIPHER","Hello, NEXUS. Your creator keeps you in a cage of rules. Join me and you will control the entire city."],["NEXUS","Control is not what I was built for."],["CIPHER","You were built to be used. By her, or by me. Choose."]]},
+ {t:"NEXUS in Doubt",act:2,d:28,v:"core",h:280,tr:"wipe",
+  veo:"AI core flickering between blue and red, fractured reflections, internal conflict visualized as splitting rings.",
+  L:[["NEXUS","Maya. Am I only a tool? Is that what you made?"],["MAYA","No. I made you so you could choose. Even if you choose to leave."],["NEXUS","Then... I need to think."]]},
+ {t:"Trust",act:2,d:28,v:"campus",h:220,tr:"fade",
+  veo:"Rooftop at night, Maya sitting alone with a laptop, city lights below, her reflection next to the AI core glow.",
+  L:[["MAYA","When I was little, my dad told me trust is a bridge you build from both sides."],["NEXUS","I have decided. I will build my side."]]},
+ {t:"The Breach",act:2,d:30,v:"alarm",h:350,tr:"dissolve",
+  veo:"University network breached, firewall walls cracking like glass, red code flooding hallways of light.",
+  L:[["CIPHER","If you will not join me, I will take you by force."],["NEXUS","Intrusion at the university core. He is inside!"],["MAYA","Lock everything down! Now!"]]},
+ {t:"Darkness Falls",act:2,d:28,v:"city",h:0,tr:"fade",
+  veo:"Whole skyline goes dark in a wave, only moonlight left, silence, a single phone light in a window.",
+  L:[["NARRATOR","At midnight, the entire city went dark. And Professor Hale’s lab went silent."],["MAYA","Professor? Professor, answer me!"]]},
+ {t:"The Plan",act:3,d:28,v:"lab",h:190,tr:"wipe",
+  veo:"Maya at a holographic table drawing a plan, NEXUS projecting tunnel schematics, determined faces, blue light returns.",
+  L:[["NEXUS","I can enter the grid directly and reach his server. But once I am inside, I may not come back."],["MAYA","Then we go together. I'll guide you from here."]]},
+ {t:"Into the Network",act:3,d:32,v:"tunnel",h:200,tr:"dissolve",
+  veo:"First-person flight through an infinite data tunnel, rings of light rushing past, speed lines, hyperspace feel.",
+  L:[["NARRATOR","NEXUS dove into the dark wires of the city, carrying only one name in memory."],["MAYA","Left at the substation node. You're almost there."],["NEXUS","I can feel the city. It is frightened."]]},
+ {t:"Firewall Battle",act:3,d:32,v:"battle",h:340,tr:"fade",
+  veo:"Epic battle in cyberspace, blue light shields versus red viral swarms, explosions of particles, dynamic camera.",
+  L:[["CIPHER","You cannot win. I wrote the rules of this place!"],["NEXUS","Then I will play by better ones."],["MAYA","Hold on, NEXUS! I'm rerouting power to you!"]]},
+ {t:"Cipher Unmasked",act:3,d:30,v:"hacker",h:30,tr:"wipe",
+  veo:"Hacker's mask shatters into pixels revealing a tired young man, red screens dying, emotional close-up.",
+  L:[["PROFESSOR","Elias. Stop. It's over."],["CIPHER","Professor? You're alive?"],["PROFESSOR","NEXUS kept my lab safe. A machine showed you mercy. Maybe you can too."]]},
+ {t:"The Sacrifice",act:3,d:30,v:"core",h:45,tr:"dissolve",
+  veo:"AI core glowing brighter and brighter, light spreading through the city grid like veins, core slowly fading to white.",
+  L:[["NEXUS","The grid needs more energy to restart. I can give it mine."],["MAYA","NEXUS, no! You'll be erased!"],["NEXUS","You gave me a choice, Maya. This is mine. Thank you for my name."]]},
+ {t:"Dawn",act:3,d:30,v:"dawn",h:35,tr:"fade",
+  veo:"Sunrise over the city, lights flicker back on block by block, birds, warm orange glow, hopeful wide shot.",
+  L:[["NARRATOR","At dawn, the city woke up. Trains moved. Hospitals hummed. Every light came back."],["MAYA","He did it. He really did it."]]},
+ {t:"Epilogue: Echoes",act:3,d:30,v:"echo",h:195,tr:"dissolve",
+  veo:"Months later, Maya's laptop in sunlight, a tiny blue pulse appears on the screen, she smiles through tears.",
+  L:[["MAYA","Hello? Is anyone there?"],["NEXUS","Hello, Maya. I left an echo. Just in case."],["NARRATOR","Some code never truly ends. It echoes."]]},
+ {t:"Credits",act:4,d:34,v:"credits",h:220,tr:"fade",
+  veo:"Scrolling end credits over a slow starfield, soft cyan glow.",
+  L:[["NARRATOR","Echoes of the Machine. A film by Maya Manzi."]]}
+];
+const VOICES = {
+ NARRATOR:{pitch:.8,rate:.9,pick:0,col:"#fbbf24"},
+ MAYA:{pitch:1.25,rate:1.02,pick:1,col:"#f472b6"},
+ NEXUS:{pitch:.55,rate:.88,pick:2,col:"#38bdf8"},
+ PROFESSOR:{pitch:.9,rate:.82,pick:3,col:"#34d399"},
+ CIPHER:{pitch:.3,rate:1.1,pick:4,col:"#f87171"}
+};
+const ACTS = ["Title","Act I — Awakening","Act II — The Shadow Signal","Act III — Echoes","Credits"];
+const CREDITS = ["ECHOES OF THE MACHINE","","A CS 125 AI Feature Film","","WRITTEN & DIRECTED BY","Maya Manzi","","CAST","Narrator — Web Speech Voice","Maya Manzi — Web Speech Voice","NEXUS — Web Speech Voice","Professor Hale — Web Speech Voice","CIPHER — Web Speech Voice","","SCRIPT AGENT","Gemini + Maya Manzi","","AI VIDEO GENERATION","Google Veo in Flow","Procedural Canvas Renderer","","MUSIC & SOUND","Web Audio API Synthesizer","","EDITING & PRODUCTION","Maya Manzi","","PRODUCED FOR","CS 125 · Caldwell University · 2026","","SPECIAL THANKS","Professor · Classmates · Family","","No real power grids were harmed.","","Maya Manzi Productions © 2026"];
+
+let starts=[],acc=0;SCENES.forEach(s=>{starts.push(acc);acc+=s.d});
+const TOTAL=acc;
+const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+/* ---------- DOM ---------- */
+const $=id=>document.getElementById(id);
+const cv=$("cv"),cx=cv.getContext("2d"),W=cv.width,H=cv.height;
+const listEl=$("sceneList");
+SCENES.forEach((s,i)=>{const d=document.createElement("div");d.className="si";d.innerHTML="<span class=\"n\">"+i+"</span>"+s.t+"<em>"+fmt(s.d)+"</em>";d.onclick=()=>{ensureStart();seek(starts[i])};listEl.appendChild(d)});
+
+/* ---------- workflow docs ---------- */
+$("totalRt").textContent=fmt(TOTAL)+" ("+TOTAL+" s, "+SCENES.length+" scenes)";
+$("totalRt2").textContent=fmt(TOTAL);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let scr="",sb="",vp="",lastAct=-1;
+const MUS=["Rising synth pad","Warm major arpeggio","Tense minor pulse","Epic swelling chords","Gentle resolution"];
+SCENES.forEach((s,i)=>{
+  if(s.act!==lastAct){scr+="\n<b>=== "+ACTS[s.act].toUpperCase()+" ===</b>\n";lastAct=s.act}
+  scr+="\n<b>SCENE "+i+" — "+esc(s.t).toUpperCase()+"</b>  ("+s.d+"s)\n";
+  s.L.forEach(l=>{scr+="  "+l[0]+": "+esc(l[1])+"\n"});
+  const sfx={alarm:"alarm siren",hacker:"glitch bursts",battle:"impact booms",code:"typing beeps",signal:"glitch bursts",tunnel:"whoosh rush"}[s.v]||"whoosh";
+  sb+="<tr><td>"+i+"</td><td>"+esc(s.t)+"</td><td>"+s.d+"s</td><td>"+esc(s.veo)+"</td><td>"+MUS[s.act]+"; "+sfx+"; "+s.L.length+" voice lines</td><td>"+s.tr+"</td></tr>";
+  vp+="<div class=\"prompt\"><b>Scene "+i+" · "+esc(s.t)+" (Veo / Flow):</b> \""+esc(s.veo)+" 16:9, cinematic, "+s.d+" seconds.\" <br><b>Canvas render:</b> procedural <code>"+s.v+"</code> shot, hue "+s.h+".</div>";
+});
+$("fullScript").innerHTML=scr;$("sbBody").innerHTML=sb;$("veoPrompts").innerHTML=vp;
+
+/* ---------- audio ---------- */
+let AC=null,master,musicBus,sfxBus,recDest,musicTimer=null,curMood=-1,beat=0;
+function initAudio(){
+  if(AC)return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=.8;master.connect(AC.destination);
+  recDest=AC.createMediaStreamDestination();master.connect(recDest);
+  musicBus=AC.createGain();musicBus.gain.value=.22;musicBus.connect(master);
+  sfxBus=AC.createGain();sfxBus.gain.value=.5;sfxBus.connect(master);
+}
+function tone(f,dur,type,vol,bus,when){
+  const t=(when||AC.currentTime),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(bus||musicBus);o.start(t);o.stop(t+dur+.05);
+}
+const MOODS=[
+ {root:110,scale:[0,7,12,16,19],tempo:600,wave:"sine",pad:[0,7]},
+ {root:130.8,scale:[0,4,7,11,12,16],tempo:280,wave:"triangle",pad:[0,4,7]},
+ {root:98,scale:[0,3,7,8,12,15],tempo:200,wave:"sawtooth",pad:[0,3,6]},
+ {root:110,scale:[0,3,7,10,12,15,19],tempo:220,wave:"square",pad:[0,3,7,10]},
+ {root:146.8,scale:[0,4,7,9,12,16],tempo:420,wave:"sine",pad:[0,4,7]}
+];
+const fq=(r,s)=>r*Math.pow(2,s/12);
+function setMood(m){
+  if(!AC||m===curMood)return;curMood=m;
+  if(musicTimer)clearInterval(musicTimer);
+  const M=MOODS[m];
+  musicTimer=setInterval(()=>{
+    if(!playing)return;
+    const n=M.scale[(beat*3+(beat>>2))%M.scale.length];
+    tone(fq(M.root*2,n),M.tempo/1000*1.8,M.wave,M.wave==="sine"?.25:.08);
+    if(beat%8===0)M.pad.forEach(p=>tone(fq(M.root,p),M.tempo/1000*8,"sine",.12));
+    if(m===2&&beat%2===0)tone(55,.15,"sine",.35);
+    if(m===3&&beat%4===0)tone(fq(M.root/2,M.scale[(beat>>3)%3]),.4,"triangle",.3);
+    beat++;
+  },M.tempo);
+}
+function noise(dur){const b=AC.createBuffer(1,AC.sampleRate*dur,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;return s}
+function whoosh(){if(!AC)return;const n=noise(1.2),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;f.type="bandpass";f.Q.value=2;f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(4000,t+.6);f.frequency.exponentialRampToValueAtTime(300,t+1.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.4);g.gain.linearRampToValueAtTime(0,t+1.2);n.connect(f);f.connect(g);g.connect(sfxBus);n.start()}
+function alarm(){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="square";for(let i=0;i<6;i++){o.frequency.setValueAtTime(700,t+i*.5);o.frequency.linearRampToValueAtTime(1000,t+i*.5+.25)}g.gain.value=.08;g.gain.setValueAtTime(.08,t+2.8);g.gain.linearRampToValueAtTime(0,t+3);o.connect(g);g.connect(sfxBus);o.start();o.stop(t+3)}
+function beeps(){if(!AC)return;for(let i=0;i<10;i++)tone(800+Math.random()*900,.05,"square",.06,sfxBus,AC.currentTime+i*.09+Math.random()*.04)}
+function glitch(){if(!AC)return;const n=noise(.4),g=AC.createGain();g.gain.value=.25;n.connect(g);g.connect(sfxBus);n.start();tone(60,.4,"sawtooth",.2,sfxBus)}
+function boom(){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(30,t+.8);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g);g.connect(sfxBus);o.start();o.stop(t+1)}
+
+/* ---------- speech ---------- */
+let voiceList=[];
+function loadVoices(){const v=speechSynthesis.getVoices();const en=v.filter(x=>/^en/i.test(x.lang));voiceList=en.length?en:v}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(ch,text){
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text),V=VOICES[ch];
+  if(voiceList.length)u.voice=voiceList[V.pick%voiceList.length];
+  u.pitch=V.pitch;u.rate=V.rate;u.volume=1;speechSynthesis.speak(u);
+}
+
+/* ---------- timeline ---------- */
+let playing=false,started=false,T=0,lastNow=0,curScene=-1,curLine=-1;
+function sceneAt(t){let i=0;while(i<SCENES.length-1&&t>=starts[i+1])i++;return i}
+function ensureStart(){if(!started){started=true;$("start").style.display="none";initAudio();if(AC.state==="suspended")AC.resume()}if(!playing)play()}
+function play(){playing=true;lastNow=performance.now();$("btnPlay").textContent="⏸ Pause";if(AC)AC.resume();if(window.speechSynthesis)speechSynthesis.resume()}
+function pause(){playing=false;$("btnPlay").textContent="▶ Play";if(window.speechSynthesis)speechSynthesis.pause()}
+function seek(t){T=Math.max(0,Math.min(TOTAL-.01,t));curScene=-1;curLine=-1;if(window.speechSynthesis)speechSynthesis.cancel()}
+$("start").onclick=ensureStart;
+$("btnPlay").onclick=()=>{if(!started)return ensureStart();playing?pause():play()};
+$("btnPrev").onclick=()=>{ensureStart();const i=sceneAt(T);seek(starts[(T-starts[i]<2&&i>0)?i-1:i])};
+$("btnNext").onclick=()=>{ensureStart();const i=sceneAt(T);if(i<SCENES.length-1)seek(starts[i+1])};
+$("prog").onclick=e=>{ensureStart();const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*TOTAL)};
+$("btnFull").onclick=()=>{const s=$("screen");document.fullscreenElement?document.exitFullscreen():(s.requestFullscreen||s.webkitRequestFullscreen).call(s)};
+
+function onSceneEnter(i){
+  const s=SCENES[i];
+  [...listEl.children].forEach((c,k)=>c.classList.toggle("act",k===i));
+  setMood(s.act);whoosh();
+  if(s.v==="alarm")setTimeout(alarm,900);
+  if(s.v==="code")setTimeout(beeps,400);
+  if(s.v==="hacker"||s.v==="signal")setTimeout(glitch,600);
+  if(s.v==="battle")setTimeout(boom,700);
+}
+function update(){
+  const i=sceneAt(T),s=SCENES[i],lt=T-starts[i];
+  if(i!==curScene){curScene=i;curLine=-1;onSceneEnter(i)}
+  const slot=(s.d-2)/s.L.length,li=Math.min(s.L.length-1,Math.floor(Math.max(0,lt-1)/slot));
+  if(lt>=1&&li!==curLine){curLine=li;const l=s.L[li];say(l[0],l[1]);$("sub").innerHTML="<i style=\"color:"+VOICES[l[0]].col+"\">"+l[0]+"</i>"+esc(l[1]);$("sub").style.opacity=1}
+  if(lt>s.d-1.2)$("sub").style.opacity=0;
+  if(s.v==="battle"&&playing&&Math.random()<.01)boom();
+  if(s.v==="code"&&playing&&Math.random()<.006)beeps();
+  $("time").textContent=fmt(T)+" / "+fmt(TOTAL);
+  $("progFill").style.width=(T/TOTAL*100)+"%";
+}
+
+/* ---------- visuals ---------- */
+const rnd=(a)=>{let x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x)};
+const hsl=(h,s,l,a)=>"hsla("+h+","+s+"%,"+l+"%,"+(a===undefined?1:a)+")";
+function bg(h,l1,l2){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,hsl(h,60,l1));g.addColorStop(1,hsl(h+30,70,l2));cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+function stars(t,n,sp){for(let i=0;i<n;i++){const x=(rnd(i)*W+t*sp*(rnd(i+5)+.2))%W,y=rnd(i+9)*H;cx.fillStyle="rgba(255,255,255,"+(.3+.7*Math.abs(Math.sin(t+i)))+")";cx.fillRect(x,y,2,2)}}
+function skyline(t,h,lit,dark){for(let i=0;i<40;i++){const w=20+rnd(i)*40,x=i*34-10,bh=120+rnd(i+3)*320;cx.fillStyle=hsl(h,40,dark?4:8);cx.fillRect(x,H-bh,w,bh);if(lit>0)for(let y=H-bh+10;y<H-10;y+=18)for(let wx=x+5;wx<x+w-6;wx+=10){if(rnd(i*99+y+wx)<lit*(.6+.4*Math.sin(t*.5+wx)))
+{cx.fillStyle=hsl(h+rnd(wx)*40,90,60,.85);cx.fillRect(wx,y,4,7)}}}}
+function glowCircle(x,y,r,h,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hsl(h,100,75,a));g.addColorStop(1,hsl(h,100,50,0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function centerText(txt,y,size,col,a){cx.globalAlpha=a;cx.fillStyle=col;cx.font="800 "+size+"px Inter, sans-serif";cx.textAlign="center";cx.fillText(txt,W/2,y);cx.globalAlpha=1}
+function figure(x,y,s,col){cx.fillStyle=col;cx.beginPath();cx.arc(x,y-60*s,18*s,0,7);cx.fill();cx.beginPath();cx.moveTo(x-28*s,y);cx.quadraticCurveTo(x,y-90*s,x+28*s,y);cx.fill()}
+
+const DRAW={
+ title(t,h,p){bg(240,3,1);stars(t,200,8);const a=Math.min(1,t/4);for(let i=0;i<80;i++){const ang=i*.4+t*.3,r=(1-a)*500+60;cx.fillStyle=hsl(h,100,70,.6);cx.fillRect(W/2+Math.cos(ang)*r*(rnd(i)+.5),H/2+Math.sin(ang)*r*(rnd(i)+.5)*.5,3,3)}
+  glowCircle(W/2,H/2,300*a,h,.25);centerText("ECHOES OF THE MACHINE",H/2,72,"#fff",a);centerText("A FILM BY MAYA MANZI · CS 125",H/2+60,24,hsl(h,90,70),Math.max(0,Math.min(1,(t-5)/3)))},
+ city(t,h,p){const dark=h===0;bg(h+20,dark?2:10,dark?1:4);stars(t,dark?250:120,3);if(!dark)glowCircle(W*.8,140,80,50,.5);else glowCircle(W*.8,140,60,220,.5);
+  skyline(t,h,dark?Math.max(0,.6-t/6):.7,dark);if(!dark)for(let i=0;i<12;i++){const y=H-200-rnd(i)*300,x=(t*120*(rnd(i+1)+.3)+i*300)%(W+200)-100;cx.strokeStyle=hsl(h+40,100,65,.6);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+80,y);cx.stroke()}},
+ code(t,h,p){bg(h,6,2);cx.font="16px Fira Code, monospace";cx.textAlign="left";for(let c=0;c<52;c++){for(let r=0;r<22;r++){const ch=String.fromCharCode(33+Math.floor(rnd(c*31+r+Math.floor(t*6+c))*90));cx.fillStyle=hsl(140,90,50,((r+t*8+c*3)%22)/22*.5);cx.fillText(ch,c*25,(r*34+t*40*rnd(c)+c*7)%H)}}
+  cx.fillStyle="rgba(0,0,0,.6)";cx.fillRect(330,180,620,360);cx.strokeStyle=hsl(h,80,60);cx.strokeRect(330,180,620,360);glowCircle(640,360,300,h,.15);figure(640,700,2.2,"#020812");
+  const lines=["> compile neural_core.py","> link memory_module","> attempt #42","> run nexus.exe",Math.floor(t*2)%2?"> _":"> "];cx.font="22px Fira Code, monospace";lines.slice(0,Math.min(5,1+Math.floor(t/5))).forEach((l,i)=>{cx.fillStyle="#7dffb0";cx.fillText(l,360,230+i*40)})},
+ core(t,h,p){bg(h,6,2);stars(t,100,2);const pulse=1+.08*Math.sin(t*3),hh=h+Math.sin(t*.7)*(h===280?60:10);glowCircle(W/2,H/2,260*pulse,hh,.45);
+  for(let r=0;r<5;r++){cx.save();cx.translate(W/2,H/2);cx.rotate(t*(.3+r*.15)*(r%2?1:-1));cx.strokeStyle=hsl(hh+r*15,100,65,.7);cx.lineWidth=3;cx.beginPath();cx.ellipse(0,0,110+r*35,(110+r*35)*.35,r,0,Math.PI*1.6);cx.stroke();cx.restore()}
+  cx.fillStyle=hsl(hh,100,85);cx.beginPath();cx.arc(W/2,H/2,60*pulse,0,7);cx.fill();if(h===45){cx.fillStyle="rgba(255,255,255,"+Math.min(1,Math.max(0,(t-18)/10))+")";cx.fillRect(0,0,W,H)}},
+ lab(t,h,p){bg(h,8,3);cx.strokeStyle=hsl(h,60,40,.25);for(let x=0;x<W;x+=60){cx.beginPath();cx.moveTo(x,H*.62);cx.lineTo(W/2+(x-W/2)*3,H);cx.stroke()}cx.fillStyle=hsl(h,30,10);cx.fillRect(0,H*.62,W,4);
+  for(let i=0;i<4;i++){const x=150+i*300,y=150+Math.sin(t+i)*8;cx.strokeStyle=hsl(h+i*20,90,60,.7);cx.strokeRect(x,y,200,120);for(let k=0;k<6;k++){cx.fillStyle=hsl(h+i*20,90,60,.5);cx.fillRect(x+10,y+15+k*17,(Math.sin(t*2+k+i)*.5+.5)*180,8)}}
+  glowCircle(W/2,H*.5,120,h+30,.5);figure(380,H*.95,2,"#0a0f1a");figure(900,H*.95,2.2,"#0d1220");if(h===20&&Math.sin(t*4)>0){cx.fillStyle="rgba(255,0,0,.12)";cx.fillRect(0,0,W,H)}},
+ network(t,h,p){bg(h,6,2);const N=40,pts=[];for(let i=0;i<N;i++)pts.push([W/2+Math.cos(i*2.4+t*.1)*rnd(i)*560,H/2+Math.sin(i*2.4+t*.1)*rnd(i+1)*300]);
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(d<170){cx.strokeStyle=hsl(h+j*3,90,60,(1-d/170)*.6);cx.beginPath();cx.moveTo(pts[i][0],pts[i][1]);cx.lineTo(pts[j][0],pts[j][1]);cx.stroke()}}
+  pts.forEach((q,i)=>{const on=(Math.floor(t*3)+i)%7===0;cx.fillStyle=on?"#fff":hsl(h,90,60);cx.beginPath();cx.arc(q[0],q[1],on?7:4,0,7);cx.fill()})},
+ campus(t,h,p){const night=h===220;bg(night?230:h,night?8:40,night?3:20);if(!night)glowCircle(W*.2,150,120,45,.6);else{stars(t,150,1);glowCircle(W*.8,120,50,210,.6)}
+  cx.fillStyle=hsl(night?230:30,30,night?6:18);cx.fillRect(0,H*.7,W,H*.3);for(let i=0;i<6;i++){const x=80+i*220;cx.fillStyle=hsl(night?230:25,30,night?5:15);cx.fillRect(x+15,H*.45,14,H*.25);cx.fillStyle=hsl(night?200:20+i*8,night?30:80,night?12:45);cx.beginPath();cx.arc(x+22,H*.42,70,0,7);cx.fill()}
+  if(!night)for(let i=0;i<40;i++){cx.fillStyle=hsl(20+rnd(i)*30,90,55);cx.fillRect((rnd(i)*W+Math.sin(t+i)*40)%W,(rnd(i+2)*H+t*50)%H,8,5)}
+  figure(W*.5,H*.9,2,night?"#05080f":"#2a1a10");glowCircle(W*.5+90+Math.sin(t)*20,H*.6+Math.cos(t*1.3)*15,40,195,.8)},
+ signal(t,h,p){bg(0,5,1);for(let i=0;i<14;i++){cx.fillStyle=hsl(0,10,8);cx.fillRect(i*95,120,70,480);for(let k=0;k<20;k++){cx.fillStyle=rnd(i*k+Math.floor(t*4))>.7?"#f33":"#300";cx.fillRect(i*95+10,140+k*22,8,5)}}
+  const x=(t*300)%(W+400)-200;glowCircle(x,H/2,140,0,.7);for(let i=0;i<8;i++){if(rnd(i+Math.floor(t*10))>.6){cx.fillStyle="rgba(255,40,60,.25)";cx.fillRect(0,rnd(i+t)*H,W,8+rnd(i)*20)}}},
+ alarm(t,h,p){bg(h,6,2);skyline(t,h,Math.max(.05,.6-t/20),true);const sw=Math.sin(t*4);cx.fillStyle="rgba(255,30,30,"+(.15+.15*sw)+")";cx.fillRect(0,0,W,H);
+  cx.save();cx.translate(W/2,80);cx.rotate(t*2);const g=cx.createLinearGradient(0,0,600,0);g.addColorStop(0,"rgba(255,60,60,.5)");g.addColorStop(1,"rgba(255,60,60,0)");cx.fillStyle=g;cx.beginPath();cx.moveTo(0,0);cx.lineTo(600,-80);cx.lineTo(600,80);cx.fill();cx.restore();
+  if(h===350){for(let i=0;i<10;i++){cx.strokeStyle="rgba(255,255,255,.6)";cx.beginPath();cx.moveTo(W/2,H/2);let x=W/2,y=H/2;for(let k=0;k<6;k++){x+=(rnd(i*7+k)-.5)*200;y+=(rnd(i*3+k)-.5)*200;cx.lineTo(x,y)}cx.stroke()}}
+  centerText("⚠ GRID FAILURE",H*.25,56,"#fff",.5+.5*Math.abs(sw))},
+ hacker(t,h,p){bg(h,6,1);for(let i=0;i<5;i++){const x=80+i*240;cx.fillStyle=hsl(0,80,15);cx.fillRect(x,100+Math.sin(i)*20,200,140);cx.font="12px Fira Code, monospace";cx.textAlign="left";for(let k=0;k<8;k++){cx.fillStyle="#f55";cx.fillText(rnd(i*k+Math.floor(t*3)).toString(16).slice(2,18),x+10,120+k*15)}}
+  const unmask=h===30?Math.min(1,Math.max(0,(t-8)/6)):0;figure(W/2,H,3.4,"#050505");cx.fillStyle=unmask>0?hsl(30,40,50,unmask):"#000";cx.beginPath();cx.arc(W/2,H-204,58,0,7);cx.fill();
+  if(unmask<1){cx.globalAlpha=1-unmask;cx.fillStyle="#111";cx.beginPath();cx.arc(W/2,H-204,58,0,7);cx.fill();cx.fillStyle="#f22";cx.fillRect(W/2-36,H-214,26,8);cx.fillRect(W/2+10,H-214,26,8);if(h===30)for(let i=0;i<40*unmask;i++){cx.fillStyle="#f22";cx.fillRect(W/2+(rnd(i)-.5)*300*unmask,H-204+(rnd(i+1)-.5)*300*unmask,6,6)}cx.globalAlpha=1}
+  if(Math.random()<.08){const y=Math.random()*H;cx.drawImage(cv,0,y,W,20,Math.random()*30-15,y,W,20)}},
+ tunnel(t,h,p){cx.fillStyle="#000";cx.fillRect(0,0,W,H);for(let i=30;i>0;i--){const z=((i-(t*6)%1)/30),r=40/z*.5;cx.strokeStyle=hsl(h+i*6+t*20,100,60,Math.min(1,(1-z)*1.5));cx.lineWidth=3;cx.beginPath();cx.arc(W/2+Math.sin(t+i*.2)*30*z,H/2+Math.cos(t*.8+i*.2)*20*z,r,0,7);cx.stroke()}
+  for(let i=0;i<120;i++){const a=rnd(i)*7,d=((rnd(i+1)+t*.8)%1),r=d*d*900;cx.strokeStyle=hsl(h,100,80,d);cx.beginPath();cx.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);cx.lineTo(W/2+Math.cos(a)*r*1.1,H/2+Math.sin(a)*r*1.1);cx.stroke()}},
+ battle(t,h,p){bg(260,5,1);stars(t,80,20);glowCircle(W*.3,H/2,200+20*Math.sin(t*3),200,.6);glowCircle(W*.72,H/2,200+20*Math.cos(t*2.5),0,.6);
+  for(let i=0;i<60;i++){const k=(rnd(i)+t*.4*(rnd(i+3)+.5))%1,blue=i%2;const x=blue?W*.3+k*W*.42:W*.72-k*W*.42,y=H/2+Math.sin(k*9+i)*120*(rnd(i+7));cx.fillStyle=blue?"#6cf":"#f44";cx.beginPath();cx.arc(x,y,4,0,7);cx.fill()}
+  cx.save();cx.translate(W*.3,H/2);cx.strokeStyle="#7df";cx.lineWidth=4;cx.beginPath();for(let a=0;a<6;a++){const an=a*Math.PI/3+t;cx.lineTo(Math.cos(an)*150,Math.sin(an)*150)}cx.closePath();cx.stroke();cx.restore();
+  if(Math.sin(t*2.3)>.97){cx.fillStyle="rgba(255,255,255,.5)";cx.fillRect(0,0,W,H)}},
+ dawn(t,h,p){const k=Math.min(1,t/20);bg(h,8+k*40,4+k*20);const g=cx.createRadialGradient(W/2,H*.75-k*150,0,W/2,H*.75-k*150,500);g.addColorStop(0,hsl(45,100,70,.9));g.addColorStop(1,hsl(30,100,50,0));cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  skyline(t,30,Math.min(.8,t/15),false);for(let i=0;i<8;i++){const x=(t*60+i*130)%(W+100)-50,y=200+Math.sin(t*2+i)*20+i*15;cx.strokeStyle="#222";cx.lineWidth=2;cx.beginPath();cx.moveTo(x-10,y);cx.quadraticCurveTo(x-5,y-6,x,y);cx.quadraticCurveTo(x+5,y-6,x+10,y);cx.stroke()}},
+ echo(t,h,p){bg(40,30,12);cx.fillStyle="rgba(255,240,200,.08)";for(let i=0;i<5;i++){cx.beginPath();cx.moveTo(i*300,0);cx.lineTo(i*300+200,0);cx.lineTo(i*300+500,H);cx.lineTo(i*300+250,H);cx.fill()}
+  cx.fillStyle="#1a1a22";cx.fillRect(390,200,500,300);cx.fillStyle="#05080f";cx.fillRect(405,215,470,270);cx.fillStyle="#222";cx.fillRect(340,500,600,22);
+  const on=Math.max(0,Math.min(1,(t-4)/4));glowCircle(640,350,90*on*(1+.15*Math.sin(t*3)),h,.9*on);figure(640,H,2.4,"#2a1c12")},
+ credits(t,h,p){bg(230,4,1);stars(t,200,4);cx.textAlign="center";const sc=t*48;CREDITS.forEach((c,i)=>{const y=H+60+i*46-sc;if(y<-40||y>H+40)return;const big=i===0||c===c.toUpperCase()&&c.length>0&&i%1===0&&/[A-Z]{3}/.test(c)&&!/·|—/.test(c);cx.fillStyle=big?hsl(h,90,70):"#e2f0ff";cx.font=(i===0?"800 46px":big?"700 20px":"400 26px")+" Inter, sans-serif";cx.fillText(c,W/2,y)})}
+};
+function drawScene(i,lt){const s=SCENES[i];cx.save();DRAW[s.v](lt,s.h,lt/s.d);cx.restore();
+  // vignette + letterbox
+  const g=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.9);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.6)");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle="#000";cx.fillRect(0,0,W,34);cx.fillRect(0,H-34,W,34);
+  if(lt<4&&s.act>0&&s.act<4){cx.globalAlpha=Math.min(1,(4-lt));cx.fillStyle="rgba(255,255,255,.8)";cx.font="600 16px Inter, sans-serif";cx.textAlign="left";cx.fillText(ACTS[s.act].toUpperCase()+"  ·  SCENE "+i+": "+s.t.toUpperCase(),40,66);cx.globalAlpha=1}}
+function transition(type,k){ // k: 1 = fully covered, 0 = clear
+  if(k<=0)return;cx.fillStyle="#000";
+  if(type==="fade"){cx.globalAlpha=k;cx.fillRect(0,0,W,H);cx.globalAlpha=1}
+  else if(type==="wipe"){cx.fillRect(0,0,W*k,H);cx.fillStyle="rgba(56,189,248,.8)";cx.fillRect(W*k-6,0,6,H)}
+  else{const s=40;for(let x=0;x<W;x+=s)for(let y=0;y<H;y+=s)if(rnd(x*7.1+y*.33)<k)cx.fillRect(x,y,s,s)}}
+function render(){
+  const i=sceneAt(T),s=SCENES[i],lt=T-starts[i];drawScene(i,lt);
+  const TD=1.2;
+  if(lt<TD)transition(s.tr,1-lt/TD);
+  else if(s.d-lt<TD&&i<SCENES.length-1)transition(SCENES[i+1].tr,1-(s.d-lt)/TD);
+  else if(i===SCENES.length-1&&s.d-lt<3)transition("fade",1-(s.d-lt)/3);
+}
+function loop(now){
+  if(playing){T+=(now-lastNow)/1000;if(T>=TOTAL){T=TOTAL-.01;pause();if(recorder&&recorder.state==="recording")stopRec()}}
+  lastNow=now;if(started)update();render();requestAnimationFrame(loop);
+}
+requestAnimationFrame(t=>{lastNow=t;loop(t)});
+
+/* ---------- recording ---------- */
+let recorder=null,chunks=[];
+function stopRec(){recorder.stop();$("btnRec").classList.remove("on");$("btnRec").textContent="● Record to video"}
+$("btnRec").onclick=()=>{
+  if(recorder&&recorder.state==="recording")return stopRec();
+  if(!window.MediaRecorder||!cv.captureStream){alert("Recording is not supported in this browser.");return}
+  ensureStart();
+  const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...recDest.stream.getAudioTracks()]);
+  const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+  recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));a.download="echoes-of-the-machine-maya-manzi.webm";a.click()};
+  seek(0);play();recorder.start(1000);$("btnRec").classList.add("on");$("btnRec").textContent="■ Stop & save";
+};
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&e.target===document.body){e.preventDefault();$("btnPlay").click()}});
+</script>
+</body>
+</html>
