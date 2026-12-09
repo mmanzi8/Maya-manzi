@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Website | Maya Manzi – CS 125</title>
+<meta name="description" content="An interactive AI learning website by Maya Manzi for CS 125: AI fundamentals, machine learning, deep learning, generative AI, tools, chatbot, data analysis, agents, ethics, quiz and videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070912;--bg2:#0d1122;--card:rgba(255,255,255,.04);--border:rgba(255,255,255,.09);--text:#e7e9f5;--muted:#9aa1bf;--a1:#7c5cff;--a2:#22d3ee;--a3:#f472b6;--ok:#34d399;--bad:#f87171;--grad:linear-gradient(135deg,#7c5cff,#22d3ee);}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,rgba(124,92,255,.18),transparent 40%),radial-gradient(circle at 85% 30%,rgba(34,211,238,.12),transparent 40%),radial-gradient(circle at 50% 90%,rgba(244,114,182,.08),transparent 40%)}
+a{color:var(--a2)}
+nav{position:sticky;top:0;z-index:100;background:rgba(7,9,18,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-weight:800;font-size:1.15rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.links{display:flex;gap:6px;list-style:none}
+.links a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:500;font-size:.92rem;transition:.25s}
+.links a:hover,.links a.active{color:#fff;background:rgba(124,92,255,.2)}
+.burger{display:none;background:none;border:1px solid var(--border);color:#fff;font-size:1.3rem;border-radius:10px;padding:4px 12px;cursor:pointer}
+.subnav{max-width:1200px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
+.subnav a{flex:none;font-size:.78rem;color:var(--muted);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:99px}
+.subnav a:hover{color:#fff;border-color:var(--a1)}
+@media(max-width:820px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0b0e1c;padding:12px 20px;border-bottom:1px solid var(--border)}.links.open{display:flex}}
+header.hero{max-width:1200px;margin:auto;padding:90px 20px 60px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid rgba(124,92,255,.5);background:rgba(124,92,255,.12);font-size:.82rem;color:#c9bfff;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:720px;margin:18px auto 0;font-size:1.1rem}
+section{max-width:1200px;margin:auto;padding:70px 20px;border-top:1px solid var(--border)}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:8px;letter-spacing:-.01em}
+h2 .n{color:var(--a2);font-size:.9em;margin-right:8px}
+h3{font-size:1.25rem;margin:30px 0 12px;color:#fff}
+h4{font-size:1.02rem;margin-bottom:6px;color:#fff}
+.lead{color:var(--muted);max-width:800px;margin-bottom:26px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+@media(max-width:500px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;transition:.3s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5);box-shadow:0 12px 40px rgba(124,92,255,.15)}
+.card p,.card li{color:var(--muted);font-size:.93rem}
+.card ul{padding-left:18px}
+.ex{margin-top:10px;font-size:.86rem;color:#c7f9ff;background:rgba(34,211,238,.08);border-left:3px solid var(--a2);padding:8px 12px;border-radius:8px}
+.tag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:99px;background:rgba(124,92,255,.18);color:#d6ccff;margin:2px}
+.btn{display:inline-block;background:var(--grad);border:none;color:#fff;font-weight:600;padding:11px 20px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.92rem;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,92,255,.4)}
+.btn.ghost{background:transparent;border:1px solid var(--border)}
+svg text{font-family:Inter,sans-serif}
+.svgbox{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;justify-content:center}
+.svgbox svg{width:100%;height:auto;max-width:620px}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--grad)}
+.tl{position:relative;margin-bottom:18px}
+.tl::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
+.tl b{color:var(--a2)}
+.tl p{color:var(--muted);font-size:.92rem}
+canvas{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:14px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:#fff;background:rgba(124,92,255,.12);position:sticky;top:0}
+td{color:var(--muted)}
+.tw{overflow:auto;max-height:420px;border:1px solid var(--border);border-radius:14px}
+input,select{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff;padding:10px 12px;border-radius:10px;font-family:inherit;font-size:.92rem}
+input:focus{outline:2px solid var(--a1)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fbtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:99px;cursor:pointer;font-family:inherit}
+.fbtn.on{background:rgba(124,92,255,.25);color:#fff;border-color:var(--a1)}
+.chat{display:flex;flex-direction:column;height:520px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:rgba(0,0,0,.25)}
+.chat-h{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:80%;padding:11px 15px;border-radius:16px;font-size:.92rem;animation:pop .3s}
+.m.bot{background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3);align-self:flex-start}
+.m.user{background:var(--grad);align-self:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--border)}
+.chip{font-size:.78rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#bdf6ff;border-radius:99px;padding:5px 11px;cursor:pointer;font-family:inherit}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-in input{flex:1}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gi{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--card);cursor:zoom-in;transition:.3s}
+.gi:hover{transform:scale(1.02);border-color:var(--a2)}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gi p{padding:12px;font-size:.8rem;color:var(--muted);font-style:italic}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:300;padding:20px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:78vh;border-radius:12px}
+.lb p{color:#ddd;max-width:800px;text-align:center;margin-top:14px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.stat b{font-size:1.4rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.78rem;color:var(--muted)}
+.insight{margin-top:14px;padding:16px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);color:#c9f7e4;display:none;font-size:.93rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.step{padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--card);text-align:center;font-size:.85rem;transition:.4s}
+.step i{display:block;font-style:normal;font-size:1.4rem}
+.step.act{border-color:var(--a2);background:rgba(34,211,238,.15);box-shadow:0 0 24px rgba(34,211,238,.35);transform:scale(1.05)}
+.step.done{border-color:var(--ok);background:rgba(52,211,153,.1)}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;background:#03050b;border:1px solid var(--border);border-radius:12px;padding:14px;min-height:150px;max-height:260px;overflow:auto;color:#a7f3d0;white-space:pre-wrap}
+.q{margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-family:inherit;font-size:.92rem;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--a1)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.15)}
+.expl{font-size:.86rem;color:var(--muted);margin-top:6px;display:none}
+.score{position:sticky;top:120px;z-index:5;display:inline-block;padding:8px 16px;border-radius:99px;background:rgba(124,92,255,.25);border:1px solid var(--a1);font-weight:700;margin-bottom:16px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;padding:40px 20px;color:var(--muted);border-top:1px solid var(--border);font-size:.88rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.compare{grid-template-columns:1fr}.m{max-width:92%}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="nav-in">
+  <a href="index.html" class="logo">Maya Manzi · AI</a>
+  <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+  <ul class="links" id="links">
+   <li><a href="index.html">Home</a></li>
+   <li><a href="python.html">Python</a></li>
+   <li><a href="ai.html" class="active">AI</a></li>
+   <li><a href="movie-final.html">AI Movie</a></li>
+   <li><a href="ai-teaching-video.html">Teaching Video</a></li>
+  </ul>
+ </div>
+ <div class="subnav">
+  <a href="#part1">1 Intro</a><a href="#part2">2 Technologies</a><a href="#part3">3 Tools</a><a href="#part4">4 Apps</a><a href="#part5">5 Agents</a><a href="#part6">6 Industries</a><a href="#part7">7 Ethics</a><a href="#part8">8 Quiz</a><a href="#part9">9 Videos</a><a href="#part10">10 Teaching</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <span class="badge">CS 125 · Final AI Project</span>
+ <h1>The <span class="gt">AI Learning</span> Website</h1>
+ <p>An interactive guide to Artificial Intelligence — from first principles to agents — built by <strong>Maya Manzi</strong>. Explore live demos, a local chatbot, real data analysis, a quiz, and more.</p>
+ <div style="margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#part1">Start Learning</a><a class="btn ghost" href="#part4">Try the Chatbot</a></div>
+</header>
+
+<!-- PART 1 -->
+<section id="part1" class="reveal">
+ <h2><span class="n">01</span>Introduction to AI</h2>
+ <p class="lead">Artificial Intelligence is a family of technologies that let computers perform tasks that normally require human intelligence. Here are the key terms, each with a practical example.</p>
+ <div class="grid" id="defs"></div>
+
+ <h3>Traditional Programming vs. AI</h3>
+ <div class="svgbox"><svg viewBox="0 0 620 230">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker></defs>
+  <text x="155" y="22" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Traditional Programming</text>
+  <text x="465" y="22" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Machine Learning</text>
+  <line x1="310" y1="10" x2="310" y2="220" stroke="#333a55" stroke-dasharray="4"/>
+  <rect x="10" y="50" width="90" height="40" rx="8" fill="#7c5cff33" stroke="#7c5cff"/><text x="55" y="75" fill="#fff" font-size="13" text-anchor="middle">Rules</text>
+  <rect x="10" y="120" width="90" height="40" rx="8" fill="#7c5cff33" stroke="#7c5cff"/><text x="55" y="145" fill="#fff" font-size="13" text-anchor="middle">Data</text>
+  <rect x="130" y="80" width="80" height="50" rx="10" fill="#22d3ee22" stroke="#22d3ee"/><text x="170" y="110" fill="#fff" font-size="12" text-anchor="middle">Program</text>
+  <rect x="230" y="85" width="72" height="40" rx="8" fill="#34d39933" stroke="#34d399"/><text x="266" y="110" fill="#fff" font-size="12" text-anchor="middle">Answers</text>
+  <path d="M100,70 L128,98" stroke="#22d3ee" marker-end="url(#ar)"/><path d="M100,140 L128,115" stroke="#22d3ee" marker-end="url(#ar)"/><path d="M210,105 L228,105" stroke="#22d3ee" marker-end="url(#ar)"/>
+  <rect x="320" y="50" width="90" height="40" rx="8" fill="#7c5cff33" stroke="#7c5cff"/><text x="365" y="75" fill="#fff" font-size="13" text-anchor="middle">Data</text>
+  <rect x="320" y="120" width="90" height="40" rx="8" fill="#7c5cff33" stroke="#7c5cff"/><text x="365" y="145" fill="#fff" font-size="13" text-anchor="middle">Answers</text>
+  <rect x="440" y="80" width="80" height="50" rx="10" fill="#22d3ee22" stroke="#22d3ee"/><text x="480" y="102" fill="#fff" font-size="12" text-anchor="middle">Training</text><text x="480" y="118" fill="#fff" font-size="12" text-anchor="middle">(Model)</text>
+  <rect x="540" y="85" width="72" height="40" rx="8" fill="#f472b633" stroke="#f472b6"/><text x="576" y="110" fill="#fff" font-size="12" text-anchor="middle">Rules</text>
+  <path d="M410,70 L438,98" stroke="#22d3ee" marker-end="url(#ar)"/><path d="M410,140 L438,115" stroke="#22d3ee" marker-end="url(#ar)"/><path d="M520,105 L538,105" stroke="#22d3ee" marker-end="url(#ar)"/>
+  <text x="155" y="200" fill="#9aa1bf" font-size="11" text-anchor="middle">Human writes if/else rules: "if temp &gt; 38 → fever"</text>
+  <text x="465" y="200" fill="#9aa1bf" font-size="11" text-anchor="middle">Model learns the rules from labeled examples</text>
+ </svg></div>
+
+ <div class="g2" style="margin-top:30px">
+  <div>
+   <h3>Evolution of AI</h3>
+   <div class="timeline" id="timeline"></div>
+  </div>
+  <div>
+   <h3>How the Fields Nest</h3>
+   <div class="svgbox"><svg viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="190" fill="#7c5cff1a" stroke="#7c5cff" stroke-width="2"/>
+    <circle cx="200" cy="230" r="145" fill="#22d3ee1a" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="200" cy="260" r="100" fill="#f472b61a" stroke="#f472b6" stroke-width="2"/>
+    <circle cx="200" cy="290" r="58" fill="#34d39933" stroke="#34d399" stroke-width="2"/>
+    <text x="200" y="45" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Artificial Intelligence</text>
+    <text x="200" y="64" fill="#9aa1bf" font-size="11" text-anchor="middle">machines that mimic intelligence</text>
+    <text x="200" y="118" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Machine Learning</text>
+    <text x="200" y="135" fill="#9aa1bf" font-size="11" text-anchor="middle">learns from data</text>
+    <text x="200" y="192" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Deep Learning</text>
+    <text x="200" y="208" fill="#9aa1bf" font-size="10" text-anchor="middle">multi-layer neural networks</text>
+    <text x="200" y="290" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Generative AI</text>
+    <text x="200" y="306" fill="#d1fae5" font-size="10" text-anchor="middle">creates new content</text>
+   </svg></div>
+  </div>
+ </div>
+</section>
+
+<!-- PART 2 -->
+<section id="part2" class="reveal">
+ <h2><span class="n">02</span>AI Technologies</h2>
+ <p class="lead">The core technical building blocks: machine learning, deep learning architectures, and generative AI.</p>
+ <h3>2.1 Machine Learning</h3>
+ <div class="grid">
+  <div class="card"><h4>🎯 Supervised Learning</h4><p>Learns from labeled examples (input → correct output).</p><div class="ex">Email spam filters trained on emails marked "spam" / "not spam".</div></div>
+  <div class="card"><h4>🔍 Unsupervised Learning</h4><p>Finds hidden structure in unlabeled data.</p><div class="ex">Netflix grouping viewers into taste clusters; retail customer segmentation.</div></div>
+  <div class="card"><h4>🕹️ Reinforcement Learning</h4><p>An agent learns by trial and error using rewards and penalties.</p><div class="ex">AlphaGo beating world champions; robots learning to walk.</div></div>
+ </div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h4>Classification</h4><p>Predicts a category.</p><div class="ex">Is this X-ray "pneumonia" or "normal"? Is this transaction fraud?</div></div>
+  <div class="card"><h4>Regression</h4><p>Predicts a continuous number.</p><div class="ex">House price from size &amp; location; a student's final score (see 4.3!).</div></div>
+  <div class="card"><h4>Clustering</h4><p>Groups similar items without labels.</p><div class="ex">Grouping news articles by topic; segmenting shoppers.</div></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h4>🧪 Interactive Demo: K-Means Clustering (Unsupervised)</h4>
+  <p>Click <b>Step</b> to watch centroids move toward the center of their groups. Click the canvas to add points.</p>
+  <canvas id="km" width="900" height="360" style="margin:12px 0"></canvas>
+  <button class="btn" id="kmStep">Step</button> <button class="btn ghost" id="kmRun">Auto-run</button> <button class="btn ghost" id="kmReset">New data</button> <span id="kmInfo" style="color:var(--muted);margin-left:8px;font-size:.88rem"></span>
+ </div>
+
+ <h3>2.2 Deep Learning</h3>
+ <div class="g2">
+  <div class="card"><h4>Artificial Neural Network (ANN)</h4><p>Layers of connected "neurons" multiply inputs by weights, add bias, apply activation, and pass results forward. Training adjusts weights with backpropagation.</p>
+   <div class="svgbox" style="margin-top:10px"><svg id="annSvg" viewBox="0 0 420 220"></svg></div><div class="ex">Example: predicting loan default from income, debt and history.</div></div>
+  <div class="card"><h4>Convolutional Neural Network (CNN)</h4><p>Uses filters that slide across images to detect edges → shapes → objects.</p>
+   <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 420 160">
+    <rect x="5" y="40" width="60" height="60" fill="#7c5cff44" stroke="#7c5cff"/><text x="35" y="125" fill="#9aa1bf" font-size="10" text-anchor="middle">Image</text>
+    <g fill="#22d3ee33" stroke="#22d3ee"><rect x="90" y="35" width="50" height="70"/><rect x="96" y="41" width="50" height="70"/></g><text x="120" y="130" fill="#9aa1bf" font-size="10" text-anchor="middle">Conv</text>
+    <g fill="#f472b633" stroke="#f472b6"><rect x="170" y="50" width="35" height="45"/><rect x="175" y="55" width="35" height="45"/></g><text x="192" y="120" fill="#9aa1bf" font-size="10" text-anchor="middle">Pool</text>
+    <g fill="#22d3ee33" stroke="#22d3ee"><rect x="230" y="55" width="28" height="36"/><rect x="235" y="60" width="28" height="36"/></g><text x="248" y="115" fill="#9aa1bf" font-size="10" text-anchor="middle">Conv</text>
+    <rect x="290" y="30" width="14" height="90" fill="#34d39933" stroke="#34d399"/><text x="297" y="138" fill="#9aa1bf" font-size="10" text-anchor="middle">Dense</text>
+    <text x="330" y="60" fill="#fff" font-size="11">cat 0.92</text><text x="330" y="80" fill="#9aa1bf" font-size="11">dog 0.06</text><text x="330" y="100" fill="#9aa1bf" font-size="11">car 0.02</text>
+   </svg></div><div class="ex">Example: Face ID, tumor detection in scans.</div></div>
+  <div class="card"><h4>Recurrent Neural Network (RNN)</h4><p>Processes sequences step by step, passing a hidden state (memory) forward.</p>
+   <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 420 150" id="rnnSvg"></svg></div><div class="ex">Example: early speech recognition, stock-price sequences, predictive keyboards.</div></div>
+  <div class="card"><h4>Transformers & Attention</h4><p>Every word "attends" to every other word to understand context in parallel — the architecture behind GPT, Gemini and Claude.</p>
+   <div class="svgbox" style="margin-top:10px"><svg viewBox="0 0 420 170" id="attSvg"></svg></div><div class="ex">"it" attends strongly to "animal" — the model resolves what "it" means.</div></div>
+  <div class="card"><h4>👁️ Computer Vision</h4><p>Teaches machines to interpret images and video: detection, segmentation, tracking.</p><div class="ex">Tesla/Waymo detecting pedestrians; Google Lens identifying plants.</div></div>
+  <div class="card"><h4>💬 Natural Language Processing</h4><p>Lets machines understand and generate human language: translation, sentiment, summarization.</p><div class="ex">Google Translate; customer-review sentiment analysis; chatbots.</div></div>
+ </div>
+
+ <h3>2.3 Generative AI</h3>
+ <div class="grid" id="genai"></div>
+</section>
+
+<!-- PART 3 -->
+<section id="part3" class="reveal">
+ <h2><span class="n">03</span>AI Tools</h2>
+ <p class="lead">Tools I studied and used during this course — what they do, how they work, and how I personally used each one.</p>
+ <div class="g2" id="tools"></div>
+ <h3>Comparison Table</h3>
+ <div class="filters" id="toolFilters"></div>
+ <div class="tw"><table><thead><tr><th>Tool</th><th>Company</th><th>Category</th><th>Best for</th><th>Free tier</th></tr></thead><tbody id="toolTable"></tbody></table></div>
+</section>
+
+<!-- PART 4 -->
+<section id="part4" class="reveal">
+ <h2><span class="n">04</span>AI Applications</h2>
+ <p class="lead">Three working applications built directly in this page.</p>
+ <h3>4.1 AI Chatbot — "Nova"</h3>
+ <div class="g2">
+  <div class="chat">
+   <div class="chat-h"><span class="dot"></span><b>Nova</b><span style="color:var(--muted);font-size:.8rem">· local AI tutor</span></div>
+   <div class="msgs" id="msgs"></div>
+   <div class="chips" id="chips"></div>
+   <form class="chat-in" id="chatForm"><input id="chatIn" placeholder="Ask about AI, ML, transformers, ethics…" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+  </div>
+  <div class="card"><h4>How Nova works</h4>
+   <ul>
+    <li><b>Tokenization:</b> your message is lowercased, split into words, and stop-words removed.</li>
+    <li><b>TF-IDF-style scoring:</b> each of 30+ knowledge topics has keywords; rarer keywords weigh more. Matches are scored and ranked.</li>
+    <li><b>Response composition:</b> the best topic's explanation is combined with snippets from related high-scoring topics.</li>
+    <li><b>Conversation memory:</b> Nova remembers the last topic, so "tell me more", "give an example", or "what about it?" continue the conversation.</li>
+    <li><b>Privacy:</b> runs 100% in your browser — no API key is exposed, and nothing is sent to a server.</li>
+   </ul>
+   <div class="ex">Limitation: unlike an LLM, Nova can't reason about topics outside its knowledge base — it's a retrieval engine, which also means it never "hallucinates" facts.</div>
+  </div>
+ </div>
+
+ <h3>4.2 AI Image Generation Gallery</h3>
+ <p class="lead">All five images were generated with <b>Google Imagen</b> (via Gemini / Antigravity image generation). Click to enlarge.</p>
+ <div class="gal" id="gal"></div>
+ <div class="g2" style="margin-top:18px">
+  <div class="card"><h4>How prompts influence the image</h4><ul>
+   <li><b>Style words</b> ("photorealistic", "cinematic") set the overall look.</li>
+   <li><b>Lighting</b> ("warm natural light", "neon", "sunset") controls mood.</li>
+   <li><b>Camera terms</b> ("wide shot", "aerial view") control framing.</li>
+   <li><b>Color palette</b> ("purple and teal tones") steers color grading.</li>
+   <li><b>Subject detail</b> (robotic arms, lidar overlay) adds specific content.</li></ul></div>
+  <div class="card"><h4>Pros & Limitations</h4><ul>
+   <li>✅ Fast: high-quality concept art in seconds.</li>
+   <li>✅ No design skill needed; easy iteration.</li>
+   <li>⚠️ Can distort hands, text, and fine mechanical detail.</li>
+   <li>⚠️ Copyright and training-data questions remain.</li>
+   <li>⚠️ Results vary; prompts need refining.</li></ul></div>
+ </div>
+
+ <h3>4.3 AI Data Analysis — Student Performance</h3>
+ <p class="lead">A 30-student dataset. Statistics, correlations and a linear regression model are computed live in JavaScript.</p>
+ <div class="g2">
+  <div class="card"><h4>Attributes</h4><table><tr><th>Attribute</th><th>Description</th><th>Type</th></tr>
+   <tr><td>study_hours</td><td>Weekly study hours</td><td>Numeric</td></tr>
+   <tr><td>attendance</td><td>Class attendance %</td><td>Numeric</td></tr>
+   <tr><td>sleep_hours</td><td>Avg nightly sleep</td><td>Numeric</td></tr>
+   <tr><td>prev_score</td><td>Previous exam score</td><td>Numeric</td></tr>
+   <tr><td>final_score</td><td>Final exam score (target)</td><td>Numeric</td></tr></table></div>
+  <div class="card"><h4>Dataset</h4><div class="tw" style="max-height:260px"><table id="dataTable"></table></div></div>
+ </div>
+ <h4 style="margin-top:22px">Descriptive Statistics</h4>
+ <div class="tw" style="max-height:none"><table id="statTable"></table></div>
+ <div class="g2" style="margin-top:18px">
+  <div class="card"><h4>Study Hours vs Final Score (with regression line)</h4><canvas id="scatter" width="600" height="360"></canvas></div>
+  <div class="card"><h4>Grade Distribution</h4><canvas id="bars" width="600" height="360"></canvas></div>
+  <div class="card"><h4>Correlation with Final Score</h4><canvas id="corr" width="600" height="360"></canvas></div>
+  <div class="card"><h4>🔮 Predict a Final Score</h4><p id="modelEq" style="font-family:monospace;font-size:.82rem"></p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">
+    <label>Study hrs<input id="pS" type="number" value="12" style="width:100%"></label>
+    <label>Attendance %<input id="pA" type="number" value="90" style="width:100%"></label>
+    <label>Sleep hrs<input id="pZ" type="number" value="7" style="width:100%"></label>
+    <label>Prev score<input id="pP" type="number" value="75" style="width:100%"></label>
+   </div><button class="btn" id="predictBtn">Predict</button><div id="predOut" style="margin-top:12px;font-size:1.1rem;font-weight:700"></div></div>
+ </div>
+ <div style="margin-top:18px"><button class="btn" id="insightBtn">✨ Generate AI Insight</button><div class="insight" id="insight"></div></div>
+ <div class="g2" style="margin-top:18px">
+  <div class="card"><h4>Findings & Conclusions</h4><ul id="findings"></ul></div>
+  <div class="card"><h4>How AI Supports Decisions</h4><ul>
+   <li>Identifies at-risk students early so advisors can intervene.</li>
+   <li>Quantifies which habits matter most (study vs sleep vs attendance).</li>
+   <li>Lets teachers test "what-if" scenarios with the prediction model.</li>
+   <li>Correlation ≠ causation: humans must interpret results in context, and a 30-row sample is small.</li></ul></div>
+ </div>
+</section>
+
+<!-- PART 5 -->
+<section id="part5" class="reveal">
+ <h2><span class="n">05</span>AI Agents</h2>
+ <div class="grid" id="agentQA"></div>
+ <h3>Agent Workflow</h3>
+ <div class="steps" id="steps"></div>
+ <button class="btn" id="agentRun">▶ Run agent demo</button>
+ <p style="color:var(--muted);font-size:.88rem;margin:8px 0">Sample task: "Find 3 recent sources on AI in healthcare and summarize them for my report."</p>
+ <div class="log" id="agentLog">Agent idle. Press "Run agent demo".</div>
+ <h3>Agent Examples</h3>
+ <div class="grid">
+  <div class="card"><h4>🔎 AI Research Assistant</h4><p>Searches the web, reads papers, extracts key findings, and writes a cited summary. Tools: search API, PDF reader, note store.</p><div class="ex">Example: Gemini Deep Research, Perplexity.</div></div>
+  <div class="card"><h4>💻 AI Programming Assistant</h4><p>Reads a codebase, plans changes, edits files, runs commands and tests, then fixes errors. Tools: file editor, terminal, browser.</p><div class="ex">Example: Google Antigravity — the agent that helped build this site.</div></div>
+  <div class="card"><h4>🎓 AI Education Assistant</h4><p>Diagnoses what a student knows, generates practice questions, adapts difficulty, and tracks progress.</p><div class="ex">Example: Khanmigo by Khan Academy.</div></div>
+ </div>
+ <h3>Multi-Agent System</h3>
+ <div class="svgbox"><svg viewBox="0 0 620 260">
+  <rect x="235" y="15" width="150" height="50" rx="12" fill="#7c5cff44" stroke="#7c5cff"/><text x="310" y="38" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Orchestrator Agent</text><text x="310" y="54" fill="#c9bfff" font-size="10" text-anchor="middle">plans &amp; delegates</text>
+  <g stroke="#22d3ee" stroke-dasharray="4"><line x1="310" y1="65" x2="90" y2="140"/><line x1="310" y1="65" x2="240" y2="140"/><line x1="310" y1="65" x2="385" y2="140"/><line x1="310" y1="65" x2="530" y2="140"/></g>
+  <g font-size="12" fill="#fff" text-anchor="middle">
+  <rect x="25" y="140" width="130" height="50" rx="10" fill="#22d3ee22" stroke="#22d3ee"/><text x="90" y="170">Research Agent</text>
+  <rect x="175" y="140" width="130" height="50" rx="10" fill="#22d3ee22" stroke="#22d3ee"/><text x="240" y="170">Coding Agent</text>
+  <rect x="320" y="140" width="130" height="50" rx="10" fill="#22d3ee22" stroke="#22d3ee"/><text x="385" y="170">Writer Agent</text>
+  <rect x="465" y="140" width="130" height="50" rx="10" fill="#f472b622" stroke="#f472b6"/><text x="530" y="170">Reviewer Agent</text></g>
+  <rect x="160" y="215" width="300" height="34" rx="10" fill="#34d39922" stroke="#34d399"/><text x="310" y="237" fill="#fff" font-size="12" text-anchor="middle">Shared memory · tools · final answer to user</text>
+ </svg></div>
+</section>
+
+<!-- PART 6 -->
+<section id="part6" class="reveal">
+ <h2><span class="n">06</span>AI in Industries</h2>
+ <p class="lead">How AI solves real problems across sectors.</p>
+ <div class="grid" id="industries"></div>
+</section>
+
+<!-- PART 7 -->
+<section id="part7" class="reveal">
+ <h2><span class="n">07</span>Ethics & Responsible AI</h2>
+ <div class="grid" id="ethics"></div>
+ <div class="card" style="margin-top:18px;border-color:rgba(244,114,182,.5)"><h4>⚠️ Why we must verify AI output</h4><p>AI models predict plausible text, not guaranteed truth. They can invent citations, misstate statistics, or reflect outdated or biased data. Always cross-check important facts with trusted sources, test generated code, and take personal responsibility for anything you submit or publish. AI is a powerful assistant — not an authority.</p></div>
+</section>
+
+<!-- PART 8 -->
+<section id="part8" class="reveal">
+ <h2><span class="n">08</span>AI Knowledge Quiz</h2>
+ <p class="lead">Test yourself — immediate feedback with explanations.</p>
+ <div class="score" id="score">Score: 0 / 0</div>
+ <div id="quiz"></div>
+ <button class="btn" id="quizRestart">↻ Restart Quiz</button>
+</section>
+
+<!-- PART 9 -->
+<section id="part9" class="reveal">
+ <h2><span class="n">09</span>Learning Videos</h2>
+ <p class="lead">Curated videos organized by topic, with what I learned from each.</p>
+ <div class="g2" id="videos"></div>
+</section>
+
+<!-- PART 10 -->
+<section id="part10" class="reveal">
+ <h2><span class="n">10</span>My AI Teaching Video</h2>
+ <p class="lead">In my teaching video I explain the fundamentals of AI — what it is, how machine learning differs from traditional programming, how generative AI and agents work, and how to use AI responsibly. It was planned, scripted and produced with help from AI tools.</p>
+ <div class="vid"><iframe src="ai-teaching-video.html" title="Maya Manzi AI Teaching Video" allowfullscreen allow="fullscreen; autoplay"></iframe></div>
+ <a class="btn" href="ai-teaching-video.html" target="_blank" rel="noopener">Open Teaching Video ↗</a>
+ <div class="card" style="margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+  <div style="font-size:2.4rem">🎬</div>
+  <div style="flex:1;min-width:220px"><h4>AI Movie Project</h4><p>See my short film created with Google Veo / Flow — scripted, prompted and edited with AI tools.</p></div>
+  <a class="btn" href="movie-final.html">Watch AI Movie →</a>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 <b>Maya Manzi</b> · CS 125 · AI Learning Website</p>
+ <p>Built with HTML, CSS &amp; vanilla JavaScript with assistance from Google Antigravity. Images generated with Google Imagen. Videos © their respective creators (Simplilearn, Andrej Karpathy, IBM Technology).</p>
+</footer>
+
+<div class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html !== undefined) e.innerHTML = html; return e; }
+
+/* NAV */
+$("#burger").addEventListener("click", function(){ $("#links").classList.toggle("open"); });
+document.querySelectorAll("#links a").forEach(function(a){ a.addEventListener("click", function(){ $("#links").classList.remove("open"); }); });
+
+/* REVEAL */
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("in"); }); }, {threshold:0.05});
+document.querySelectorAll(".reveal").forEach(function(s){ io.observe(s); });
+
+/* PART 1 */
+var defs = [
+ ["🤖","Artificial Intelligence (AI)","The broad field of making computers perform tasks that require human-like intelligence: reasoning, perception, language, decision-making.","Siri answering questions; Google Maps rerouting around traffic."],
+ ["📈","Machine Learning (ML)","A subset of AI where systems learn patterns from data instead of being explicitly programmed.","Spotify's Discover Weekly learning your music taste."],
+ ["🧠","Deep Learning","ML using multi-layer neural networks that automatically learn features from raw data like pixels or audio.","iPhone Face ID; medical image diagnosis."],
+ ["🎨","Generative AI","AI that creates new content — text, images, audio, video, code — learned from patterns in training data.","Imagen generating the gallery images on this page."],
+ ["📚","Large Language Model (LLM)","A huge transformer neural network trained on massive text to predict the next token, enabling conversation, summarizing and coding.","ChatGPT, Gemini, Claude drafting emails or explaining code."],
+ ["🦾","AI Agent","An AI system that perceives a goal, plans steps, uses tools, takes actions and checks results with some autonomy.","Antigravity editing files and running commands to build a website."],
+ ["🌈","Multimodal AI","AI that understands and generates multiple types of data — text, images, audio, video — together.","Gemini describing a photo, or answering questions about a video."],
+ ["⚖️","Traditional Programming vs AI","Traditional code follows rules humans write. AI learns rules from examples, handling messy problems where rules are hard to write.","A tax calculator (rules) vs. a spam filter (learned)."]
+];
+defs.forEach(function(d){ $("#defs").appendChild(el("div","card","<h4>"+d[0]+" "+d[1]+"</h4><p>"+d[2]+"</p><div class=\"ex\">Example: "+d[3]+"</div>")); });
+
+var tl = [["1950","Turing Test","Alan Turing asks \"Can machines think?\" and proposes the imitation game."],["1956","Dartmouth Conference","John McCarthy coins the term \"Artificial Intelligence\"."],["1970s–80s","Expert Systems","Rule-based systems like MYCIN encode expert knowledge; AI winters follow."],["1997","Deep Blue","IBM's computer defeats chess champion Garry Kasparov."],["2012","AlexNet","A deep CNN wins ImageNet by a huge margin, launching the deep learning boom."],["2017","Transformers","Google's \"Attention Is All You Need\" introduces the architecture behind modern LLMs."],["2022","ChatGPT","OpenAI releases ChatGPT; 100M users in two months brings GenAI mainstream."],["2024–25","Agents & Multimodal","Gemini, GPT-4o, Claude and agentic tools like Antigravity plan, use tools, see and hear."]];
+tl.forEach(function(t){ $("#timeline").appendChild(el("div","tl","<b>"+t[0]+"</b> — <strong>"+t[1]+"</strong><p>"+t[2]+"</p>")); });
+
+/* PART 2: K-MEANS */
+var kc = $("#km"), kx = kc.getContext("2d"), pts = [], cents = [], kIter = 0, kTimer = null;
+var cols = ["#7c5cff","#22d3ee","#f472b6"];
+function kReset(){
+ pts = []; kIter = 0;
+ var centers = [[200,120],[650,110],[450,260]];
+ centers.forEach(function(c){ for(var i=0;i<30;i++){ pts.push({x:c[0]+(Math.random()-.5)*220,y:c[1]+(Math.random()-.5)*150,c:-1}); } });
+ cents = [0,1,2].map(function(){ return {x:Math.random()*900,y:Math.random()*360}; });
+ kDraw(); $("#kmInfo").textContent = "Random centroids placed. Iteration 0";
+}
+function kStep(){
+ var moved = 0;
+ pts.forEach(function(p){ var best=0,bd=1e9; cents.forEach(function(c,i){ var d=(p.x-c.x)*(p.x-c.x)+(p.y-c.y)*(p.y-c.y); if(d<bd){bd=d;best=i;} }); p.c=best; });
+ cents.forEach(function(c,i){ var m = pts.filter(function(p){return p.c===i;}); if(m.length){ var nx=m.reduce(function(s,p){return s+p.x;},0)/m.length, ny=m.reduce(function(s,p){return s+p.y;},0)/m.length; moved+=Math.abs(nx-c.x)+Math.abs(ny-c.y); c.x=nx; c.y=ny; } });
+ kIter++; kDraw();
+ $("#kmInfo").textContent = "Iteration " + kIter + (moved < 1 ? " · Converged ✓" : " · centroid movement " + moved.toFixed(1) + "px");
+ return moved;
+}
+function kDraw(){
+ kx.clearRect(0,0,900,360);
+ pts.forEach(function(p){ kx.fillStyle = p.c<0 ? "#9aa1bf" : cols[p.c]; kx.beginPath(); kx.arc(p.x,p.y,5,0,7); kx.fill(); });
+ cents.forEach(function(c,i){ kx.strokeStyle="#fff"; kx.lineWidth=3; kx.fillStyle=cols[i]; kx.beginPath(); kx.arc(c.x,c.y,11,0,7); kx.fill(); kx.stroke(); });
+}
+$("#kmStep").onclick = kStep;
+$("#kmReset").onclick = function(){ clearInterval(kTimer); kReset(); };
+$("#kmRun").onclick = function(){ clearInterval(kTimer); kTimer = setInterval(function(){ if(kStep() < 1) clearInterval(kTimer); }, 600); };
+kc.addEventListener("click", function(e){ var r = kc.getBoundingClientRect(); pts.push({x:(e.clientX-r.left)*900/r.width, y:(e.clientY-r.top)*360/r.height, c:-1}); kDraw(); });
+kReset();
+
+/* ANN SVG */
+(function(){
+ var layers = [3,5,5,2], s = "", pos = [];
+ layers.forEach(function(n,li){ pos[li]=[]; for(var i=0;i<n;i++){ pos[li].push([50+li*107, 110+(i-(n-1)/2)*38]); } });
+ for(var l=0;l<layers.length-1;l++){ pos[l].forEach(function(a){ pos[l+1].forEach(function(b){ s += "<line x1=\""+a[0]+"\" y1=\""+a[1]+"\" x2=\""+b[0]+"\" y2=\""+b[1]+"\" stroke=\"#7c5cff\" stroke-opacity=\".35\"/>"; }); }); }
+ var cl = ["#22d3ee","#7c5cff","#7c5cff","#34d399"], lab = ["Input","Hidden 1","Hidden 2","Output"];
+ pos.forEach(function(L,li){ L.forEach(function(p){ s += "<circle cx=\""+p[0]+"\" cy=\""+p[1]+"\" r=\"11\" fill=\""+cl[li]+"55\" stroke=\""+cl[li]+"\" stroke-width=\"2\"/>"; }); s += "<text x=\""+L[0][0]+"\" y=\"212\" fill=\"#9aa1bf\" font-size=\"11\" text-anchor=\"middle\">"+lab[li]+"</text>"; });
+ $("#annSvg").innerHTML = s;
+ var r = "", words = ["The","cat","sat","down"];
+ words.forEach(function(w,i){ var x = 30+i*100;
+  r += "<rect x=\""+x+"\" y=\"45\" width=\"60\" height=\"40\" rx=\"8\" fill=\"#22d3ee22\" stroke=\"#22d3ee\"/><text x=\""+(x+30)+"\" y=\"70\" fill=\"#fff\" font-size=\"12\" text-anchor=\"middle\">h"+(i+1)+"</text>";
+  r += "<text x=\""+(x+30)+"\" y=\"125\" fill=\"#c9bfff\" font-size=\"12\" text-anchor=\"middle\">"+w+"</text><line x1=\""+(x+30)+"\" y1=\"110\" x2=\""+(x+30)+"\" y2=\"87\" stroke=\"#7c5cff\"/>";
+  r += "<line x1=\""+(x+30)+"\" y1=\"45\" x2=\""+(x+30)+"\" y2=\"22\" stroke=\"#34d399\"/><text x=\""+(x+30)+"\" y=\"16\" fill=\"#34d399\" font-size=\"10\" text-anchor=\"middle\">y"+(i+1)+"</text>";
+  if(i<3) r += "<line x1=\""+(x+60)+"\" y1=\"65\" x2=\""+(x+100)+"\" y2=\"65\" stroke=\"#f472b6\" stroke-width=\"2\"/>";
+ });
+ r += "<text x=\"210\" y=\"145\" fill=\"#9aa1bf\" font-size=\"10\" text-anchor=\"middle\">pink arrows = hidden state (memory) passed through time</text>";
+ $("#rnnSvg").innerHTML = r;
+ var a = "", tw = ["The","animal","didn't","cross","because","it","was","tired"], wts = [0.05,0.9,0.1,0.2,0.1,0.3,0.15,0.5];
+ tw.forEach(function(w,i){ var x = 30+i*51;
+  a += "<text x=\""+x+"\" y=\"30\" fill=\"#fff\" font-size=\"11\" text-anchor=\"middle\">"+w+"</text>";
+  a += "<text x=\""+x+"\" y=\"155\" fill=\""+(i===5?"#22d3ee":"#9aa1bf")+"\" font-size=\"11\" text-anchor=\"middle\" font-weight=\""+(i===5?"700":"400")+"\">"+w+"</text>";
+  a += "<line x1=\"285\" y1=\"140\" x2=\""+x+"\" y2=\"38\" stroke=\"#22d3ee\" stroke-width=\""+(wts[i]*7+0.5)+"\" stroke-opacity=\""+(wts[i]*0.8+0.15)+"\"/>";
+ });
+ $("#attSvg").innerHTML = a;
+})();
+
+var gen = [
+ ["✍️ Text","LLMs write essays, emails, stories and summaries.","Prompt: \"Write a haiku about neural networks\" → <i>Layers softly learn / weights whisper through the darkness / patterns bloom to light</i>"],
+ ["🖼️ Images","Diffusion models turn text prompts into images by gradually denoising random noise.","Imagen created the robot, factory, car, collab and city images in my gallery (4.2)."],
+ ["🎥 Video","Models like Google Veo generate short cinematic clips from text or image prompts.","Prompt: \"Drone shot over a glowing futuristic city at dawn\" → 8-second 1080p clip for my AI Movie."],
+ ["🎵 Audio & Music","Generate voices, sound effects, and full songs from descriptions.","Prompt: \"Lo-fi calm piano beat for studying, 80 BPM\" → 2-minute track (e.g., Suno, Google Lyria)."],
+ ["💻 Code","AI writes, explains and debugs code in many languages.","Prompt: \"Python function to compute mean\" → <code>def mean(xs): return sum(xs)/len(xs)</code>"],
+ ["📊 Presentations & Docs","Tools like Gamma and NotebookLM build slide decks, reports and study guides.","Prompt: \"10-slide deck on AI ethics for college students\" → themed deck with outline, visuals and speaker notes."]
+];
+gen.forEach(function(g){ $("#genai").appendChild(el("div","card","<h4>"+g[0]+"</h4><p>"+g[1]+"</p><div class=\"ex\">"+g[2]+"</div>")); });
+
+/* PART 3 TOOLS */
+var tools = [
+ {n:"ChatGPT",co:"OpenAI",cat:"Chatbot",best:"Writing, brainstorming, tutoring",free:"Yes",p:"General-purpose conversational assistant.",f:"GPT-4o model, file uploads, image generation, voice mode, custom GPTs",h:"A transformer LLM predicts the next token, fine-tuned with human feedback (RLHF).",a:"Essays, studying, coding help, emails",pr:"Very versatile, fast, huge ecosystem",li:"Can hallucinate; knowledge cutoff; privacy concerns",u:"I used ChatGPT to brainstorm the outline for this website and to quiz myself on ML vocabulary before exams."},
+ {n:"Gemini",co:"Google",cat:"Chatbot",best:"Multimodal research, Google integration",free:"Yes",p:"Google's multimodal AI assistant.",f:"Long context, image/video understanding, Deep Research, Workspace integration",h:"Natively multimodal transformer trained on text, images, audio and video.",a:"Research, summarizing docs, analyzing images",pr:"Up-to-date with Google Search, huge context window",li:"Responses can be verbose; may still be wrong",u:"I used Gemini to summarize the Karpathy LLM video and to generate the gallery images through its Imagen integration."},
+ {n:"Claude",co:"Anthropic",cat:"Chatbot",best:"Long documents, careful writing, code",free:"Yes",p:"Thoughtful AI assistant focused on safety.",f:"200K context, Artifacts, Projects, strong coding",h:"LLM trained with Constitutional AI principles to be helpful and harmless.",a:"Analyzing long PDFs, coding, editing",pr:"Nuanced writing, excellent reasoning",li:"No native image generation; usage limits",u:"I pasted my draft ethics section into Claude and asked it to point out unclear arguments, then rewrote them myself."},
+ {n:"Google Antigravity",co:"Google",cat:"Agent",best:"Building software with AI agents",free:"Yes (preview)",p:"Agentic development platform/IDE.",f:"Agents that plan, edit files, run terminal commands, test in browser; artifacts",h:"Gemini-powered agents use tools (editor, terminal, browser) in a plan→act→verify loop.",a:"Building websites and apps, refactoring, debugging",pr:"Does multi-step work autonomously; shows its plan",li:"Needs careful review; can make wrong assumptions",u:"I used Antigravity to build and debug this entire AI Learning Website — the chatbot, charts and quiz — reviewing every change it made."},
+ {n:"GitHub Copilot",co:"GitHub/Microsoft",cat:"Coding",best:"Inline code completion",free:"Students: Yes",p:"AI pair programmer inside your editor.",f:"Autocomplete, chat, explain code, generate tests",h:"LLM trained on code suggests completions from your current file context.",a:"Writing functions, boilerplate, tests",pr:"Saves time, great for repetitive code",li:"May suggest insecure or wrong code",u:"In my Python assignments, Copilot suggested loops and docstrings; I used it to learn syntax but verified logic myself."},
+ {n:"Google Imagen",co:"Google",cat:"Image",best:"Photorealistic image generation",free:"Via Gemini",p:"Text-to-image diffusion model.",f:"High photorealism, good text rendering, SynthID watermarking",h:"Diffusion model gradually denoises random pixels guided by the text prompt embedding.",a:"Concept art, marketing, illustrations",pr:"Very realistic, watermarked for transparency",li:"Struggles with complex scenes; style limits",u:"I generated all five gallery images (robot, factory, car, collab, city) with Imagen, refining lighting and camera words in each prompt."},
+ {n:"Google Veo / Flow",co:"Google",cat:"Video",best:"Cinematic AI video",free:"Limited",p:"Text-to-video generation and filmmaking tool.",f:"1080p clips, camera controls, native audio (Veo 3), scene builder in Flow",h:"Video diffusion model generates consistent frames over time from prompts.",a:"Short films, ads, storyboards",pr:"Stunning cinematic quality",li:"Short clips; character consistency is hard; costly",u:"I wrote shot-by-shot prompts in Flow with Veo to produce the scenes for my AI Movie project."},
+ {n:"NotebookLM",co:"Google",cat:"Research",best:"Studying your own sources",free:"Yes",p:"AI research notebook grounded in your documents.",f:"Source-grounded answers with citations, Audio Overviews podcast, study guides",h:"Gemini answers only from uploaded sources (retrieval-augmented generation).",a:"Studying lecture notes, research synthesis",pr:"Citations reduce hallucinations",li:"Only as good as the sources you upload",u:"I uploaded my CS 125 lecture slides and generated an Audio Overview to review AI concepts while commuting."},
+ {n:"Gamma",co:"Gamma",cat:"Docs",best:"Instant presentations",free:"Yes (credits)",p:"AI presentation and document builder.",f:"Prompt-to-deck, themes, AI images, web export",h:"LLM drafts outline and content; templates handle layout.",a:"Class presentations, pitch decks",pr:"Very fast, good-looking layouts",li:"Generic content; needs editing",u:"I used Gamma to create a first draft of the slides for my teaching video, then rewrote the content."}
+];
+tools.forEach(function(t){
+ $("#tools").appendChild(el("div","card","<h4>"+t.n+" <span class=\"tag\">"+t.cat+"</span></h4><p><b>Purpose:</b> "+t.p+"</p><p><b>Features:</b> "+t.f+"</p><p><b>How it works:</b> "+t.h+"</p><p><b>Applications:</b> "+t.a+"</p><p><b>✅ Pros:</b> "+t.pr+" &nbsp; <b>⚠️ Limits:</b> "+t.li+"</p><div class=\"ex\"><b>How I used it:</b> "+t.u+"</div>"));
+});
+var cats = ["All"]; tools.forEach(function(t){ if(cats.indexOf(t.cat)<0) cats.push(t.cat); });
+function renderTable(c){ $("#toolTable").innerHTML = tools.filter(function(t){ return c==="All" || t.cat===c; }).map(function(t){ return "<tr><td><b style=\"color:#fff\">"+t.n+"</b></td><td>"+t.co+"</td><td>"+t.cat+"</td><td>"+t.best+"</td><td>"+t.free+"</td></tr>"; }).join(""); }
+cats.forEach(function(c,i){ var b = el("button","fbtn"+(i===0?" on":""),c); b.onclick = function(){ document.querySelectorAll(".fbtn").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); renderTable(c); }; $("#toolFilters").appendChild(b); });
+renderTable("All");
+
+/* PART 4.1 CHATBOT */
+var KB = [
+ {t:"Artificial Intelligence",k:["ai","artificial","intelligence"],a:"Artificial Intelligence is the field of building computer systems that perform tasks requiring human-like intelligence — understanding language, recognizing images, reasoning and making decisions.",e:"Google Maps predicting traffic and rerouting you is everyday AI.",m:"AI includes symbolic approaches (rules, logic) and statistical approaches (machine learning). Today almost all progress comes from machine learning, especially deep learning."},
+ {t:"Machine Learning",k:["machine","learning","ml"],a:"Machine Learning is a subset of AI where computers learn patterns from data rather than following hand-written rules.",e:"A spam filter learns from thousands of emails labeled spam or not spam.",m:"The ML workflow: collect data, clean it, choose a model, train it, evaluate on test data, and deploy. Main types are supervised, unsupervised and reinforcement learning."},
+ {t:"Deep Learning",k:["deep","layers"],a:"Deep Learning uses neural networks with many layers to learn complex features automatically from raw data.",e:"Face ID recognizes your face using a deep convolutional network.",m:"Deep learning took off around 2012 thanks to big datasets, GPUs and better algorithms (AlexNet). It powers vision, speech and LLMs."},
+ {t:"Generative AI",k:["generative","genai","generate","create","creating"],a:"Generative AI creates new content — text, images, video, audio and code — by learning patterns from huge datasets.",e:"Imagen generated the gallery images on this page from text prompts.",m:"Key generative architectures include transformers (text), diffusion models (images/video) and GANs (earlier image generators)."},
+ {t:"Large Language Models",k:["llm","llms","language","model","gpt"],a:"A Large Language Model is a huge transformer network trained on massive text to predict the next token, which lets it answer questions, write and code.",e:"ChatGPT, Gemini and Claude are LLM-based assistants.",m:"LLMs are pretrained on internet-scale text, then fine-tuned with instructions and human feedback (RLHF) to be helpful and safe."},
+ {t:"AI Agents",k:["agent","agents","agentic","autonomous"],a:"An AI agent pursues a goal by planning steps, choosing tools, taking actions and evaluating results with some autonomy.",e:"Google Antigravity is a coding agent: it plans, edits files, runs commands and checks the result.",m:"Agents loop through: receive request → understand → plan → select tools → execute → evaluate → respond. Multi-agent systems split work among specialized agents."},
+ {t:"Multimodal AI",k:["multimodal","modal","modalities"],a:"Multimodal AI understands and generates several data types at once — text, images, audio and video.",e:"You can show Gemini a photo of your fridge and ask for a recipe.",m:"Multimodal models map different inputs into a shared representation so they can reason across them."},
+ {t:"Supervised Learning",k:["supervised","labeled","labels","label"],a:"Supervised learning trains on labeled examples, learning to map inputs to known correct outputs.",e:"Predicting house prices from past sales with known prices.",m:"Supervised tasks are either classification (categories) or regression (numbers)."},
+ {t:"Unsupervised Learning",k:["unsupervised","unlabeled","clustering","cluster","kmeans","means"],a:"Unsupervised learning finds structure in unlabeled data, such as groups or patterns.",e:"K-means clustering groups shoppers into segments — try the demo in section 2.1!",m:"Common methods: k-means, hierarchical clustering, PCA for dimensionality reduction, and anomaly detection."},
+ {t:"Reinforcement Learning",k:["reinforcement","reward","rewards","rl"],a:"Reinforcement learning trains an agent through trial and error, using rewards and penalties.",e:"AlphaGo learned to beat the Go world champion by playing millions of games.",m:"RL is also used in RLHF, where human preferences reward better chatbot answers."},
+ {t:"Classification",k:["classification","classify","category"],a:"Classification predicts a category or label.",e:"Detecting whether a credit-card transaction is fraudulent or not.",m:"Evaluated with accuracy, precision, recall and F1-score."},
+ {t:"Regression",k:["regression","predict","prediction","linear"],a:"Regression predicts a continuous number by fitting a function to data.",e:"Section 4.3 uses linear regression to predict a student's final score.",m:"Linear regression minimizes squared error; evaluated with R², MAE or RMSE."},
+ {t:"Neural Networks",k:["neural","network","neuron","neurons","ann","backpropagation"],a:"Artificial neural networks are layers of connected neurons that multiply inputs by weights, add a bias and apply an activation function.",e:"A simple network can predict loan default from income and debt.",m:"Training uses backpropagation and gradient descent to adjust weights and reduce error."},
+ {t:"CNNs",k:["cnn","convolutional","convolution","filters"],a:"Convolutional Neural Networks slide small filters across images to detect edges, textures, shapes and finally objects.",e:"Radiology AI uses CNNs to spot tumors in scans.",m:"A CNN typically stacks convolution, pooling, and dense layers ending in a softmax over classes."},
+ {t:"RNNs",k:["rnn","recurrent","sequence","lstm"],a:"Recurrent Neural Networks process sequences step by step, carrying a hidden state as memory.",e:"Older predictive keyboards and speech recognition used RNNs and LSTMs.",m:"RNNs struggle with long-range dependencies, which is why transformers replaced them for most language tasks."},
+ {t:"Transformers",k:["transformer","transformers","attention"],a:"Transformers use self-attention so every token can look at every other token in parallel, capturing context efficiently.",e:"In \"the animal was tired because it...\", attention links \"it\" to \"animal\".",m:"Introduced in 2017's \"Attention Is All You Need\", transformers power GPT, Gemini, Claude and even vision models."},
+ {t:"Computer Vision",k:["vision","image","images","camera","detection","see"],a:"Computer vision lets machines interpret images and video — classifying, detecting and tracking objects.",e:"Self-driving cars detect pedestrians, lanes and signs in real time.",m:"Tasks include classification, object detection (YOLO), segmentation and pose estimation."},
+ {t:"NLP",k:["nlp","natural","text","translation","sentiment"],a:"Natural Language Processing enables computers to understand and generate human language.",e:"Google Translate and sentiment analysis of product reviews.",m:"Classic NLP used tokenization and TF-IDF; modern NLP uses transformers. This chatbot uses a TF-IDF-style approach!"},
+ {t:"ChatGPT",k:["chatgpt","openai"],a:"ChatGPT is OpenAI's conversational assistant built on GPT models.",e:"Students use it to brainstorm essay outlines or explain difficult concepts.",m:"Released Nov 2022, it reached 100 million users in about two months."},
+ {t:"Gemini",k:["gemini","bard"],a:"Gemini is Google's natively multimodal AI model family and assistant.",e:"Gemini can summarize a YouTube video or analyze an uploaded chart.",m:"Gemini offers very long context windows and integrates with Google Search and Workspace."},
+ {t:"Claude",k:["claude","anthropic"],a:"Claude is Anthropic's AI assistant, known for careful reasoning and long-document handling.",e:"Upload a 100-page report and ask Claude for key risks.",m:"Anthropic trains Claude with Constitutional AI, a set of principles guiding behavior."},
+ {t:"Google Antigravity",k:["antigravity","ide"],a:"Google Antigravity is an agentic development platform where AI agents plan and execute coding tasks.",e:"Maya used Antigravity to build this website.",m:"Its agents can edit files, run terminal commands and verify results in a browser, producing reviewable artifacts."},
+ {t:"GitHub Copilot",k:["copilot","github","autocomplete"],a:"GitHub Copilot is an AI pair programmer that suggests code in your editor.",e:"Type a comment like \"# sort list of dicts by age\" and Copilot writes the code.",m:"It's free for verified students, but suggestions must be reviewed for bugs and security issues."},
+ {t:"Image Generation",k:["imagen","diffusion","dalle","midjourney","picture","art"],a:"Image generators like Google Imagen use diffusion: they start from noise and gradually denoise into an image matching your prompt.",e:"The prompt \"autonomous car on a rainy neon street\" produced car.jpg in the gallery.",m:"Prompt quality matters: style, lighting, camera angle and color words strongly shape results."},
+ {t:"Video Generation",k:["veo","flow","video","sora"],a:"Video generators like Google Veo create short clips from text or image prompts.",e:"Maya's AI Movie was made with Veo/Flow scene prompts.",m:"Challenges include keeping characters consistent and clips are usually only seconds long."},
+ {t:"NotebookLM",k:["notebooklm","notebook","sources"],a:"NotebookLM is Google's research notebook that answers questions grounded in your uploaded sources.",e:"Upload lecture notes and get a study guide or podcast-style Audio Overview.",m:"Grounding answers in sources with citations greatly reduces hallucinations."},
+ {t:"Hallucinations",k:["hallucination","hallucinations","hallucinate","wrong","false","accurate"],a:"A hallucination is when AI confidently produces false or made-up information.",e:"An LLM inventing a fake research citation that looks real.",m:"Reduce it with grounding (RAG), asking for sources, and always verifying important facts."},
+ {t:"Bias",k:["bias","biased","fair","fairness","discrimination"],a:"AI bias occurs when models produce unfair outcomes because of skewed training data or design.",e:"Facial recognition systems once had much higher error rates for darker-skinned women.",m:"Mitigations: diverse datasets, fairness audits, and human oversight of high-stakes decisions."},
+ {t:"Privacy",k:["privacy","data","personal","security"],a:"AI privacy concerns involve how personal data is collected, used to train models, and stored.",e:"Never paste confidential medical or company data into a public chatbot.",m:"Laws like GDPR give people rights over their data; companies should minimize and anonymize data."},
+ {t:"Copyright",k:["copyright","ownership","artists","plagiarism"],a:"Generative AI raises copyright questions about training on creators' work and who owns generated output.",e:"Artists and authors have sued AI companies over training data.",m:"In the US, purely AI-generated works generally can't be copyrighted without human authorship."},
+ {t:"AI Ethics",k:["ethics","ethical","responsible","oversight","transparency"],a:"Responsible AI means using AI fairly, transparently, safely and with human oversight.",e:"A school policy requiring students to disclose AI use.",m:"Key principles: fairness, accountability, transparency, privacy, safety, and keeping humans in the loop."},
+ {t:"AI in Healthcare",k:["healthcare","health","medical","doctor","hospital"],a:"In healthcare, AI analyzes scans, predicts patient risk and speeds drug discovery.",e:"DeepMind's AlphaFold predicted structures of 200M+ proteins.",m:"AI assists doctors but final decisions require clinicians because of liability and safety."},
+ {t:"AI in Education",k:["education","student","students","school","learning","teacher"],a:"In education, AI personalizes learning, provides tutoring and automates feedback.",e:"Khanmigo tutors students with guiding questions instead of giving answers.",m:"Risks include over-reliance and academic dishonesty — AI should support, not replace, learning."},
+ {t:"Turing Test",k:["turing","history","1950","dartmouth"],a:"The Turing Test (1950) asks whether a machine can converse indistinguishably from a human.",e:"Modern chatbots often pass casual versions of the test.",m:"AI as a field began at the 1956 Dartmouth Conference, where John McCarthy coined the term."},
+ {t:"Training Data",k:["training","dataset","overfitting","train"],a:"Training data is the examples a model learns from; its quality determines model quality.",e:"An image classifier trained only on daytime photos may fail at night.",m:"Overfitting happens when a model memorizes training data and fails on new data; we use test sets to detect it."}
+];
+var STOP = "the a an is are was were what who how why when of to in on for and or me tell about can you do does it its i my please explain define with that this be give some".split(" ");
+var DF = {}; KB.forEach(function(d){ d.k.forEach(function(w){ DF[w] = (DF[w]||0)+1; }); });
+var ctx = {last:null, idx:0};
+function tokens(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){ return w && STOP.indexOf(w)<0; }); }
+function score(q){
+ var tk = tokens(q);
+ return KB.map(function(d){ var s = 0; tk.forEach(function(w){ d.k.forEach(function(k){ if(w===k || (w.length>3 && (w.indexOf(k)===0 || k.indexOf(w)===0))) s += Math.log(1 + KB.length/DF[k]); }); }); if(d.t.toLowerCase().indexOf(q.toLowerCase().trim())>=0 && q.trim().length>2) s += 2; return {d:d,s:s}; }).filter(function(r){ return r.s>0; }).sort(function(a,b){ return b.s-a.s; });
+}
+function reply(q){
+ var l = q.toLowerCase();
+ if(/^(hi|hello|hey)\b/.test(l)) return "Hi! I'm Nova, a local AI tutor. Ask me about machine learning, transformers, AI agents, ethics, tools like Gemini or Antigravity — or anything from this site.";
+ if(/thank/.test(l)) return "You're welcome! Want to explore another topic? Try \"what is reinforcement learning?\"";
+ var follow = /(tell me more|more detail|go on|continue|elaborate|explain more)/.test(l);
+ var exq = /(example|instance|real world|use case)/.test(l);
+ var pron = /\b(it|that|this|they|them)\b/.test(l);
+ var res = score(q);
+ if(ctx.last && (follow || (exq && !res.length) || (pron && (!res.length || res[0].s < 1.5)))){
+  var d = ctx.last;
+  if(exq) return "Here's an example of <b>"+d.t+"</b>: "+d.e;
+  if(follow) return "More on <b>"+d.t+"</b>: "+d.m+" <br><br><i>Ask \"give an example\" for a real-world case.</i>";
+  return "About <b>"+d.t+"</b>: "+d.a+" "+d.m;
+ }
+ if(!res.length) return "I'm not sure about that one. I know 35 AI topics — try asking about <b>LLMs</b>, <b>CNNs</b>, <b>bias</b>, <b>AI agents</b>, <b>NotebookLM</b> or <b>regression</b>.";
+ var top = res[0].d; ctx.last = top;
+ if(exq) return "Example of <b>"+top.t+"</b>: "+top.e+" <br>"+top.a;
+ var out = "<b>"+top.t+"</b>: "+top.a+" <br><br>💡 Example: "+top.e;
+ var rel = res.slice(1,3).filter(function(r){ return r.s >= res[0].s*0.5; });
+ if(rel.length) out += "<br><br>🔗 Related: " + rel.map(function(r){ return "<b>"+r.d.t+"</b> — "+r.d.a; }).join(" ");
+ return out + "<br><br><i>Say \"tell me more\" or \"give an example\".</i>";
+}
+function addMsg(t, who){ var m = el("div","m "+who,t); $("#msgs").appendChild(m); $("#msgs").scrollTop = 1e6; }
+function ask(q){ if(!q.trim()) return; addMsg(q.replace(/</g,"&lt;"),"user"); setTimeout(function(){ addMsg(reply(q),"bot"); }, 350); }
+$("#chatForm").addEventListener("submit", function(e){ e.preventDefault(); ask($("#chatIn").value); $("#chatIn").value = ""; });
+["What is machine learning?","Explain transformers","Tell me more","Give an example","What are AI agents?","What about bias?","How does Imagen work?"].forEach(function(c){ var b = el("button","chip",c); b.type="button"; b.onclick = function(){ ask(c); }; $("#chips").appendChild(b); });
+addMsg("Hi, I'm <b>Nova</b> 👋 — a local AI tutor running entirely in your browser (no API key). Ask me anything about AI!","bot");
+
+/* 4.2 GALLERY */
+var imgs = [["robot","Photorealistic intelligent humanoid robot with glowing cyan eyes in a futuristic lab, cinematic lighting, purple and teal tones"],["factory","Smart factory with robotic arms assembling electric cars, holographic dashboards, clean industrial lighting, wide shot"],["car","Autonomous self-driving car on a rainy neon city street at night, sensor lidar visualization overlay, cinematic"],["collab","Human engineer and friendly collaborative robot working together at a workbench, warm natural light, teamwork, realistic"],["city","Future smart city at sunset with green skyscrapers, vertical gardens, drones, flying transit, solar panels, aerial view"]];
+imgs.forEach(function(i){ var src = "assets/ai/"+i[0]+".jpg"; var g = el("div","gi","<img src=\""+src+"\" alt=\""+i[1]+"\" loading=\"lazy\"><p>“"+i[1]+"”</p>"); g.onclick = function(){ $("#lbImg").src = src; $("#lbCap").textContent = "Prompt: " + i[1] + " — Google Imagen"; $("#lb").classList.add("open"); }; $("#gal").appendChild(g); });
+$("#lb").onclick = function(){ $("#lb").classList.remove("open"); };
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") $("#lb").classList.remove("open"); });
+
+/* 4.3 DATA */
+var raw = [[2,60,5,52,48],[3,65,6,55,54],[4,70,6,58,57],[5,72,7,60,61],[5,80,5,62,60],[6,75,7,64,65],[6,85,8,61,66],[7,78,6,66,67],[7,88,7,70,72],[8,82,8,68,71],[8,90,7,72,74],[9,85,6,70,73],[9,92,8,75,78],[10,88,7,74,77],[10,95,8,78,82],[11,90,7,76,80],[11,93,6,80,81],[12,96,8,79,85],[12,85,5,73,76],[13,94,7,82,87],[13,98,8,84,90],[14,92,6,81,86],[14,97,8,86,91],[15,99,7,88,93],[15,90,9,83,89],[4,55,4,50,45],[6,68,9,59,62],[3,90,7,65,63],[16,98,8,90,95],[1,50,5,45,40]];
+var names = ["study_hours","attendance","sleep_hours","prev_score","final_score"];
+var colsD = names.map(function(_,j){ return raw.map(function(r){ return r[j]; }); });
+$("#dataTable").innerHTML = "<tr><th>#</th>"+names.map(function(n){return "<th>"+n+"</th>";}).join("")+"</tr>" + raw.map(function(r,i){ return "<tr><td>"+(i+1)+"</td>"+r.map(function(v){return "<td>"+v+"</td>";}).join("")+"</tr>"; }).join("");
+function mean(a){ return a.reduce(function(s,x){return s+x;},0)/a.length; }
+function median(a){ var b = a.slice().sort(function(x,y){return x-y;}), m = Math.floor(b.length/2); return b.length%2 ? b[m] : (b[m-1]+b[m])/2; }
+function std(a){ var m = mean(a); return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m);},0)/(a.length-1)); }
+function corrF(a,b){ var ma=mean(a), mb=mean(b), n=0, da=0, db=0; for(var i=0;i<a.length;i++){ n+=(a[i]-ma)*(b[i]-mb); da+=(a[i]-ma)*(a[i]-ma); db+=(b[i]-mb)*(b[i]-mb); } return n/Math.sqrt(da*db); }
+var ST = colsD.map(function(c){ return {mean:mean(c),median:median(c),min:Math.min.apply(null,c),max:Math.max.apply(null,c),std:std(c)}; });
+$("#statTable").innerHTML = "<tr><th>Statistic</th>"+names.map(function(n){return "<th>"+n+"</th>";}).join("")+"</tr>" + ["mean","median","min","max","std"].map(function(k){ return "<tr><td><b style=\"color:#fff\">"+k+"</b></td>"+ST.map(function(s){return "<td>"+s[k].toFixed(2)+"</td>";}).join("")+"</tr>"; }).join("");
+var y = colsD[4], CR = [0,1,2,3].map(function(j){ return corrF(colsD[j], y); });
+
+/* multiple linear regression via normal equations */
+function solve(A,b){ var n=A.length; for(var i=0;i<n;i++){ A[i]=A[i].concat([b[i]]); } for(var c=0;c<n;c++){ var p=c; for(var r=c+1;r<n;r++) if(Math.abs(A[r][c])>Math.abs(A[p][c])) p=r; var t=A[c]; A[c]=A[p]; A[p]=t; for(var r2=0;r2<n;r2++){ if(r2===c) continue; var f=A[r2][c]/A[c][c]; for(var k=c;k<=n;k++) A[r2][k]-=f*A[c][k]; } } return A.map(function(row,i){ return row[n]/row[i]; }); }
+var X = raw.map(function(r){ return [1,r[0],r[1],r[2],r[3]]; });
+var XtX = [0,1,2,3,4].map(function(i){ return [0,1,2,3,4].map(function(j){ return X.reduce(function(s,r){return s+r[i]*r[j];},0); }); });
+var Xty = [0,1,2,3,4].map(function(i){ return X.reduce(function(s,r,k){return s+r[i]*y[k];},0); });
+var B = solve(XtX, Xty);
+var preds = X.map(function(r){ return r.reduce(function(s,v,i){return s+v*B[i];},0); });
+var ssr = 0, sst = 0, my = mean(y); y.forEach(function(v,i){ ssr+=(v-preds[i])*(v-preds[i]); sst+=(v-my)*(v-my); }); var R2 = 1-ssr/sst;
+$("#modelEq").textContent = "final = "+B[0].toFixed(2)+" + "+B[1].toFixed(2)+"·study + "+B[2].toFixed(2)+"·attend + "+B[3].toFixed(2)+"·sleep + "+B[4].toFixed(2)+"·prev   (R² = "+R2.toFixed(3)+")";
+var sx = colsD[0], slope = corrF(sx,y)*std(y)/std(sx), icpt = my - slope*mean(sx);
+
+function axes(c, x0, y0, w, h){ c.strokeStyle="#333a55"; c.lineWidth=1; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0,y0+h); c.lineTo(x0+w,y0+h); c.stroke(); c.fillStyle="#9aa1bf"; c.font="13px Inter"; }
+(function(){
+ var c = $("#scatter").getContext("2d"), L=50,T=20,W=530,H=290;
+ axes(c,L,T,W,H);
+ var px = function(v){ return L + v/17*W; }, py = function(v){ return T + H - (v-30)/70*H; };
+ for(var g=40; g<=100; g+=20){ c.fillText(g, 18, py(g)+4); }
+ for(var h=0; h<=16; h+=4){ c.fillText(h, px(h)-4, T+H+20); }
+ c.fillText("study hours →", L+W-90, T+H+38);
+ raw.forEach(function(r){ c.fillStyle="#22d3ee"; c.beginPath(); c.arc(px(r[0]),py(r[4]),6,0,7); c.fill(); });
+ c.strokeStyle="#f472b6"; c.lineWidth=3; c.beginPath(); c.moveTo(px(0),py(icpt)); c.lineTo(px(17),py(icpt+slope*17)); c.stroke();
+ c.fillStyle="#f472b6"; c.fillText("y = "+icpt.toFixed(1)+" + "+slope.toFixed(2)+"x", L+12, T+16);
+})();
+var grades = {A:0,B:0,C:0,D:0,F:0}; y.forEach(function(v){ grades[v>=90?"A":v>=80?"B":v>=70?"C":v>=60?"D":"F"]++; });
+(function(){
+ var c = $("#bars").getContext("2d"), L=50,T=20,W=530,H=290, ks = Object.keys(grades), mx = 12, gc = ["#34d399","#22d3ee","#7c5cff","#f472b6","#f87171"];
+ axes(c,L,T,W,H);
+ ks.forEach(function(k,i){ var bw = W/ks.length*0.6, x = L + i*W/ks.length + W/ks.length*0.2, bh = grades[k]/mx*H;
+  c.fillStyle = gc[i]; c.fillRect(x, T+H-bh, bw, bh); c.fillStyle="#fff"; c.font="bold 14px Inter"; c.fillText(grades[k], x+bw/2-4, T+H-bh-8); c.fillStyle="#9aa1bf"; c.font="13px Inter"; c.fillText(k, x+bw/2-4, T+H+20); });
+})();
+(function(){
+ var c = $("#corr").getContext("2d"), L=130,T=30,W=440;
+ c.font="13px Inter";
+ CR.forEach(function(r,i){ var yy = T + i*75, w = Math.abs(r)*W; c.fillStyle="#9aa1bf"; c.fillText(names[i], 10, yy+25);
+  var g = c.createLinearGradient(L,0,L+w,0); g.addColorStop(0,"#7c5cff"); g.addColorStop(1,"#22d3ee"); c.fillStyle = g; c.fillRect(L, yy+8, w, 26); c.fillStyle="#fff"; c.fillText("r = "+r.toFixed(2), L+w+8, yy+26); });
+})();
+$("#predictBtn").onclick = function(){
+ var v = [1, +$("#pS").value, +$("#pA").value, +$("#pZ").value, +$("#pP").value];
+ var p = Math.max(0, Math.min(100, v.reduce(function(s,x,i){return s+x*B[i];},0)));
+ var gr = p>=90?"A":p>=80?"B":p>=70?"C":p>=60?"D":"F";
+ $("#predOut").innerHTML = "Predicted final score: <span class=\"gt\">"+p.toFixed(1)+"</span> (grade "+gr+")" + (p<65 ? "<br><span style=\"color:#f87171;font-size:.88rem\">⚠ At-risk: recommend tutoring and a study plan.</span>" : "");
+};
+var order = [0,1,2,3].sort(function(a,b){ return CR[b]-CR[a]; });
+$("#insightBtn").onclick = function(){
+ var box = $("#insight"); box.style.display = "block";
+ var txt = "🧠 <b>AI Insight:</b> Across "+raw.length+" students, the average final score is <b>"+ST[4].mean.toFixed(1)+"</b> (median "+ST[4].median.toFixed(1)+", SD "+ST[4].std.toFixed(1)+"). The strongest predictor is <b>"+names[order[0]]+"</b> (r = "+CR[order[0]].toFixed(2)+"), followed by <b>"+names[order[1]]+"</b> (r = "+CR[order[1]].toFixed(2)+"). <b>"+names[order[3]]+"</b> shows the weakest relationship (r = "+CR[order[3]].toFixed(2)+"). Each extra weekly study hour is associated with about <b>"+slope.toFixed(1)+" more points</b>. The multiple regression model explains <b>"+(R2*100).toFixed(1)+"%</b> of the variance in final scores. "+grades.F+" student(s) scored below 60 and "+(grades.A+grades.B)+" earned an A or B — targeted study-habit support for low-attendance, low-study students would likely yield the largest gains.";
+ box.innerHTML = ""; var i = 0, plain = txt; 
+ var t = setInterval(function(){ i += 6; box.innerHTML = plain.slice(0, i); if(i >= plain.length){ clearInterval(t); box.innerHTML = plain; } }, 15);
+};
+[ "Study hours have a very strong positive correlation with final scores (r = "+CR[0].toFixed(2)+").",
+  "Previous scores are also highly predictive (r = "+CR[3].toFixed(2)+") — past performance carries forward.",
+  "Attendance matters (r = "+CR[1].toFixed(2)+"); students under 70% attendance scored lowest.",
+  "Sleep has a weaker, positive link (r = "+CR[2].toFixed(2)+") — helpful but not decisive here.",
+  "The regression model fits well (R² = "+R2.toFixed(2)+"), making it useful for early-warning predictions."
+].forEach(function(f){ $("#findings").appendChild(el("li","",f)); });
+
+/* PART 5 AGENTS */
+var qa = [["What is an AI agent?","A system that uses AI (often an LLM) to pursue a goal autonomously: it perceives input, reasons, plans, uses tools and acts, then checks results."],["How is it different from a chatbot?","A chatbot answers one message at a time. An agent takes multi-step actions — browsing, running code, editing files — to complete a task."],["What are its components?","A reasoning model (LLM brain), memory (short/long-term), tools (APIs, search, code), a planner, and a feedback/evaluation loop."],["How does it make decisions?","It reasons about the goal, breaks it into sub-tasks, picks the tool most likely to help, observes the result and decides the next step (ReAct loop)."],["What tools can agents use?","Web search, code execution, file systems, databases, calendars, email, browsers, and other AI models (image, speech)."],["What are the benefits?","Automates complex multi-step work, saves time, works 24/7, and can coordinate many tools faster than humans."],["What are the risks?","Errors compound across steps, unintended actions, security/permission risks, and over-trust. Human oversight and approvals are essential."]];
+qa.forEach(function(x,i){ $("#agentQA").appendChild(el("div","card","<h4>Q"+(i+1)+". "+x[0]+"</h4><p>"+x[1]+"</p>")); });
+var steps = [["📥","Receive request"],["🧩","Understand"],["🗺️","Plan"],["🧰","Select tools"],["⚙️","Execute"],["✅","Evaluate"],["💬","Respond"]];
+steps.forEach(function(s,i){ $("#steps").appendChild(el("div","step","<i>"+s[0]+"</i>"+(i+1)+". "+s[1])); });
+var logs = ["[1] Received: \"Find 3 recent sources on AI in healthcare and summarize them.\"","[2] Intent = research + summarize. Constraints: 3 sources, recent, healthcare.","[3] Plan: search → filter by date → read → extract key points → write summary with citations.","[4] Tools selected: web_search, page_reader, summarizer.","[5] web_search(\"AI healthcare 2025 study\") → 12 results\n    page_reader(Nature Medicine article) ✓\n    page_reader(WHO AI guidance) ✓\n    page_reader(Stanford AI Index health chapter) ✓","[6] Evaluate: 3 sources ✓, all within 12 months ✓, claims cross-checked ✓","[7] Response delivered: 3-paragraph summary + citations. Task complete 🎉"];
+var running = false;
+$("#agentRun").onclick = function(){
+ if(running) return; running = true;
+ var nodes = document.querySelectorAll(".step"); nodes.forEach(function(n){ n.className = "step"; });
+ $("#agentLog").textContent = "";
+ var i = 0;
+ (function next(){
+  if(i>0) nodes[i-1].className = "step done";
+  if(i >= nodes.length){ running = false; return; }
+  nodes[i].className = "step act"; $("#agentLog").textContent += logs[i] + "\n"; $("#agentLog").scrollTop = 1e6;
+  i++; setTimeout(next, 1100);
+ })();
+};
+
+/* PART 6 */
+var ind = [["🎓","Education","One-size-fits-all teaching leaves many students behind.","Adaptive tutors and automated feedback personalize learning.","NLP, LLMs, recommendation systems","Personalized pacing, instant feedback / risk of over-reliance and cheating","Khanmigo, Duolingo Max"],["🏥","Healthcare","Doctors face heavy workloads and diagnostic errors.","AI reads scans, predicts risk, accelerates drug discovery.","Computer vision, deep learning, protein models","Earlier detection, faster research / privacy, bias, liability","AlphaFold; Google's diabetic retinopathy screening"],["🏭","Manufacturing","Defects and unexpected machine breakdowns are costly.","Predictive maintenance and visual quality inspection.","Computer vision, IoT sensor ML, robotics","Less downtime, higher quality / high setup cost, job shifts","Siemens and BMW smart factories"],["🚗","Transportation","Human error causes most traffic accidents.","Self-driving perception, route optimization, traffic control.","Computer vision, lidar fusion, reinforcement learning","Safety, efficiency / edge cases, regulation","Waymo robotaxis; Google Maps ETA"],["💳","Finance","Fraud and risk are hard to detect at scale.","Real-time fraud detection, credit scoring, robo-advisors.","Classification, anomaly detection, NLP","Fast fraud blocking / bias in lending, opaque models","Mastercard Decision Intelligence"],["📦","Logistics","Delivery routes and inventory are complex and wasteful.","Demand forecasting, route optimization, warehouse robots.","Regression forecasting, optimization, robotics","Lower cost, faster delivery / disruption sensitivity","Amazon warehouse robotics; UPS ORION routing"]];
+ind.forEach(function(d){ $("#industries").appendChild(el("div","card","<h4>"+d[0]+" "+d[1]+"</h4><p><b>Problem:</b> "+d[2]+"</p><p><b>AI solution:</b> "+d[3]+"</p><p><b>Technologies:</b> "+d[4]+"</p><p><b>Benefits / Limits:</b> "+d[5]+"</p><div class=\"ex\">Example: "+d[6]+"</div>")); });
+
+/* PART 7 */
+var eth = [["🔒","Privacy","AI is trained on and processes personal data. Avoid entering sensitive info; organizations must follow laws like GDPR and FERPA."],["⚖️","Bias & Fairness","Models inherit biases from data, affecting hiring, lending and policing. Audit datasets and outcomes regularly."],["©️","Copyright","Training on creators' work and ownership of AI output are unsettled legal issues. Credit sources and respect licenses."],["🌀","Hallucinations","LLMs can confidently state false facts or fake citations. Treat outputs as drafts, not truth."],["👩‍⚖️","Human Oversight","Keep humans in the loop for high-stakes decisions in health, law, finance and grading."],["🔍","Transparency","Disclose when content is AI-generated; prefer explainable models; watermarking like SynthID helps."],["🎓","Responsible Use in Education","Use AI to learn, not to replace learning. Follow course policies and disclose AI assistance."],["🏢","Responsible Use in Business","Set AI usage policies, protect customer data, test for bias, and keep accountability with people."]];
+eth.forEach(function(d){ $("#ethics").appendChild(el("div","card","<h4>"+d[0]+" "+d[1]+"</h4><p>"+d[2]+"</p>")); });
+
+/* PART 8 QUIZ */
+var quiz = [
+ ["Which best describes Machine Learning?",["Hand-coding every rule","Systems learning patterns from data","A type of computer hardware","A programming language"],1,"ML learns rules from data instead of explicit programming."],
+ ["Deep Learning is a subset of…",["Generative AI","Machine Learning","Robotics only","Databases"],1,"AI ⊃ ML ⊃ Deep Learning ⊃ (much of) Generative AI."],
+ ["In traditional programming, inputs are rules + data. In ML, inputs are…",["Rules + answers","Data + answers","Only rules","Only answers"],1,"ML takes data and answers (labels) and produces the rules (model)."],
+ ["Which year did the Dartmouth Conference coin 'AI'?",["1950","1956","1997","2012"],1,"1956 — John McCarthy and colleagues at Dartmouth."],
+ ["Grouping customers without labels is…",["Supervised learning","Reinforcement learning","Unsupervised clustering","Regression"],2,"Clustering (e.g., k-means) finds groups in unlabeled data."],
+ ["Predicting a house price is a ___ task.",["Classification","Regression","Clustering","Generation"],1,"Regression predicts continuous numbers."],
+ ["AlphaGo learned mainly through…",["Reinforcement learning","Spreadsheets","Expert rules only","Clustering"],0,"It improved via rewards from playing millions of games."],
+ ["Which architecture is best known for image recognition?",["RNN","CNN","Decision list","SQL"],1,"CNNs use convolution filters to detect visual features."],
+ ["The key mechanism in Transformers is…",["Recursion","Self-attention","Pooling only","Rule chaining"],1,"Self-attention lets each token weigh every other token."],
+ ["What is an AI hallucination?",["A visual glitch","Confident but false output","A GPU overheating","A type of dataset"],1,"Models can produce plausible-sounding but untrue content."],
+ ["Which tool grounds answers in your uploaded sources?",["NotebookLM","Veo","Copilot","Imagen"],0,"NotebookLM answers from your documents with citations."],
+ ["Google Veo is primarily used to generate…",["Spreadsheets","Video","Code","Music only"],1,"Veo is Google's text-to-video model, used in Flow."],
+ ["What distinguishes an AI agent from a basic chatbot?",["It has a nicer UI","It plans and takes multi-step actions with tools","It only answers yes/no","It cannot use the internet"],1,"Agents plan, use tools, act and evaluate toward a goal."],
+ ["Which is the correct order in an agent workflow?",["Respond → Plan → Execute","Understand → Plan → Execute → Evaluate","Execute → Understand → Plan","Evaluate → Receive → Plan"],1,"Receive, Understand, Plan, Select tools, Execute, Evaluate, Respond."],
+ ["Multimodal AI can…",["Only process text","Process multiple data types like text and images","Only run on phones","Only play games"],1,"Multimodal models combine text, image, audio and video."],
+ ["Image generators like Imagen mostly use…",["Diffusion models","Decision trees","Linear regression","Expert systems"],0,"Diffusion models iteratively denoise random noise into an image."],
+ ["Why must you verify AI output?",["AI is always wrong","AI may be biased, outdated or hallucinate","It's illegal not to","Verification makes AI faster"],1,"AI can be wrong confidently — humans remain responsible."],
+ ["Which 2017 paper introduced Transformers?",["ImageNet Classification","Attention Is All You Need","Computing Machinery and Intelligence","Deep Blue"],1,"Vaswani et al., 2017, Google."]
+];
+var answered = 0, correct = 0;
+function renderQuiz(){
+ answered = 0; correct = 0; $("#score").textContent = "Score: 0 / "+quiz.length; $("#quiz").innerHTML = "";
+ quiz.forEach(function(q,qi){
+  var c = el("div","card q","<h4>"+(qi+1)+". "+q[0]+"</h4>");
+  var ex = el("div","expl");
+  q[1].forEach(function(o,oi){ var b = el("button","opt",o); b.onclick = function(){
+   c.querySelectorAll(".opt").forEach(function(x,xi){ x.disabled = true; if(xi===q[2]) x.classList.add("right"); });
+   answered++; if(oi===q[2]){ correct++; ex.innerHTML = "✅ Correct! "+q[3]; } else { b.classList.add("wrong"); ex.innerHTML = "❌ Not quite. "+q[3]; }
+   ex.style.display = "block";
+   $("#score").textContent = "Score: "+correct+" / "+quiz.length + (answered===quiz.length ? " · "+Math.round(correct/quiz.length*100)+"% 🎉" : "");
+  }; c.appendChild(b); });
+  c.appendChild(ex); $("#quiz").appendChild(c);
+ });
+}
+$("#quizRestart").onclick = function(){ renderQuiz(); location.hash = "#part8"; };
+renderQuiz();
+
+/* PART 9 VIDEOS */
+var vids = [
+ ["Fundamentals of AI","ad79nYk2keg","Artificial Intelligence in 5 Minutes","Simplilearn","A fast overview of what AI is, its types, and where it appears in everyday life.",["AI ranges from narrow AI (one task) to the theoretical general and super AI.","ML and deep learning are the engines behind modern AI products.","AI already shapes daily life through recommendations, assistants and self-driving tech."]],
+ ["Machine Learning","ukzFI9rgwfU","Machine Learning in 5 Minutes","Simplilearn","Explains how machines learn from data with supervised, unsupervised and reinforcement learning.",["Supervised learning needs labeled data; unsupervised finds patterns alone.","Reinforcement learning uses rewards, like training a pet.","Good, clean data matters more than fancy algorithms."]],
+ ["Large Language Models","zjkBMFhNj_g","Intro to Large Language Models","Andrej Karpathy","A deep but accessible talk on how LLMs are trained, how they work, and their security risks.",["An LLM is essentially two files: parameters and code to run them — a compressed model of the internet.","Training = pretraining on huge text, then fine-tuning into an assistant with human feedback.","LLMs are becoming an \"operating system\" that uses tools, but face jailbreaks and prompt injection."]],
+ ["AI Agents","F8NKVhkZZWI","What are AI Agents?","IBM Technology","Explains how compound AI systems and agents reason, act and use tools to solve problems.",["Agents combine an LLM with tools, memory and a reasoning loop (ReAct).","Compound AI systems outperform single models on complex tasks.","The level of autonomy should match the complexity and risk of the problem."]]
+];
+vids.forEach(function(v){ $("#videos").appendChild(el("div","card","<span class=\"tag\">"+v[0]+"</span><h4 style=\"margin:8px 0\">"+v[2]+"</h4><div class=\"vid\"><iframe src=\"https://www.youtube.com/embed/"+v[1]+"\" title=\""+v[2]+"\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe></div><p><b>Creator:</b> "+v[3]+"</p><p>"+v[4]+"</p><p style=\"margin-top:8px\"><b style=\"color:#fff\">What I Learned:</b></p><ul>"+v[5].map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>")); });
+
+})();
+</script>
+</body>
+</html>

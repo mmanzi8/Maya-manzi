@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding AI with Maya: An AI-Assisted Teaching Video | Maya Manzi CS 125</title>
+<meta name="description" content="A self-playing narrated AI teaching video by Maya Manzi for CS 125: AI history, machine learning, deep learning, generative AI, Gemini, Flow, Antigravity, agents, applications, and responsible AI.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d1a;--panel:#121732;--line:#262d55;--txt:#e6e9ff;--mut:#9aa3d6;--a:#7c5cff;--b:#22d3ee;--c:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,sans-serif;background:radial-gradient(circle at 20% 0%,#1d1650,transparent 50%),radial-gradient(circle at 90% 30%,#0b3a4a,transparent 45%),var(--bg);color:var(--txt);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);position:sticky;top:0;background:#0a0d1acc;z-index:5}
+header a{color:var(--mut);text-decoration:none;margin-left:18px;font-weight:600}header a:hover{color:var(--b)}
+.logo{font-weight:800;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+main{max-width:1200px;margin:auto;padding:30px 5vw}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:.2em 0;background:linear-gradient(90deg,#fff,var(--b));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut)}
+.player{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:20px}
+.stage{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008,0 0 40px #7c5cff33;position:relative}
+canvas{width:100%;display:block;aspect-ratio:16/9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--panel)}
+button{background:#1b2150;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .9rem Outfit;cursor:pointer;transition:.2s}
+button:hover{background:var(--a);transform:translateY(-1px)}button.on{background:linear-gradient(90deg,var(--a),var(--b))}
+#rec.recording{background:#e11d48;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.prog{flex:1 1 100%;height:8px;background:#222a5a;border-radius:6px;cursor:pointer;overflow:hidden}.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+#timer{font-family:"JetBrains Mono";color:var(--mut);margin-left:auto}
+.chapters{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:640px;overflow:auto}
+.chapters h3{margin:6px 8px}.ch{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--mut)}
+.ch:hover{background:#1b2150}.ch.act{background:linear-gradient(90deg,#7c5cff55,transparent);color:#fff;border-left:3px solid var(--b)}
+section.notes{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+section.notes h2{color:var(--b)}pre,code{font-family:"JetBrains Mono";font-size:.85rem}
+.prompt{background:#0d1130;border-left:3px solid var(--a);padding:10px 14px;border-radius:8px;margin:8px 0}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mut);padding:30px}
+@media(max-width:900px){.player{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span class="logo">Maya Manzi · CS 125</span><nav><a href="index.html">Home</a><a href="ai.html">AI Course</a><a href="#notes">Production Notes</a></nav></header>
+<main>
+<h1>Understanding AI with Maya: An AI-Assisted Teaching Video</h1>
+<p class="sub">By Maya Manzi · CS 125 · Narrated canvas video with subtitles and music · <span id="totalLen"></span></p>
+<div class="player">
+ <div class="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div class="bar">
+   <div class="prog" id="prog"><div id="progFill"></div></div>
+   <button id="play">▶ Play</button><button id="prev">⏮ Prev</button><button id="next">Next ⏭</button>
+   <button id="subs" class="on">CC</button><button id="mute">🔊 Voice</button><button id="music" class="on">♪ Music</button>
+   <button id="fs">⛶ Fullscreen</button><button id="rec">⏺ Record to .webm</button>
+   <span id="timer">0:00 / 0:00</span>
+  </div>
+ </div>
+ <aside class="chapters"><h3>Chapters</h3><div id="chList"></div></aside>
+</div>
+
+<section class="notes" id="notes">
+<h2>Google Flow Production Notes</h2>
+<p>This video was designed to be rebuilt in <a href="https://labs.google/flow" style="color:var(--c)">Google Flow (labs.google/flow)</a>. The in-browser version above is the reference cut; each segment below lists the Flow prompt used to generate the matching visual clip.</p>
+<h3>How to rebuild it in Google Flow</h3>
+<ol>
+<li>Open labs.google/flow and create a new project named “Understanding AI with Maya”.</li>
+<li>Set a consistent style: “dark navy studio, neon violet and cyan accents, glowing data particles, clean infographic overlays, 16:9”. Save it as an ingredient/style reference.</li>
+<li>For each segment, paste the Flow prompt below into Text-to-Video (Veo), generate 8-second clips, and extend them in Scenebuilder to the listed duration.</li>
+<li>Add the narration as voiceover (record yourself or use generated audio), then add subtitles from the transcript.</li>
+<li>Arrange clips in chapter order, add soft ambient music at about -20 dB, and export at 1080p.</li>
+<li>Alternatively, press “Record to .webm” above to export this canvas version directly (music + visuals; voice captured only if your browser routes speech to the tab audio).</li>
+</ol>
+<h3>Segment prompts &amp; narration</h3>
+<div id="promptList"></div>
+<details><summary>Full transcript</summary><div id="transcript"></div></details>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="ai.html" style="color:var(--b)">Explore ai.html</a> · <a href="index.html" style="color:var(--b)">Back to portfolio</a></footer>
+
+<script>
+const S = [];
+function add(ch, title, dur, type, data, say, flow) { S.push({ ch, title, dur, type, data, say, flow }); }
+
+const C1 = "Chapter 1: Intro to AI";
+add("Intro", "Understanding AI with Maya", 14, "title", { sub: "An AI-Assisted Teaching Video · Maya Manzi · CS 125" },
+ "Hi, I am Maya Manzi, and welcome to Understanding AI with Maya, an AI assisted teaching video for CS 125. Today we will explore what artificial intelligence is, how it learns, and how to use it responsibly.",
+ "Cinematic title card: a glowing neural brain assembling from cyan and violet particles on a dark navy background, text 'Understanding AI with Maya'.");
+add(C1, "What is Artificial Intelligence?", 17, "bullets", ["Computers performing tasks that need human-like intelligence", "Learning from data and experience", "Recognizing patterns: images, speech, text", "Making predictions and decisions"],
+ "So what is artificial intelligence? AI is the field of building computer systems that perform tasks which normally require human intelligence. They learn from data, recognize patterns in images, speech and text, and make predictions and decisions.",
+ "Animated bullet list beside a friendly robot whose eyes scan floating images, waveforms and text snippets.");
+add(C1, "A Short History of AI", 20, "timeline", [["1950", "Turing Test"], ["1956", "Dartmouth: 'AI' named"], ["1997", "Deep Blue beats Kasparov"], ["2012", "Deep learning boom"], ["2017", "Transformers"], ["2022+", "Generative AI & LLMs"]],
+ "AI has a long history. In 1950 Alan Turing proposed the Turing Test. In 1956 the term artificial intelligence was coined at Dartmouth. In 1997 IBM's Deep Blue beat chess champion Garry Kasparov. In 2012 deep learning took off, in 2017 the transformer was invented, and since 2022 generative AI and large language models have reached millions of people.",
+ "Horizontal glowing timeline with milestones popping up: Turing portrait, chessboard, GPU chips, transformer diagram, chat bubbles.");
+add(C1, "AI, ML and Deep Learning", 15, "nested", null,
+ "Think of it as nested circles. Artificial intelligence is the big idea. Machine learning is a subset of AI where systems learn from data. Deep learning is a subset of machine learning that uses neural networks with many layers. And generative AI is built on deep learning.",
+ "Concentric glowing circles labeled AI, Machine Learning, Deep Learning, Generative AI, zooming inward.");
+
+const C2 = "Chapter 2: ML & Deep Learning";
+add(C2, "Supervised Learning", 17, "sup", null,
+ "Machine learning has three main types. First, supervised learning. We give the model labeled examples, like pictures marked cat or dog. It learns a boundary between the classes, so when a new unlabeled point arrives, it can predict the right label.",
+ "Scatter plot of cat and dog icons, a glowing line sliding into place to separate them, a new point being classified.");
+add(C2, "Unsupervised Learning", 16, "unsup", null,
+ "Second, unsupervised learning. Here the data has no labels. The algorithm finds hidden structure on its own, such as grouping customers into clusters with similar shopping habits.",
+ "Gray dots drifting, then snapping into three colored clusters with centroid markers pulsing.");
+add(C2, "Reinforcement Learning", 17, "rl", null,
+ "Third, reinforcement learning. An agent takes actions in an environment and receives rewards or penalties. Through trial and error it learns the best strategy, the way a robot learns to reach a goal or an AI learns to play a game.",
+ "A small robot exploring a grid maze, red flashes on walls, a green reward star at the goal, path improving each try.");
+add(C2, "Deep Learning: Neural Networks", 19, "nn", null,
+ "Deep learning uses artificial neural networks, inspired by the brain. Data enters the input layer, flows through hidden layers where each connection has a weight, and produces an output. During training, the network adjusts its weights again and again to reduce its errors.",
+ "3D neural network with glowing nodes, pulses of light flowing left to right through layers, output node lighting up 'cat 94%'.");
+
+const C3 = "Chapter 3: Generative AI & LLMs";
+add(C3, "What is Generative AI?", 15, "bullets", ["Creates new content: text, images, audio, video, code", "Learns patterns from huge datasets", "Large Language Models (LLMs) generate text", "Examples: Gemini, Veo, Imagen"],
+ "Generative AI creates brand new content, such as text, images, audio, video, and code. It learns patterns from massive datasets. Large language models, or LLMs, are generative models for text. Google Gemini, Veo, and Imagen are examples.",
+ "Floating cards of a poem, a painting, a music waveform and a video frame emerging from a glowing core.");
+add(C3, "Next-Token Prediction", 18, "token", { words: ["The", "cat", "sat", "on", "the"], cands: [["mat", 0.62], ["sofa", 0.21], ["roof", 0.11], ["moon", 0.06]] },
+ "How does an LLM write? It predicts the next token, one piece at a time. Given the cat sat on the, the model computes probabilities for every possible next word. Mat is most likely. It picks a word, adds it to the text, and repeats, building whole answers token by token.",
+ "Words appearing one by one on a glowing line, a probability bar chart rising beneath, the top bar 'mat' snapping into the sentence.");
+add(C3, "Transformers & Attention", 18, "attn", { words: ["The", "animal", "didn't", "cross", "the", "street", "because", "it", "was", "tired"] },
+ "Modern LLMs use the transformer architecture. Its key idea is attention. For each word, the model looks at every other word and decides which ones matter most. Here, the word it pays strong attention to animal, so the model understands that the animal was tired.",
+ "Row of word tiles with curved light beams connecting 'it' to every word, the beam to 'animal' brightest.");
+
+const C4 = "Chapter 4: AI Tools Demo";
+add(C4, "Demo 1: Google Gemini", 22, "gemini", { q: "Explain photosynthesis in simple terms.", a: ["Photosynthesis is how plants make food.", "1. Leaves absorb sunlight.", "2. Roots take in water; leaves take in CO2.", "3. Light energy turns them into glucose.", "4. Oxygen is released into the air."] },
+ "Now let us see AI tools in action. First, Google Gemini, a conversational AI assistant. I ask, explain photosynthesis in simple terms. Gemini streams back a clear, step by step answer: leaves absorb sunlight, take in water and carbon dioxide, make glucose, and release oxygen. Always double check facts for important work.",
+ "Mock Gemini chat interface, user prompt bubble, sparkle icon, answer streaming in line by line.");
+add(C4, "Demo 2: Google Flow + Veo", 22, "flow", { p: "A paper airplane flying over a neon city at sunset, cinematic" },
+ "Second, Google Flow, an AI filmmaking tool powered by the Veo video model. I type a prompt: a paper airplane flying over a neon city at sunset, cinematic. Flow generates the clip, shows progress, and then I can extend it or arrange scenes in Scenebuilder. That is exactly how this video's production notes were designed.",
+ "Mock Google Flow UI: prompt box typing, progress ring, then a generated clip of a paper airplane over a neon city playing in a timeline.");
+add(C4, "Demo 3: Google Antigravity", 22, "anti", null,
+ "Third, Google Antigravity, an agentic coding environment. I ask the agent to build a portfolio website. It writes a plan, creates the HTML, CSS, and JavaScript files, runs the site, and shows a live preview. I review the result and request changes. This very portfolio was built with its help.",
+ "Mock IDE: agent chat panel on the left, file tree and code appearing, then a browser preview of a colorful portfolio website sliding in.");
+
+const C5 = "Chapter 5: AI Agents";
+add(C5, "What is an AI Agent?", 15, "bullets", ["Goes beyond answering: takes actions", "Uses tools: search, code, files, browsers", "Plans multi-step tasks toward a goal", "Checks its own work and iterates"],
+ "An AI agent goes beyond answering questions. It takes actions. Agents use tools like search, code execution, files, and browsers. They plan multi step tasks toward a goal and check their own work as they go.",
+ "Robot assistant juggling tool icons: magnifier, terminal, folder, browser window.");
+add(C5, "The 7-Step Agent Workflow", 24, "agent", ["Goal", "Plan", "Gather info", "Use tools", "Act", "Verify", "Report"],
+ "Here is a typical seven step agent workflow. One, receive the goal. Two, make a plan. Three, gather information. Four, choose and use tools. Five, take action. Six, verify the results, and loop back if something is wrong. Seven, report back to the human, who stays in control.",
+ "Seven glowing nodes in a circle lighting up in sequence, a pulse traveling around, a loop arrow from Verify back to Plan.");
+
+const C6 = "Chapter 6: Real-World AI";
+add(C6, "AI in the Real World", 25, "apps", [["Healthcare", "Reading scans, early disease detection", "#f472b6"], ["Education", "Personal tutors, instant feedback", "#22d3ee"], ["Manufacturing", "Predictive maintenance, quality checks", "#facc15"], ["Transportation", "Route optimization, driver assistance", "#34d399"], ["Finance", "Fraud detection, risk analysis", "#a78bfa"]],
+ "AI is already everywhere. In healthcare, it helps doctors read scans and detect diseases early. In education, it powers personal tutors and instant feedback. In manufacturing, it predicts machine failures and checks quality. In transportation, it optimizes routes and assists drivers. And in finance, it detects fraud and analyzes risk.",
+ "Five glass cards flipping in sequence: hospital scan, student with tablet, robotic arm, self-driving car, credit card with shield.");
+
+const C7 = "Chapter 7: Responsible AI";
+add(C7, "Bias & Fairness", 15, "resp", { icon: "⚖", col: "#f472b6", pts: ["AI learns from data, including its biases", "Can treat groups unfairly", "Use diverse data and test for fairness"] },
+ "Now, responsible AI. First, bias. AI learns from data, and if the data is biased, the AI can treat groups unfairly. Teams must use diverse data and test for fairness.",
+ "Balance scale tipping, then leveling as diverse data icons are added.");
+add(C7, "Privacy", 14, "resp", { icon: "🔒", col: "#22d3ee", pts: ["Don't share passwords or personal data", "Know how your data is stored", "Follow school and company policies"] },
+ "Second, privacy. Never paste passwords or sensitive personal information into AI tools. Know how your data is stored, and follow your school's and company's policies.",
+ "Padlock closing around a glowing data file, shield pulse.");
+add(C7, "Hallucinations", 15, "resp", { icon: "⚠", col: "#facc15", pts: ["AI can sound confident and still be wrong", "May invent facts, quotes or sources", "Fluent ≠ correct"] },
+ "Third, hallucinations. AI can sound completely confident and still be wrong. It may invent facts, quotes, or even sources. Remember, fluent does not mean correct.",
+ "Chat bubble with a confident answer, a magnifying glass revealing a fake citation dissolving.");
+add(C7, "Verify the Output", 15, "resp", { icon: "✔", col: "#34d399", pts: ["Check trusted sources", "Test code before using it", "Cite AI help honestly", "You are responsible for the final work"] },
+ "Finally, always verify the output. Check trusted sources, test code before you use it, cite AI help honestly, and remember that you are responsible for your final work.",
+ "Checklist ticking off items with green checkmarks, a human hand giving final approval.");
+
+const C8 = "Chapter 8: Recap & Quiz";
+add(C8, "Recap", 16, "bullets", ["AI ⊃ Machine Learning ⊃ Deep Learning", "Supervised, unsupervised, reinforcement", "LLMs predict the next token using attention", "Agents plan, act and verify; humans stay in control"],
+ "Let us recap. AI contains machine learning, which contains deep learning. Machine learning can be supervised, unsupervised, or reinforcement. LLMs predict the next token using attention. And agents plan, act, and verify, while humans stay in control.",
+ "Summary cards stacking up with icons from each chapter.");
+add(C8, "Quiz Question 1", 15, "quiz", { q: "Training a model with photos labeled 'cat' or 'dog' is which type of learning?", opts: ["Unsupervised", "Supervised", "Reinforcement"], a: 1 },
+ "Quiz time. Pause the video and answer. Training a model with photos labeled cat or dog is which type of learning? Ready? The answer is supervised learning, because the data has labels.",
+ "Question card with three options and a countdown ring, the correct option glowing green.");
+add(C8, "Quiz Question 2", 15, "quiz", { q: "What does a large language model predict at each step?", opts: ["The next token", "The final answer at once", "The user's password"], a: 0 },
+ "Question two. What does a large language model predict at each step? The answer is the next token, one piece of text at a time.",
+ "Question card, token tiles flying in, option A highlighted.");
+add(C8, "Quiz Question 3", 15, "quiz", { q: "An AI gives you a confident answer with a source. What should you do?", opts: ["Trust it fully", "Verify it with trusted sources", "Share it immediately"], a: 1 },
+ "Final question. An AI gives you a confident answer with a source. What should you do? Verify it with trusted sources, because AI can hallucinate.",
+ "Question card with a magnifying glass icon, option B glowing.");
+add("Outro", "Thanks for watching!", 16, "credits", ["Written & narrated by Maya Manzi", "CS 125 · AI Teaching Video", "Tools: Google Gemini · Google Flow / Veo · Google Antigravity", "Learn more on ai.html"],
+ "Thank you for watching Understanding AI with Maya. Use AI curiously, creatively, and responsibly. Visit my ai dot html page to keep learning. See you next time!",
+ "Scrolling end credits over a slowly rotating glowing neural brain, fading to dark.");
+
+const TOTAL = S.reduce((a, s) => a + s.dur, 0);
+const starts = []; { let t = 0; S.forEach(s => { starts.push(t); t += s.dur; }); }
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const W = 1280, H = 720;
+let t = 0, playing = false, last = 0, cur = -1, subsOn = true, voiceOn = true, musicOn = true;
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+document.getElementById("totalLen").textContent = "Runtime " + fmt(TOTAL);
+
+const chList = document.getElementById("chList");
+S.forEach((s, i) => {
+ const d = document.createElement("div"); d.className = "ch"; d.id = "ch" + i;
+ d.textContent = fmt(starts[i]) + "  " + s.title; d.title = s.ch;
+ d.onclick = () => seek(starts[i]); chList.appendChild(d);
+ const p = document.createElement("div");
+ p.innerHTML = `<h4>${i + 1}. ${s.ch} — ${s.title} (${s.dur}s)</h4><div class="prompt"><b>Flow prompt:</b> ${s.flow}</div><p><b>Narration:</b> ${s.say}</p>`;
+ document.getElementById("promptList").appendChild(p);
+ const tp = document.createElement("p"); tp.innerHTML = `<b>[${fmt(starts[i])}]</b> ${s.say}`;
+ document.getElementById("transcript").appendChild(tp);
+});
+
+// audio
+let ac, master, musicGain, dest;
+function initAudio() {
+ if (ac) return;
+ ac = new (window.AudioContext || window.webkitAudioContext)();
+ master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+ dest = ac.createMediaStreamDestination(); master.connect(dest);
+ musicGain = ac.createGain(); musicGain.gain.value = 0.05; musicGain.connect(master);
+ const chords = [[220, 262, 330], [175, 220, 262], [262, 330, 392], [196, 247, 294]];
+ let ci = 0;
+ function chord() {
+  if (playing && musicOn) {
+   chords[ci % 4].forEach(f => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1);
+    g.gain.linearRampToValueAtTime(0, ac.currentTime + 3.9);
+    o.connect(g); g.connect(musicGain); o.start(); o.stop(ac.currentTime + 4);
+   });
+   ci++;
+  }
+  setTimeout(chord, 4000);
+ }
+ chord();
+}
+function speak(text) {
+ if (!("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
+ if (!voiceOn || !playing) return;
+ const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; u.pitch = 1.05;
+ const v = speechSynthesis.getVoices().find(v => /en/i.test(v.lang) && /female|samantha|google us/i.test(v.name));
+ if (v) u.voice = v;
+ speechSynthesis.speak(u);
+}
+
+function sceneAt(time) { for (let i = S.length - 1; i >= 0; i--) if (time >= starts[i]) return i; return 0; }
+function seek(time) {
+ t = Math.max(0, Math.min(TOTAL - 0.01, time)); cur = -1;
+ if (!playing) togglePlay(); update();
+}
+function togglePlay() {
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ playing = !playing;
+ document.getElementById("play").textContent = playing ? "⏸ Pause" : "▶ Play";
+ if (playing) { last = performance.now(); cur = -1; } else speechSynthesis.cancel();
+}
+
+// drawing helpers
+const clamp = (v) => Math.max(0, Math.min(1, v));
+function bg(time) {
+ const g = ctx.createLinearGradient(0, 0, W, H);
+ g.addColorStop(0, "#0b0f2a"); g.addColorStop(1, "#0a1f2e"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+ for (let i = 0; i < 24; i++) {
+  const x = (i * 173 + time * 12 * (1 + i % 3)) % (W + 100) - 50, y = (i * 97) % H;
+  ctx.fillStyle = i % 2 ? "rgba(124,92,255,0.08)" : "rgba(34,211,238,0.07)";
+  ctx.beginPath(); ctx.arc(x, y, 30 + (i % 5) * 14, 0, 7); ctx.fill();
+ }
+}
+function header(s) {
+ ctx.fillStyle = "#22d3ee"; ctx.font = "600 22px Outfit"; ctx.fillText(s.ch.toUpperCase(), 60, 60);
+ ctx.fillStyle = "#fff"; ctx.font = "800 46px Outfit"; ctx.fillText(s.title, 60, 115);
+ const g = ctx.createLinearGradient(60, 0, 360, 0); g.addColorStop(0, "#7c5cff"); g.addColorStop(1, "#22d3ee");
+ ctx.fillStyle = g; ctx.fillRect(60, 132, 300, 4);
+}
+function panel(x, y, w, h, title, col) {
+ ctx.fillStyle = "rgba(13,17,48,0.92)"; ctx.strokeStyle = col || "#262d55"; ctx.lineWidth = 2;
+ ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+ ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 20 + i * 18, y + 18, 6, 0, 7); ctx.fill(); });
+ ctx.fillStyle = "#9aa3d6"; ctx.font = "16px JetBrains Mono"; ctx.fillText(title, x + 80, y + 24);
+}
+function rr(x, y, w, h, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function txt(s, x, y, font, col, align) { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left"; }
+function dot(x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+function wrap(s, x, y, maxW, lh, font, col) {
+ ctx.font = font; ctx.fillStyle = col; let line = "", yy = y;
+ s.split(" ").forEach(w => { const tst = line + w + " "; if (ctx.measureText(tst).width > maxW && line) { ctx.fillText(line, x, yy); line = w + " "; yy += lh; } else line = tst; });
+ ctx.fillText(line, x, yy); return yy;
+}
+function brain(cx, cy, r, time) {
+ const pts = [];
+ for (let i = 0; i < 18; i++) { const a = i * 2.4 + time * 0.3, d = r * (0.3 + (i % 5) / 6); pts.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.7]); }
+ ctx.lineWidth = 1.5;
+ pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < r * 0.7) { ctx.strokeStyle = "rgba(34,211,238,0.35)"; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }));
+ pts.forEach((p, i) => dot(p[0], p[1], 5 + Math.sin(time * 3 + i) * 2, i % 2 ? "#7c5cff" : "#22d3ee"));
+}
+
+function draw(s, lt) {
+ bg(t);
+ ctx.globalAlpha = clamp(lt / 0.8);
+ const T = s.type;
+ if (T === "title") {
+  brain(W / 2, 240, 150, lt);
+  const g = ctx.createLinearGradient(250, 0, 1030, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#22d3ee");
+  ctx.fillStyle = g; ctx.font = "800 60px Outfit"; ctx.textAlign = "center"; ctx.fillText(s.title, W / 2, 440); ctx.textAlign = "left";
+  txt(s.data.sub, W / 2, 495, "28px Outfit", "#9aa3d6", "center");
+ } else if (T === "bullets") {
+  header(s);
+  s.data.forEach((b, i) => {
+   const a = clamp((lt - 1 - i * 2.2) / 0.6); if (!a) return;
+   ctx.globalAlpha = a; const x = 100 + (1 - a) * 60, y = 220 + i * 95;
+   rr(x - 30, y - 45, 1080, 70, 14, "rgba(124,92,255,0.18)");
+   txt("0" + (i + 1), x - 10, y, "800 30px Outfit", "#22d3ee");
+   txt(b, x + 50, y, "600 30px Outfit", "#fff");
+  });
+ } else if (T === "timeline") {
+  header(s);
+  const n = s.data.length, x0 = 110, x1 = 1170, y = 380;
+  const prog = clamp((lt - 0.5) / (s.dur * 0.8));
+  ctx.strokeStyle = "#262d55"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#7c5cff"); g.addColorStop(1, "#22d3ee");
+  ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * prog, y); ctx.stroke();
+  s.data.forEach((m, i) => {
+   const x = x0 + (x1 - x0) * i / (n - 1), on = prog >= i / (n - 1) - 0.001;
+   dot(x, y, on ? 16 + Math.sin(lt * 4 + i) * 2 : 10, on ? "#22d3ee" : "#262d55");
+   if (!on) return;
+   const up = i % 2 === 0, by = up ? y - 150 : y + 40;
+   rr(x - 85, by, 170, 110, 14, "rgba(124,92,255,0.22)");
+   txt(m[0], x, by + 42, "800 30px Outfit", "#facc15", "center");
+   wrap(m[1], x - 75, by + 75, 150, 22, "600 17px Outfit", "#fff");
+  });
+ } else if (T === "nested") {
+  header(s);
+  const L = [["Artificial Intelligence", "#7c5cff", 250], ["Machine Learning", "#22d3ee", 185], ["Deep Learning", "#34d399", 120], ["Generative AI", "#facc15", 60]];
+  L.forEach((l, i) => {
+   const a = clamp((lt - 0.5 - i * 2.5) / 0.8); if (!a) return; ctx.globalAlpha = a;
+   ctx.strokeStyle = l[1]; ctx.lineWidth = 4; ctx.fillStyle = l[1] + "22";
+   ctx.beginPath(); ctx.arc(640, 420, l[2] * a, 0, 7); ctx.fill(); ctx.stroke();
+   txt(l[0], 640, 420 - l[2] + (i === 3 ? 66 : 32), "800 22px Outfit", l[1], "center");
+  });
+ } else if (T === "sup") {
+  header(s);
+  panel(60, 160, 760, 470, "labeled_data.csv");
+  for (let i = 0; i < 16; i++) {
+   const cat = i < 8, x = cat ? 140 + (i * 53) % 260 : 470 + (i * 61) % 280, y = 240 + (i * 89) % 330;
+   txt(cat ? "🐱" : "🐶", x, y, "32px Outfit", "#fff");
+  }
+  const k = clamp((lt - 3) / 4);
+  ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4; ctx.setLineDash([12, 8]);
+  ctx.beginPath(); ctx.moveTo(250 + 180 * k, 200); ctx.lineTo(650 - 180 * k, 610); ctx.stroke(); ctx.setLineDash([]);
+  if (lt > 8) {
+   const nx = 600, ny = 330 + Math.sin(lt * 2) * 6; dot(nx, ny, 22, "#fff"); txt("?", nx, ny + 9, "800 26px Outfit", "#000", "center");
+   if (lt > 11) { rr(860, 300, 360, 160, 16, "rgba(40,200,64,0.18)"); txt("New point →", 1040, 355, "600 26px Outfit", "#fff", "center"); txt("Prediction: 🐶 Dog", 1040, 410, "800 30px Outfit", "#28c840", "center"); }
+  }
+  txt("Labels: 🐱 cat   🐶 dog", 860, 220, "600 24px Outfit", "#9aa3d6");
+ } else if (T === "unsup") {
+  header(s);
+  const cents = [[300, 300, "#f472b6"], [700, 480, "#22d3ee"], [1000, 290, "#facc15"]];
+  const k = clamp((lt - 3) / 5);
+  for (let i = 0; i < 45; i++) {
+   const c = cents[i % 3], rx = 120 + (i * 131) % 1040, ry = 190 + (i * 73) % 420;
+   const ox = c[0] + Math.cos(i * 1.7) * (30 + i % 7 * 10), oy = c[1] + Math.sin(i * 1.7) * (30 + i % 5 * 12);
+   dot(rx + (ox - rx) * k, ry + (oy - ry) * k, 9, k < 1 ? "#9aa3d6" : c[2]);
+  }
+  if (k >= 1) cents.forEach((c, i) => { ctx.strokeStyle = c[2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(c[0], c[1], 110 + Math.sin(lt * 3) * 6, 0, 7); ctx.stroke(); txt("Cluster " + (i + 1), c[0], c[1] - 125, "800 22px Outfit", c[2], "center"); });
+  txt(k < 1 ? "No labels… finding structure" : "3 customer groups discovered!", 640, 660, "600 26px Outfit", "#facc15", "center");
+ } else if (T === "rl") {
+  header(s);
+  const gx = 140, gy = 170, cs = 80, walls = [[1, 1], [2, 1], [3, 3], [1, 3], [4, 1]];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+   const w = walls.some(q => q[0] === c && q[1] === r);
+   rr(gx + c * cs, gy + r * cs, cs - 6, cs - 6, 8, w ? "#3b1d4a" : "#162055");
+  }
+  txt("⭐", gx + 5 * cs + 18, gy + 4 * cs + 52, "40px Outfit", "#fff");
+  const path = [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4]];
+  const ep = Math.floor(lt / 5), st = Math.min(path.length - 1, Math.floor((lt % 5) * 2.4));
+  const p = path[st];
+  txt("🤖", gx + p[0] * cs + 14, gy + p[1] * cs + 54, "42px Outfit", "#fff");
+  const rew = st === path.length - 1;
+  panel(680, 170, 540, 400, "training_log");
+  txt("Episode " + (ep + 1), 710, 240, "800 30px Outfit", "#fff");
+  txt("Action → Reward", 710, 290, "600 22px Outfit", "#9aa3d6");
+  txt("Hit wall: −1", 710, 340, "22px JetBrains Mono", "#ff6b81");
+  txt("Each step: −0.1", 710, 380, "22px JetBrains Mono", "#facc15");
+  txt("Reach ⭐: +10", 710, 420, "22px JetBrains Mono", "#28c840");
+  rr(710, 470, 480, 26, 8, "#1b2150"); rr(710, 470, 480 * Math.min(1, 0.25 + ep * 0.22), 26, 8, "#28c840");
+  txt("Learned policy quality", 710, 530, "18px Outfit", "#9aa3d6");
+  if (rew) txt("+10 Reward!", 950, 240, "800 30px Outfit", "#28c840");
+ } else if (T === "nn") {
+  header(s);
+  const layers = [3, 5, 5, 2], xs = [200, 460, 720, 980], nodes = [];
+  layers.forEach((n, li) => { nodes.push([]); for (let i = 0; i < n; i++) nodes[li].push([xs[li], 400 + (i - (n - 1) / 2) * 85]); });
+  const ph = (lt * 0.8) % 4;
+  for (let li = 0; li < 3; li++) nodes[li].forEach((a, i) => nodes[li + 1].forEach((b, j) => {
+   const act = ph > li && ph < li + 1.2, w = Math.sin(i * 3 + j * 7 + li);
+   ctx.strokeStyle = act ? (w > 0 ? "rgba(34,211,238,0.8)" : "rgba(244,114,182,0.7)") : "rgba(124,92,255,0.18)";
+   ctx.lineWidth = 1 + Math.abs(w) * 3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+   if (act) { const f = clamp(ph - li); dot(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 4, "#fff"); }
+  }));
+  nodes.forEach((L, li) => L.forEach(p => { dot(p[0], p[1], 22, Math.floor(ph) === li ? "#22d3ee" : "#1b2150"); ctx.strokeStyle = "#7c5cff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p[0], p[1], 22, 0, 7); ctx.stroke(); }));
+  ["Input", "Hidden 1", "Hidden 2", "Output"].forEach((l, i) => txt(l, xs[i], 640, "600 22px Outfit", "#9aa3d6", "center"));
+  txt("🐱 94%", 1040, nodes[3][0][1] + 8, "800 24px Outfit", ph > 3 ? "#28c840" : "#555c8a");
+  txt("🐶 6%", 1040, nodes[3][1][1] + 8, "600 22px Outfit", "#555c8a");
+  txt("🖼 pixels", 60, 410, "600 22px Outfit", "#fff");
+  const loss = Math.max(0.05, 1 - lt / s.dur);
+  txt("Training loss: " + loss.toFixed(2), 1000, 200, "600 22px JetBrains Mono", "#facc15");
+ } else if (T === "token") {
+  header(s);
+  const extra = Math.floor(lt / 6);
+  const words = s.data.words.concat(["mat", ".", "It", "purred"].slice(0, extra));
+  let x = 100; ctx.font = "800 40px Outfit";
+  words.forEach((w, i) => { const ww = ctx.measureText(w).width + 30; rr(x, 190, ww, 66, 12, i >= 5 ? "#7c5cff" : "#1b2150"); txt(w, x + 15, 237, "800 40px Outfit", "#fff"); x += ww + 12; });
+  if (Math.floor(lt * 2) % 2) rr(x, 200, 6, 46, 3, "#22d3ee");
+  txt("Next-token probabilities", 100, 330, "600 24px Outfit", "#9aa3d6");
+  const k = clamp(((lt % 6) - 0.5) / 2);
+  s.data.cands.forEach((c, i) => {
+   const y = 360 + i * 70;
+   txt(c[0], 100, y + 38, "600 28px Outfit", "#fff");
+   rr(240, y, 700, 50, 10, "#162055");
+   rr(240, y, 700 * c[1] * k, 50, 10, i === 0 ? "#22d3ee" : "#7c5cff");
+   txt(Math.round(c[1] * 100 * k) + "%", 960, y + 36, "600 24px JetBrains Mono", "#facc15");
+  });
+  txt("Pick → append → repeat", 1000, 650, "600 22px Outfit", "#28c840", "center");
+ } else if (T === "attn") {
+  header(s);
+  const ws = s.data.words, n = ws.length, xs = [], y = 450;
+  ctx.font = "800 26px Outfit";
+  let tw = ws.reduce((a, w) => a + ctx.measureText(w).width + 40, 0), x = (W - tw) / 2;
+  ws.forEach(w => { const ww = ctx.measureText(w).width + 28; xs.push([x, ww]); x += ww + 12; });
+  const qi = 7, q = xs[qi], qx = q[0] + q[1] / 2;
+  const wts = [0.05, 0.85, 0.05, 0.1, 0.04, 0.2, 0.08, 0, 0.1, 0.4];
+  const k = clamp((lt - 2) / 3);
+  ws.forEach((w, i) => {
+   if (i === qi) return; const cx = xs[i][0] + xs[i][1] / 2, h = 80 + Math.abs(i - qi) * 22;
+   ctx.strokeStyle = `rgba(34,211,238,${wts[i] * k})`; ctx.lineWidth = 2 + wts[i] * 14;
+   ctx.beginPath(); ctx.moveTo(qx, y - 30); ctx.quadraticCurveTo((qx + cx) / 2, y - 30 - h, cx, y - 30); ctx.stroke();
+  });
+  ws.forEach((w, i) => { rr(xs[i][0], y - 28, xs[i][1], 56, 10, i === qi ? "#7c5cff" : `rgba(34,211,238,${0.12 + wts[i] * k * 0.7})`); txt(w, xs[i][0] + 14, y + 10, "800 26px Outfit", "#fff"); });
+  if (lt > 6) { rr(330, 540, 620, 80, 16, "rgba(40,200,64,0.18)"); txt("\"it\" → attends most to \"animal\" (85%)", 640, 592, "800 28px Outfit", "#28c840", "center"); }
+  txt("Query word", qx, y + 70, "600 18px Outfit", "#facc15", "center");
+ } else if (T === "gemini") {
+  header(s);
+  panel(140, 150, 1000, 490, "gemini.google.com");
+  const g = ctx.createLinearGradient(170, 0, 330, 0); g.addColorStop(0, "#4285f4"); g.addColorStop(0.5, "#9b72cb"); g.addColorStop(1, "#d96570");
+  txt("✦ Gemini", 170, 205, "800 30px Outfit", g);
+  const typed = s.data.q.slice(0, Math.floor(Math.max(0, lt - 0.8) * 18));
+  if (lt > 3.5) { ctx.font = "22px Outfit"; const w = ctx.measureText(s.data.q).width + 40; rr(1100 - w, 235, w, 50, 22, "#2b3170"); txt(s.data.q, 1080, 268, "22px Outfit", "#fff", "right"); }
+  if (lt > 4.5) {
+   txt("✦", 175, 340, "30px Outfit", g);
+   if (lt < 6) { for (let i = 0; i < 3; i++) dot(230 + i * 22, 330, 6 + Math.sin(lt * 8 + i) * 3, "#9b72cb"); }
+   else {
+    let budget = Math.floor((lt - 6) * 30);
+    s.data.a.forEach((l, i) => { if (budget <= 0) return; txt(l.slice(0, budget), 220, 340 + i * 44, (i ? "" : "600 ") + "24px Outfit", "#e6e9ff"); budget -= l.length; });
+   }
+  }
+  rr(170, 570, 940, 50, 25, "#1b2150"); txt(lt < 3.5 ? typed + (Math.floor(lt * 2) % 2 ? "|" : "") : "Ask Gemini", 200, 603, "22px Outfit", lt < 3.5 ? "#fff" : "#6b7399");
+  txt("➤", 1075, 604, "24px Outfit", "#22d3ee");
+ } else if (T === "flow") {
+  header(s);
+  panel(80, 150, 1120, 500, "labs.google/flow · Project: Understanding AI");
+  rr(110, 195, 500, 200, 14, "#0a0d22");
+  txt("Text to Video · Veo", 130, 230, "600 20px Outfit", "#22d3ee");
+  wrap(s.data.p.slice(0, Math.floor(Math.max(0, lt - 0.8) * 22)), 130, 275, 460, 32, "24px Outfit", "#fff");
+  rr(110, 410, 500, 56, 12, lt > 4 && lt < 5 ? "#22d3ee" : "#7c5cff"); txt("✦ Generate", 360, 446, "800 24px Outfit", "#fff", "center");
+  const vx = 650, vy = 195, vw = 520, vh = 293;
+  rr(vx, vy, vw, vh, 12, "#000");
+  if (lt > 4.5 && lt < 10) {
+   const p = clamp((lt - 4.5) / 5.5);
+   ctx.strokeStyle = "#262d55"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(vx + vw / 2, vy + vh / 2, 60, 0, 7); ctx.stroke();
+   ctx.strokeStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(vx + vw / 2, vy + vh / 2, 60, -1.57, -1.57 + 6.283 * p); ctx.stroke();
+   txt(Math.round(p * 100) + "%", vx + vw / 2, vy + vh / 2 + 10, "800 28px Outfit", "#fff", "center");
+   txt("Generating with Veo…", vx + vw / 2, vy + vh - 25, "600 18px Outfit", "#9aa3d6", "center");
+  } else if (lt >= 10) {
+   ctx.save(); ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 12); ctx.clip();
+   const sky = ctx.createLinearGradient(0, vy, 0, vy + vh); sky.addColorStop(0, "#ff7e5f"); sky.addColorStop(0.6, "#7c3aed"); sky.addColorStop(1, "#0b0f2a");
+   ctx.fillStyle = sky; ctx.fillRect(vx, vy, vw, vh);
+   dot(vx + 400, vy + 150, 45, "#ffd27f");
+   for (let i = 0; i < 14; i++) { const bh = 60 + (i * 37) % 120, bx = vx + i * 40; ctx.fillStyle = "#120a2e"; ctx.fillRect(bx, vy + vh - bh, 36, bh); for (let w = 0; w < 4; w++) { ctx.fillStyle = (i + w) % 3 ? "#22d3ee" : "#f472b6"; ctx.fillRect(bx + 8 + (w % 2) * 14, vy + vh - bh + 15 + Math.floor(w / 2) * 25, 6, 8); } }
+   const px = vx + ((lt - 10) * 70) % (vw + 80) - 40, py = vy + 100 + Math.sin(lt * 2) * 20;
+   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(px + 40, py); ctx.lineTo(px - 20, py - 14); ctx.lineTo(px - 8, py); ctx.lineTo(px - 20, py + 12); ctx.closePath(); ctx.fill();
+   ctx.restore();
+  }
+  rr(110, 510, 1060, 110, 12, "#0a0d22"); txt("Scenebuilder", 130, 540, "600 18px Outfit", "#9aa3d6");
+  for (let i = 0; i < 4; i++) { const on = i === 0 ? lt >= 10 : lt > 13 + i * 2; rr(130 + i * 255, 555, 240, 50, 8, on ? "#7c5cff" : "#1b2150"); txt(on ? "Clip " + (i + 1) + " · 8s" : "+ Extend", 250 + i * 255, 587, "600 18px Outfit", "#fff", "center"); }
+ } else if (T === "anti") {
+  header(s);
+  panel(60, 150, 1160, 500, "Google Antigravity · portfolio-website");
+  rr(80, 190, 330, 440, 10, "#0a0d22");
+  txt("Agent", 100, 220, "800 20px Outfit", "#22d3ee");
+  const steps = [["You", "Build me a portfolio website"], ["Agent", "Plan: index.html, style.css, script.js"], ["Agent", "Creating files…"], ["Agent", "Running dev server ✓"], ["Agent", "Preview ready! Review?"]];
+  steps.forEach((m, i) => { if (lt < 1 + i * 3) return; const me = m[0] === "You"; rr(95, 240 + i * 74, 300, 62, 10, me ? "#7c5cff" : "#164e63"); wrap(m[1], 108, 266 + i * 74, 280, 22, "17px Outfit", "#fff"); });
+  rr(425, 190, 180, 440, 10, "#0a0d22");
+  ["📁 portfolio-website", "  📄 index.html", "  🎨 style.css", "  ⚙ script.js"].forEach((f, i) => { if (i && lt < 7 + i) return; txt(f, 435, 225 + i * 34, "15px JetBrains Mono", "#e6e9ff"); });
+  rr(620, 190, 580, 440, 10, "#0a0d22");
+  if (lt < 13) {
+   const code = ["<header>Maya Manzi</header>", "<section class=\"hero\">", "  <h1>Hi, I'm Maya</h1>", "</section>", ".hero{background:linear-gradient(", "  #7c5cff,#22d3ee)}"];
+   let b = Math.floor(Math.max(0, lt - 7) * 30);
+   code.forEach((l, i) => { if (b <= 0) return; txt(l.slice(0, b), 640, 230 + i * 34, "17px JetBrains Mono", i < 4 ? "#a5e844" : "#c792ea"); b -= l.length; });
+  } else {
+   const k = clamp((lt - 13) / 1);
+   ctx.globalAlpha = k;
+   const g = ctx.createLinearGradient(620, 0, 1200, 0); g.addColorStop(0, "#7c5cff"); g.addColorStop(1, "#22d3ee");
+   rr(635, 205, 550, 46, 8, "#1b2150"); txt("localhost:8080", 650, 235, "16px JetBrains Mono", "#9aa3d6");
+   rr(635, 265, 550, 180, 12, g); txt("Hi, I'm Maya 👋", 910, 350, "800 38px Outfit", "#fff", "center"); txt("CS 125 Portfolio", 910, 395, "22px Outfit", "#fff", "center");
+   for (let i = 0; i < 3; i++) rr(635 + i * 187, 465 + Math.sin(lt * 2 + i) * 4, 175, 140, 12, "#162055");
+   ["AI", "Python", "Web"].forEach((l, i) => txt(l, 722 + i * 187, 545, "800 24px Outfit", "#22d3ee", "center"));
+   ctx.globalAlpha = 1;
+  }
+ } else if (T === "agent") {
+  header(s);
+  const n = s.data.length, cx = 640, cy = 405, R = 210, act = Math.floor((lt * 0.45) % n);
+  ctx.strokeStyle = "#262d55"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  const ang = -1.57 + 6.283 * ((lt * 0.45) % n) / n;
+  ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R, -1.57, ang); ctx.stroke();
+  dot(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, 10, "#fff");
+  s.data.forEach((st, i) => {
+   const a = -1.57 + 6.283 * i / n, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R, on = i === act;
+   dot(x, y, on ? 52 : 44, on ? "#7c5cff" : "#162055");
+   ctx.strokeStyle = on ? "#22d3ee" : "#7c5cff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, on ? 52 : 44, 0, 7); ctx.stroke();
+   txt(String(i + 1), x, y - 6, "800 24px Outfit", "#facc15", "center");
+   txt(st, x, y + 20, "600 16px Outfit", "#fff", "center");
+  });
+  ctx.strokeStyle = "#f472b6"; ctx.setLineDash([8, 6]); ctx.lineWidth = 3;
+  const va = -1.57 + 6.283 * 5 / n, pa = -1.57 + 6.283 / n;
+  ctx.beginPath(); ctx.moveTo(cx + Math.cos(va) * (R - 55), cy + Math.sin(va) * (R - 55)); ctx.quadraticCurveTo(cx, cy, cx + Math.cos(pa) * (R - 55), cy + Math.sin(pa) * (R - 55)); ctx.stroke(); ctx.setLineDash([]);
+  txt("↺ retry if check fails", cx, cy + 6, "600 18px Outfit", "#f472b6", "center");
+  txt("🧑 Human stays in control", 1060, 640, "600 22px Outfit", "#28c840", "center");
+ } else if (T === "apps") {
+  header(s);
+  const icons = ["🏥", "🎓", "🏭", "🚗", "💳"], per = s.dur / 5.3;
+  s.data.forEach((a, i) => {
+   const k = clamp((lt - 0.5 - i * per) / 0.7); if (!k) return;
+   const x = 60 + i * 236, y = 190, focus = Math.floor((lt - 0.5) / per) === i;
+   ctx.globalAlpha = k; ctx.save(); ctx.translate(x + 108, y + 210); ctx.scale(1, k); ctx.translate(-x - 108, -y - 210);
+   rr(x, y - (focus ? 14 : 0), 216, 420, 18, focus ? a[2] + "44" : "rgba(124,92,255,0.15)");
+   ctx.strokeStyle = a[2]; ctx.lineWidth = focus ? 4 : 1.5; ctx.beginPath(); ctx.roundRect(x, y - (focus ? 14 : 0), 216, 420, 18); ctx.stroke();
+   txt(icons[i], x + 108, y + 100 + Math.sin(lt * 3 + i) * 6, "70px Outfit", "#fff", "center");
+   txt(a[0], x + 108, y + 180, "800 24px Outfit", a[2], "center");
+   wrap(a[1], x + 20, y + 230, 176, 30, "20px Outfit", "#fff");
+   ctx.restore(); ctx.globalAlpha = 1;
+  });
+ } else if (T === "resp") {
+  header(s);
+  const d = s.data, pulse = 1 + Math.sin(lt * 3) * 0.05;
+  ctx.save(); ctx.translate(300, 400); ctx.scale(pulse, pulse);
+  dot(0, 0, 150, d.col + "22"); ctx.strokeStyle = d.col; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 150, 0, 7); ctx.stroke();
+  txt(d.icon, 0, 45, "130px Outfit", d.col, "center"); ctx.restore();
+  d.pts.forEach((p, i) => {
+   const a = clamp((lt - 1.5 - i * 2.5) / 0.6); if (!a) return; ctx.globalAlpha = a;
+   rr(520 + (1 - a) * 40, 220 + i * 100, 700, 76, 14, "rgba(124,92,255,0.18)");
+   txt("•", 545, 270 + i * 100, "800 34px Outfit", d.col);
+   txt(p, 575 + (1 - a) * 40, 270 + i * 100, "600 27px Outfit", "#fff");
+  });
+ } else if (T === "quiz") {
+  header(s);
+  const d = s.data, revealAt = s.dur * 0.6;
+  rr(60, 170, 1160, 100, 16, "rgba(124,92,255,0.2)"); wrap(d.q, 90, 215, 1100, 38, "800 30px Outfit", "#fff");
+  d.opts.forEach((o, i) => {
+   const ok = lt >= revealAt && i === d.a;
+   rr(90, 300 + i * 82, 700, 64, 12, ok ? "#28c840" : "#1b2150");
+   txt(String.fromCharCode(65 + i) + ")  " + o + (ok ? "   ✓" : ""), 115, 342 + i * 82, "600 26px Outfit", "#fff");
+  });
+  const cx = 1010, cy = 420;
+  if (lt < revealAt) {
+   ctx.strokeStyle = "#262d55"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(cx, cy, 100, 0, 7); ctx.stroke();
+   ctx.strokeStyle = "#7c5cff"; ctx.beginPath(); ctx.arc(cx, cy, 100, -1.57, -1.57 + 6.283 * (lt / revealAt)); ctx.stroke();
+   txt(String(Math.ceil(revealAt - lt)), cx, cy + 25, "800 70px Outfit", "#fff", "center");
+   txt("⏸ Pause & answer!", cx, cy + 150, "600 24px Outfit", "#facc15", "center");
+  } else txt("Answer: " + String.fromCharCode(65 + d.a), cx, cy + 15, "800 46px Outfit", "#28c840", "center");
+ } else if (T === "credits") {
+  brain(W / 2, 200, 120, lt);
+  txt(s.title, W / 2, 380, "800 56px Outfit", "#fff", "center");
+  s.data.forEach((l, i) => { const a = clamp((lt - 1.5 - i * 1.5) / 0.8); ctx.globalAlpha = a; txt(l, W / 2, 440 + i * 44 + (1 - a) * 20, i ? "26px Outfit" : "600 28px Outfit", i === 3 ? "#22d3ee" : "#9aa3d6", "center"); });
+  ctx.globalAlpha = 1;
+ }
+ ctx.globalAlpha = 1;
+ if (subsOn) {
+  const words = s.say.split(" "), per = s.dur / words.length;
+  const idx = Math.floor(lt / per), chunk = 14, st = Math.floor(idx / chunk) * chunk;
+  const line = words.slice(st, st + chunk).join(" ");
+  ctx.font = "600 26px Outfit"; const w = ctx.measureText(line).width;
+  rr(W / 2 - w / 2 - 16, H - 66, w + 32, 44, 10, "rgba(0,0,0,0.7)");
+  txt(line, W / 2, H - 35, "600 26px Outfit", "#fff", "center");
+ }
+ txt("Maya Manzi · CS 125", W - 190, 40, "16px Outfit", "rgba(255,255,255,0.35)");
+}
+
+function update() {
+ const i = sceneAt(t);
+ if (i !== cur) {
+  cur = i; speak(S[i].say);
+  document.querySelectorAll(".ch").forEach(e => e.classList.remove("act"));
+  const el = document.getElementById("ch" + i); el.classList.add("act"); el.scrollIntoView({ block: "nearest" });
+ }
+ draw(S[i], t - starts[i]);
+ document.getElementById("progFill").style.width = (t / TOTAL * 100) + "%";
+ document.getElementById("timer").textContent = fmt(t) + " / " + fmt(TOTAL);
+}
+function loop(now) {
+ if (playing) {
+  t += (now - last) / 1000;
+  if (t >= TOTAL) { t = TOTAL - 0.01; togglePlay(); if (recorder && recorder.state === "recording") recorder.stop(); }
+ }
+ last = now; update(); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const $ = id => document.getElementById(id);
+$("play").onclick = togglePlay;
+$("prev").onclick = () => seek(starts[Math.max(0, sceneAt(t) - 1)]);
+$("next").onclick = () => seek(starts[Math.min(S.length - 1, sceneAt(t) + 1)]);
+$("prog").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); };
+$("subs").onclick = e => { subsOn = !subsOn; e.target.classList.toggle("on", subsOn); };
+$("mute").onclick = e => { voiceOn = !voiceOn; e.target.textContent = voiceOn ? "🔊 Voice" : "🔇 Voice"; if (!voiceOn) speechSynthesis.cancel(); else cur = -1; };
+$("music").onclick = e => { musicOn = !musicOn; e.target.classList.toggle("on", musicOn); };
+$("fs").onclick = () => { const st = document.querySelector(".stage"); document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen(); };
+document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); togglePlay(); } });
+
+let recorder = null, chunks = [];
+$("rec").onclick = () => {
+ if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ const stream = cv.captureStream(30);
+ dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+ const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
+ recorder = new MediaRecorder(stream, { mimeType: mime }); chunks = [];
+ recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+ recorder.onstop = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+  a.download = "understanding-ai-with-maya.webm"; a.click();
+  $("rec").classList.remove("recording"); $("rec").textContent = "⏺ Record to .webm";
+ };
+ recorder.start(1000); $("rec").classList.add("recording"); $("rec").textContent = "⏹ Stop & Save";
+ t = 0; cur = -1; if (!playing) togglePlay();
+};
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>
