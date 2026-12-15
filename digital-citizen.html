@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Citizenship Guide | Maya Manzi Portfolio (CS 125)</title>
+  <meta name="description" content="Comprehensive guide on Digital Citizenship for CS 125 at Caldwell University. Answers what a digital citizen is, student online behavior, digital footprints, and why digital citizenship is important.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Maya Manzi Portfolio Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Maya Manzi</span>
+        <span class="logo-bracket">/&gt;</span>
+        <span class="badge-status">CS 125</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">⬅ Back to Main Portfolio</a></li>
+          <li><a href="#definition" class="nav-link">What is it?</a></li>
+          <li><a href="#behavior" class="nav-link">Student Behavior</a></li>
+          <li><a href="#footprint" class="nav-link">Digital Footprint</a></li>
+          <li><a href="#importance" class="nav-link">Why it Matters</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Cozy Music Toggle Button -->
+        <button id="cozyMusicNavBtn" class="btn btn-outline btn-sm cozy-nav-btn" title="Toggle Slow-Paced Cozy Lo-Fi Music">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13M9 9l12-2M6 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+          <span>Cozy Music</span>
+          <span id="cozyNavBadge" class="nav-cozy-badge">OFF</span>
+        </button>
+
+        <!-- Return to Home Button -->
+        <a href="index.html" class="btn btn-primary btn-sm">
+          <span>Home Portfolio</span>
+        </a>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle light/dark theme" title="Toggle Theme">
+          <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="menuToggle" class="btn-icon hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BANNER -->
+    <section class="section hero-section" style="padding-top: 60px; padding-bottom: 40px;">
+      <div class="container text-center">
+        <div class="hero-chip">
+          <span class="pulsing-dot"></span>
+          <span>CS 125 Educational Module • Caldwell University</span>
+        </div>
+        <h1 class="hero-title" style="font-size: 2.8rem;">
+          Digital Citizenship<br>
+          <span class="gradient-text">Guide &amp; Fundamentals</span>
+        </h1>
+        <p class="section-description" style="max-width: 780px; margin: 16px auto 0;">
+          Exploring the rights, responsibilities, ethical behaviors, and safety practices required to navigate our connected digital world effectively and responsibly.
+        </p>
+
+        <div class="hero-cta-group" style="justify-content: center; margin-top: 24px;">
+          <a href="#definition" class="btn btn-primary">
+            <span>Explore Core Concepts</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#behavior" class="btn btn-cyber">
+            <span>Student Conduct Checklist</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: WHAT IS A DIGITAL CITIZEN? -->
+    <section id="definition" class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-badge">Question 01</span>
+          <h2 class="section-title">What is a Digital Citizen?</h2>
+          <p class="section-description">Understanding the definition, rights, and core responsibilities in a connected world.</p>
+        </div>
+
+        <div class="about-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+          <div class="card" style="padding: 30px;">
+            <h3 style="font-size: 1.4rem; color: var(--accent-cyber); margin-bottom: 14px;">
+              🌐 Core Definition
+            </h3>
+            <p style="margin-bottom: 14px; font-size: 1.02rem; line-height: 1.7;">
+              A <strong>Digital Citizen</strong> is a person who uses information technology, the internet, and digital devices safely, responsibly, legally, and ethically to communicate, learn, work, and participate in society.
+            </p>
+            <p style="margin-bottom: 14px; font-size: 0.96rem; color: var(--text-secondary); line-height: 1.65;">
+              Just like physical citizenship involves obeying laws, showing respect to neighbors, and contributing to a local community, digital citizenship means navigating online spaces with critical thinking, ethical integrity, and digital literacy.
+            </p>
+            <div class="card-subtle" style="background: var(--bg-subtle); border-left: 4px solid var(--accent-cyber); padding: 14px 18px; border-radius: 0 10px 10px 0;">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">CS 125 Takeaway:</strong>
+              Being a digital citizen isn't just about knowing how to use technology—it's about understanding how technology impacts people, privacy, culture, and democracy.
+            </div>
+          </div>
+
+          <!-- 4 Pillars Grid -->
+          <div class="skills-grid" style="grid-template-columns: repeat(2, 1fr); gap: 16px;">
+            <div class="skill-category-card card" style="padding: 20px;">
+              <div class="skill-header">
+                <span class="skill-icon" style="font-size: 1.5rem;">💡</span>
+                <h4 style="font-size: 1.05rem;">1. Digital Literacy</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">
+                Knowing how to evaluate information online, verify sources, and differentiate facts from fake news or AI hallucinations.
+              </p>
+            </div>
+
+            <div class="skill-category-card card" style="padding: 20px;">
+              <div class="skill-header">
+                <span class="skill-icon" style="font-size: 1.5rem;">🛡️</span>
+                <h4 style="font-size: 1.05rem;">2. Online Safety</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">
+                Protecting credentials, using strong passkeys/MFA, and identifying phishing scams, malware, and suspicious links.
+              </p>
+            </div>
+
+            <div class="skill-category-card card" style="padding: 20px;">
+              <div class="skill-header">
+                <span class="skill-icon" style="font-size: 1.5rem;">⚖️</span>
+                <h4 style="font-size: 1.05rem;">3. Ethics &amp; Integrity</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">
+                Respecting intellectual property, properly citing sources, and using AI tools responsibly in college coursework.
+              </p>
+            </div>
+
+            <div class="skill-category-card card" style="padding: 20px;">
+              <div class="skill-header">
+                <span class="skill-icon" style="font-size: 1.5rem;">🤝</span>
+                <h4 style="font-size: 1.05rem;">4. Digital Empathy</h4>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">
+                Communicating with respect, avoiding cyberbullying or online harassment, and fostering constructive digital communities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW SHOULD STUDENTS BEHAVE ONLINE? -->
+    <section id="behavior" class="section" style="background-color: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-badge ai-badge">Question 02</span>
+          <h2 class="section-title">How Should Students Behave Online?</h2>
+          <p class="section-description">Netiquette guidelines, academic integrity, and positive digital conduct for college students.</p>
+        </div>
+
+        <div class="about-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+          <!-- Left: Principles -->
+          <div class="card" style="padding: 28px;">
+            <h3 style="font-size: 1.35rem; color: var(--accent-ai); margin-bottom: 16px;">
+              🎓 Key Student Netiquette Guidelines
+            </h3>
+            <ul class="takeaways-list" style="display: flex; flex-direction: column; gap: 14px;">
+              <li>
+                <strong>Practice Respectful Communication:</strong> Treat peers, instructors, and online community members with dignity. Avoid hostile language, all-caps shouting, or abusive comments.
+              </li>
+              <li>
+                <strong>Maintain Academic Integrity with AI:</strong> Use generative AI tools as study companions or brainstorming aids rather than passing off AI-generated work as original writing. Always cite sources.
+              </li>
+              <li>
+                <strong>Think Before You Share:</strong> Recognize that photos, messages, and comments can be screenshot, reshared, and permanently attached to your identity.
+              </li>
+              <li>
+                <strong>Verify Before Spreading Information:</strong> Check primary sources and authoritative fact-checkers before reposting shocking news or unverified rumors.
+              </li>
+              <li>
+                <strong>Respect Personal Boundaries &amp; Consent:</strong> Never share private photos, confidential messages, or personal contact details of others without explicit permission.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Interactive Student Conduct Checklist -->
+          <div class="card" style="padding: 28px; border: 1px solid rgba(168, 85, 247, 0.3);">
+            <h3 style="font-size: 1.35rem; color: var(--text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span>✅ Interactive Student Conduct Checklist</span>
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+              Check off each practice below to score your personal online netiquette readiness:
+            </p>
+
+            <div class="conduct-checklist" id="studentConductChecklist" style="display: flex; flex-direction: column; gap: 12px;">
+              <label class="conduct-item card-subtle" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 14px;">
+                <input type="checkbox" class="conduct-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #a855f7;">
+                <div>
+                  <strong style="color: var(--text-primary); font-size: 0.92rem; display: block;">Respectful Discussion Tone</strong>
+                  <span style="font-size: 0.82rem; color: var(--text-secondary);">I communicate constructively on course discussion boards and social media without personal attacks.</span>
+                </div>
+              </label>
+
+              <label class="conduct-item card-subtle" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 14px;">
+                <input type="checkbox" class="conduct-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #a855f7;">
+                <div>
+                  <strong style="color: var(--text-primary); font-size: 0.92rem; display: block;">Ethical AI &amp; Citation Practices</strong>
+                  <span style="font-size: 0.82rem; color: var(--text-secondary);">I use AI responsibly to assist learning, verify outputs, and attribute original sources in my assignments.</span>
+                </div>
+              </label>
+
+              <label class="conduct-item card-subtle" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 14px;">
+                <input type="checkbox" class="conduct-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: #a855f7;">
+                <div>
+                  <strong style="color: var(--text-primary); font-size: 0.92rem; display: block;">Password &amp; Credential Hygiene</strong>
+                  <span style="font-size: 0.82rem; color: var(--text-secondary);">I use unique passwords, password managers, and multi-factor authentication to protect my Caldwell accounts.</span>
+                </div>
+              </label>
+
+              <label class="conduct-item card-subtle" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 14px;">
+                <input type="checkbox" class="conduct-checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #a855f7;">
+                <div>
+                  <strong style="color: var(--text-primary); font-size: 0.92rem; display: block;">Privacy Checkup &amp; Boundary Protection</strong>
+                  <span style="font-size: 0.82rem; color: var(--text-secondary);">I regularly review social media privacy settings and refrain from posting sensitive personal data.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Score Result Box -->
+            <div id="checklistScoreBox" class="sprout-notice" style="margin-top: 16px; justify-content: space-between;">
+              <span id="checklistScoreText"><strong>Score: 3/4</strong> — Responsible Student Digital Citizen!</span>
+              <span class="sprout-badge" style="background: var(--accent-ai); color: #fff;">CS 125 Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHAT IS A DIGITAL FOOTPRINT? -->
+    <section id="footprint" class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-badge">Question 03</span>
+          <h2 class="section-title">What is a Digital Footprint?</h2>
+          <p class="section-description">The permanent trail of data left behind whenever you use digital services.</p>
+        </div>
+
+        <div class="about-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+          <div class="card" style="padding: 28px;">
+            <h3 style="font-size: 1.35rem; color: var(--accent-cyber); margin-bottom: 12px;">
+              👣 Defining Your Digital Footprint
+            </h3>
+            <p style="margin-bottom: 14px; font-size: 0.96rem; color: var(--text-primary); line-height: 1.65;">
+              A <strong>Digital Footprint</strong> is the trail of data you create while using the internet. It includes the websites you visit, emails you send, photos you upload, search queries you submit, and information you submit to online services.
+            </p>
+            <p style="margin-bottom: 14px; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65;">
+              Unlike physical footprints that wash away in the rain, digital footprints are largely permanent, searchable, and can be aggregated by data brokers, search engines, future employers, and academic institutions.
+            </p>
+
+            <div class="card-subtle" style="background: var(--bg-subtle); border-left: 4px solid var(--accent-success); padding: 14px 18px; border-radius: 0 10px 10px 0;">
+              <strong style="color: var(--accent-success); display: block; margin-bottom: 4px;">Positive Footprint Curation:</strong>
+              Your digital footprint isn't automatically negative! By showcasing academic projects, creative artwork, coding portfolios, and community service, you turn your footprint into a powerful professional asset.
+            </div>
+          </div>
+
+          <!-- Active vs Passive Footprints Breakdown -->
+          <div class="card" style="padding: 28px; background: var(--bg-secondary);">
+            <h3 style="font-size: 1.35rem; color: var(--text-primary); margin-bottom: 16px;">
+              📊 Active vs. Passive Digital Footprints
+            </h3>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- Active Card -->
+              <div style="background: var(--bg-card); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: var(--radius-md); padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="color: var(--accent-cyber); font-size: 1rem;">1. Active Digital Footprint</strong>
+                  <span class="badge-mini" style="background: rgba(0, 240, 255, 0.15); color: var(--accent-cyber); padding: 2px 8px; border-radius: 12px; font-size: 0.72rem;">Intentional Actions</span>
+                </div>
+                <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5;">
+                  Data you intentionally submit or publish online.
+                </p>
+                <ul style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; padding-left: 18px;">
+                  <li>Social media posts, comments, and public photos</li>
+                  <li>Emails, blog posts, and forum submissions</li>
+                  <li>Online forms, account creation, and portfolio links</li>
+                </ul>
+              </div>
+
+              <!-- Passive Card -->
+              <div style="background: var(--bg-card); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--radius-md); padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="color: var(--accent-ai); font-size: 1rem;">2. Passive Digital Footprint</strong>
+                  <span class="badge-mini" style="background: rgba(168, 85, 247, 0.15); color: var(--accent-ai); padding: 2px 8px; border-radius: 12px; font-size: 0.72rem;">Background Tracking</span>
+                </div>
+                <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5;">
+                  Data collected quietly in the background without explicit user action.
+                </p>
+                <ul style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; padding-left: 18px;">
+                  <li>IP address, geolocation data, and device hardware telemetry</li>
+                  <li>Browser tracking cookies and third-party advertising scripts</li>
+                  <li>Server log files recording visit timestamps and page clicks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHY IS DIGITAL CITIZENSHIP IMPORTANT? -->
+    <section id="importance" class="section" style="background-color: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-badge ai-badge">Question 04</span>
+          <h2 class="section-title">Why is Digital Citizenship Important?</h2>
+          <p class="section-description">The critical role digital literacy plays in safety, ethics, careers, and modern society.</p>
+        </div>
+
+        <div class="projects-grid" style="grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div class="project-card card" style="padding: 24px;">
+            <div style="font-size: 2rem; margin-bottom: 12px;">🛡️</div>
+            <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 8px;">1. Personal Security &amp; Data Protection</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+              Understanding digital citizenship protects you against identity theft, financial fraud, phishing scams, ransomware, and unauthorized data harvesting.
+            </p>
+          </div>
+
+          <div class="project-card card" style="padding: 24px;">
+            <div style="font-size: 2rem; margin-bottom: 12px;">🎓</div>
+            <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 8px;">2. Academic &amp; Career Opportunities</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              Employers, internship coordinators, and graduate programs frequently check digital footprints. A clean, professional online presence opens career doors.
+            </p>
+          </div>
+
+          <div class="project-card card" style="padding: 24px;">
+            <div style="font-size: 2rem; margin-bottom: 12px;">🤝</div>
+            <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 8px;">3. Preventing Harm &amp; Building Community</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+              Promoting digital empathy helps stop cyberbullying, reduces online toxicity, and creates supportive digital spaces for collaboration and learning.
+            </p>
+          </div>
+        </div>
+
+        <!-- Summary Banner for Portfolio Documentation -->
+        <div class="card" style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-subtle) 100%); border: 1px solid var(--accent-cyber);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyber); font-weight: 700;">SUMMARY STATEMENT FOR PORTFOLIO</span>
+              <h3 style="font-size: 1.4rem; color: var(--text-primary); margin-top: 4px;">My Commitment as a Digital Citizen</h3>
+              <p style="font-size: 0.94rem; color: var(--text-secondary); max-width: 720px; margin-top: 6px; line-height: 1.6;">
+                "As a student at Caldwell University taking CS 125, I am committed to using technology responsibly, continuously building my technical literacy, verifying information, protecting digital privacy, and using AI tools ethically to contribute positively to society."
+              </p>
+            </div>
+            <a href="index.html#about" class="btn btn-primary">
+              <span>Return to Portfolio</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUICK CS 125 REFLECTION QUIZ -->
+    <section class="section">
+      <div class="container" style="max-width: 800px;">
+        <div class="section-header text-center">
+          <span class="section-badge">Self-Assessment</span>
+          <h2 class="section-title">Digital Citizenship Knowledge Check</h2>
+          <p class="section-description">Test your understanding of the core concepts covered on this page.</p>
+        </div>
+
+        <div class="card" style="padding: 28px;">
+          <form id="digitalQuizForm">
+            <!-- Question 1 -->
+            <div style="margin-bottom: 20px;">
+              <p style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">1. Which of the following is an example of an ACTIVE digital footprint?</p>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q1" value="a"> A) Your device IP address recorded by a web server
+              </label>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q1" value="b"> B) A public blog post or social media photo you uploaded
+              </label>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q1" value="c"> C) Advertising cookies tracking your browser across sites
+              </label>
+            </div>
+
+            <!-- Question 2 -->
+            <div style="margin-bottom: 20px;">
+              <p style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">2. What is the most ethical way for a student to use AI generative tools for coursework?</p>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q2" value="a"> A) Copying and pasting AI generated essays as original work
+              </label>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q2" value="b"> B) Using AI as a study guide to brainstorm, verifying facts, and citing assistance
+              </label>
+              <label style="display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="radio" name="q2" value="c"> C) Generating quiz answers automatically without reading the course material
+              </label>
+            </div>
+
+            <button type="button" id="submitQuizBtn" class="btn btn-cyber" style="width: 100%; margin-top: 10px;">
+              <span>Submit Assessment</span>
+            </button>
+          </form>
+
+          <div id="quizResultBox" class="sprout-notice hidden" style="margin-top: 16px;">
+            <span id="quizResultText">Result score...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-name">Maya Manzi</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">CS 125 Digital Citizenship Portfolio • Caldwell University</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Main Portfolio Home</a>
+        <a href="projects/topic-tree-ai/index.html" target="_blank">TopicTree AI App 🚀</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cozy Ambient Music Player Floating Widget -->
+  <div id="cozyMusicWidget" class="cozy-music-widget">
+    <div class="cozy-widget-card" id="cozyWidgetCard">
+      <div class="cozy-widget-header">
+        <div class="cozy-title-group">
+          <span class="cozy-icon">☕</span>
+          <div>
+            <span class="cozy-label">Cozy Lo-Fi Ambience</span>
+            <span class="cozy-status-text" id="cozyStatusText">Paused • Click to Play</span>
+          </div>
+        </div>
+        <button id="cozyCloseBtn" class="cozy-close-btn" title="Minimize Cozy Player">&times;</button>
+      </div>
+      <div class="cozy-widget-body">
+        <div class="cozy-controls">
+          <button id="cozyPlayPauseBtn" class="btn btn-cyber btn-sm">
+            <span id="cozyBtnIcon">▶</span>
+            <span id="cozyBtnText">Play Music</span>
+          </button>
+          <div class="cozy-volume-group">
+            <span class="volume-icon">🔊</span>
+            <input type="range" id="cozyVolumeSlider" min="0" max="1" step="0.05" value="0.5" title="Volume">
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="cozyToggleFab" class="cozy-toggle-fab" title="Toggle Cozy Lo-Fi Music Player">
+      <span class="fab-icon">☕</span>
+      <span class="fab-pulse"></span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

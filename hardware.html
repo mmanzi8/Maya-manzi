@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Evaluation & Comparison | Maya Manzi</title>
+  <meta name="description" content="CS 125 Assignment 4: Evaluating Computer Hardware Components (CPU, RAM, SSD, GPU) with Comparison Tables, Architecture Diagrams, and Specs Calculator by Maya Manzi.">
+  
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hardware-page">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Maya Manzi Home">
+        <div class="logo-icon">MM</div>
+        <div class="logo-text">
+          <span class="logo-name">Maya Manzi</span>
+          <span class="logo-sub">AI &amp; CS 125 Portfolio</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home Portfolio</a></li>
+          <li><a href="digital-citizen.html" class="nav-link">Digital Citizenship</a></li>
+          <li><a href="internet.html" class="nav-link">Internet &amp; AI Lab</a></li>
+          <li><a href="movie.html" class="nav-link">AI Movie Studio</a></li>
+          <li><a href="hardware.html" class="nav-link active">Hardware Eval</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Cozy Music Player Toggle Button -->
+        <button id="cozyMusicNavBtn" class="btn btn-icon btn-glass" title="Toggle Cozy Lo-Fi Music Player" aria-label="Toggle Lo-Fi Music Player">
+          <svg class="music-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="pulse-dot"></span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Blueprint Modal Launcher -->
+        <button id="blueprintBtn" class="btn btn-sm btn-outline btn-blueprint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Site Blueprint</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <section class="page-hero hardware-hero">
+      <div class="hero-bg-grid"></div>
+      <div class="container">
+        <div class="hero-badge-group">
+          <span class="hero-badge cyber"><span class="badge-dot"></span> CS 125 Assignment 4</span>
+          <span class="hero-badge ai">Chapter 3: Evaluating Hardware</span>
+        </div>
+        <h1 class="page-title">Hardware Component Evaluation &amp; Analysis</h1>
+        <p class="page-subtitle">
+          An in-depth technical analysis evaluating essential computer hardware components—CPU, RAM, SSD, and GPU—their architectural roles, performance metrics, and impact on computer science workloads.
+        </p>
+        <div class="hero-actions">
+          <a href="#hardware-table-section" class="btn btn-primary">View Comparison Table</a>
+          <a href="#deep-dive-section" class="btn btn-secondary">Architecture Deep Dives</a>
+          <a href="#benchmark-section" class="btn btn-outline">Spec Evaluator</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Lo-Fi Music Widget -->
+    <div id="cozyMusicWidget" class="cozy-music-widget hidden">
+      <div class="music-card">
+        <div class="music-header">
+          <div class="music-title-group">
+            <span class="music-status-icon">🎵</span>
+            <div>
+              <h4 class="music-title">Cozy Study Lo-Fi Radio</h4>
+              <p class="music-artist">CS 125 Focus Track — Chill Ambient Beats</p>
+            </div>
+          </div>
+          <button id="closeMusicWidget" class="close-music-btn" aria-label="Close Music Player">&times;</button>
+        </div>
+        <div class="music-controls">
+          <button id="musicPlayBtn" class="btn btn-sm btn-primary">
+            <span class="play-text">▶ Play Beats</span>
+          </button>
+          <div class="music-vol-slider">
+            <span class="vol-icon">🔊</span>
+            <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.4" aria-label="Music Volume">
+          </div>
+        </div>
+        <audio id="lofiAudio" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"></audio>
+      </div>
+    </div>
+
+    <!-- HARDWARE EVALUATION COMPARISON TABLE SECTION -->
+    <section id="hardware-table-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag cyber">ASSIGNMENT 4 TABLE</span>
+          <h2 class="section-title">Hardware Component Evaluation Table</h2>
+          <p class="section-subtitle">
+            Comparing the core four hardware components according to Chapter 3 specifications: CPU, RAM, SSD, and GPU.
+          </p>
+        </div>
+
+        <div class="table-responsive-card">
+          <table class="hardware-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 18%;">Component</th>
+                <th scope="col" style="width: 42%;">Description</th>
+                <th scope="col" style="width: 40%;">Importance &amp; Impact on Workloads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- CPU Row -->
+              <tr class="highlight-row-cyber">
+                <td>
+                  <div class="component-pill-header">
+                    <span class="comp-icon">⚡</span>
+                    <div>
+                      <strong>CPU</strong>
+                      <span class="comp-sub">Central Processing Unit</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  The <strong>Central Processing Unit (CPU)</strong> is the primary electronic circuit and "brain" of the computer. It executes program instructions by performing fundamental arithmetic (ALU), logical, control, and input/output (I/O) operations specified by software code through continuous <em>fetch-decode-execute</em> clock cycles.
+                </td>
+                <td>
+                  <strong>Critical for Overall System Responsiveness:</strong> Controls single-thread application execution, operating system instruction handling, code compilation speed, and multi-core parallel background tasks in CS environments.
+                </td>
+              </tr>
+
+              <!-- RAM Row -->
+              <tr class="highlight-row-ai">
+                <td>
+                  <div class="component-pill-header">
+                    <span class="comp-icon">🧠</span>
+                    <div>
+                      <strong>RAM</strong>
+                      <span class="comp-sub">Random Access Memory</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <strong>Random Access Memory (RAM)</strong> is ultra-fast, volatile system memory that acts as a high-speed workspace. It holds currently active operating system processes, open software applications, browser tabs, and active data buffers for immediate CPU retrieval. Data in RAM is cleared when powered off.
+                </td>
+                <td>
+                  <strong>Determines Multitasking Capacity:</strong> Prevents system slow-downs and disk paging. Higher RAM capacity (e.g. 16GB–32GB DDR5) allows simultaneous execution of heavy IDEs, web servers, virtual machines, and AI datasets.
+                </td>
+              </tr>
+
+              <!-- SSD Row -->
+              <tr class="highlight-row-cyber">
+                <td>
+                  <div class="component-pill-header">
+                    <span class="comp-icon">💾</span>
+                    <div>
+                      <strong>SSD</strong>
+                      <span class="comp-sub">Solid State Drive</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  A <strong>Solid State Drive (SSD)</strong> is a high-speed, non-volatile storage device using flash memory chips (NAND) and high-throughput NVMe (Non-Volatile Memory Express) protocols to permanently store files, software applications, and the operating system without moving mechanical parts.
+                </td>
+                <td>
+                  <strong>Eliminates Storage I/O Bottlenecks:</strong> Delivers read/write speeds up to 7,000+ MB/s. Drastically reduces OS boot time, eliminates application load screens, and enables instant large file and dataset transfers.
+                </td>
+              </tr>
+
+              <!-- GPU Row -->
+              <tr class="highlight-row-ai">
+                <td>
+                  <div class="component-pill-header">
+                    <span class="comp-icon">🎮</span>
+                    <div>
+                      <strong>GPU</strong>
+                      <span class="comp-sub">Graphics Processing Unit</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  The <strong>Graphics Processing Unit (GPU)</strong> is a specialized electronic processor designed with thousands of compact parallel processing cores. It excels at accelerating 3D graphics rendering, video encoding/decoding, ray tracing, and matrix math calculations.
+                </td>
+                <td>
+                  <strong>Essential for Parallel AI &amp; Graphics Computing:</strong> Powers real-time 3D game rendering, 4K video rendering, deep learning neural network training, and running local AI LLM tensor matrix operations efficiently.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPONENT ARCHITECTURE DEEP DIVES & DIAGRAMS -->
+    <section id="deep-dive-section" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag ai">ARCHITECTURE DEEP DIVES</span>
+          <h2 class="section-title">Hardware Component Deep Dives &amp; Visual Diagrams</h2>
+          <p class="section-subtitle">
+            Exploring the internal architectural mechanics, metrics, and micro-diagrams of modern computing hardware.
+          </p>
+        </div>
+
+        <div class="hardware-cards-grid">
+          
+          <!-- CPU Deep Dive Card -->
+          <article class="hw-detail-card card-cyber">
+            <div class="hw-card-header">
+              <span class="hw-num">01</span>
+              <h3>Central Processing Unit (CPU) Mechanics</h3>
+            </div>
+            
+            <div class="hw-diagram-container">
+              <svg viewBox="0 0 600 240" width="100%" height="100%" class="diagram-svg" aria-label="CPU Architecture Diagram">
+                <rect width="600" height="240" rx="10" fill="#0f172a"/>
+                <rect x="30" y="30" width="160" height="180" rx="8" fill="#1e293b" stroke="#00f0ff" stroke-width="2"/>
+                <text x="110" y="65" font-size="14" font-weight="bold" fill="#00f0ff" text-anchor="middle">Control Unit (CU)</text>
+                <text x="110" y="115" font-size="11" fill="#94a3b8" text-anchor="middle">Instruction Decoder</text>
+                <text x="110" y="145" font-size="11" fill="#94a3b8" text-anchor="middle">Clock Sync: 4.8 GHz</text>
+
+                <rect x="220" y="30" width="160" height="180" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+                <text x="300" y="65" font-size="14" font-weight="bold" fill="#a855f7" text-anchor="middle">ALU &amp; Cores</text>
+                <text x="300" y="115" font-size="11" fill="#94a3b8" text-anchor="middle">Arithmetic / Logic</text>
+                <text x="300" y="145" font-size="11" fill="#94a3b8" text-anchor="middle">8 Performance Cores</text>
+
+                <rect x="410" y="30" width="160" height="180" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="490" y="65" font-size="14" font-weight="bold" fill="#10b981" text-anchor="middle">Cache Memories</text>
+                <text x="490" y="105" font-size="11" fill="#94a3b8" text-anchor="middle">L1 (Ultra Fast)</text>
+                <text x="490" y="135" font-size="11" fill="#94a3b8" text-anchor="middle">L2 (Core Cache)</text>
+                <text x="490" y="165" font-size="11" fill="#94a3b8" text-anchor="middle">L3 Shared (32MB)</text>
+
+                <path d="M 190 120 L 220 120" stroke="#00f0ff" stroke-width="3"/>
+                <path d="M 380 120 L 410 120" stroke="#a855f7" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div class="hw-card-body">
+              <ul class="hw-spec-list">
+                <li><strong>Clock Speed (GHz):</strong> Determines how many billions of cycles per second the processor performs.</li>
+                <li><strong>Core &amp; Thread Count:</strong> Enables simultaneous multithreading (SMT) for parallel processing workloads.</li>
+                <li><strong>Instruction Set Architecture (ISA):</strong> x86-64 (Intel/AMD) vs ARM64 (Apple Silicon/Snapdragon).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- RAM Deep Dive Card -->
+          <article class="hw-detail-card card-ai">
+            <div class="hw-card-header">
+              <span class="hw-num">02</span>
+              <h3>Random Access Memory (RAM) Bandwidth</h3>
+            </div>
+
+            <div class="hw-diagram-container">
+              <svg viewBox="0 0 600 240" width="100%" height="100%" class="diagram-svg" aria-label="RAM Architecture Diagram">
+                <rect width="600" height="240" rx="10" fill="#0f172a"/>
+                <!-- Bus lines -->
+                <path d="M 50 120 L 550 120" stroke="#3b82f6" stroke-width="4" stroke-dasharray="6 4" class="pulse-line"/>
+                <g transform="translate(60, 40)">
+                  <rect width="110" height="150" rx="8" fill="#1e293b" stroke="#00f0ff" stroke-width="2"/>
+                  <text x="55" y="50" font-size="13" font-weight="bold" fill="#00f0ff" text-anchor="middle">Channel A</text>
+                  <text x="55" y="85" font-size="11" fill="#ffffff" text-anchor="middle">16GB DDR5</text>
+                  <text x="55" y="115" font-size="10" fill="#94a3b8" text-anchor="middle">6000 MT/s</text>
+                </g>
+                <g transform="translate(430, 40)">
+                  <rect width="110" height="150" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+                  <text x="55" y="50" font-size="13" font-weight="bold" fill="#a855f7" text-anchor="middle">Channel B</text>
+                  <text x="55" y="85" font-size="11" fill="#ffffff" text-anchor="middle">16GB DDR5</text>
+                  <text x="55" y="115" font-size="10" fill="#94a3b8" text-anchor="middle">6000 MT/s</text>
+                </g>
+                <text x="300" y="80" font-size="14" font-weight="bold" fill="#3b82f6" text-anchor="middle">Dual-Channel Bus: 96 GB/s</text>
+              </svg>
+            </div>
+
+            <div class="hw-card-body">
+              <ul class="hw-spec-list">
+                <li><strong>Memory Capacity:</strong> 8GB (Basic), 16GB (Standard CS), 32GB–64GB (Heavy AI/Dev).</li>
+                <li><strong>Generation &amp; Speed:</strong> DDR4 (3200MHz) vs DDR5 (6000+ MHz) delivering double bandwidth.</li>
+                <li><strong>CAS Latency (CL):</strong> Lower latency values reduce memory access response delays.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- SSD Deep Dive Card -->
+          <article class="hw-detail-card card-cyber">
+            <div class="hw-card-header">
+              <span class="hw-num">03</span>
+              <h3>Solid State Drive (SSD) Speed Comparison</h3>
+            </div>
+
+            <div class="hw-diagram-container">
+              <svg viewBox="0 0 600 240" width="100%" height="100%" class="diagram-svg" aria-label="SSD NVMe Speed Comparison Diagram">
+                <rect width="600" height="240" rx="10" fill="#0f172a"/>
+                <!-- Speed Bar 1: HDD -->
+                <text x="40" y="45" font-size="12" fill="#94a3b8">Legacy HDD (SATA 5400 RPM) — 150 MB/s</text>
+                <rect x="40" y="55" width="25" height="20" rx="4" fill="#64748b"/>
+
+                <!-- Speed Bar 2: SATA SSD -->
+                <text x="40" y="105" font-size="12" fill="#94a3b8">SATA III SSD — 550 MB/s</text>
+                <rect x="40" y="115" width="90" height="20" rx="4" fill="#3b82f6"/>
+
+                <!-- Speed Bar 3: NVMe Gen 4 -->
+                <text x="40" y="165" font-size="12" fill="#00f0ff">NVMe PCIe 4.0 M.2 SSD — 7,400 MB/s 🔥</text>
+                <rect x="40" y="175" width="500" height="22" rx="4" fill="url(#nvmeGlow)"/>
+
+                <defs>
+                  <linearGradient id="nvmeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00f0ff"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="hw-card-body">
+              <ul class="hw-spec-list">
+                <li><strong>Form Factor:</strong> 2.5-inch SATA vs Compact M.2 2280 NVMe blade.</li>
+                <li><strong>NAND Flash Technology:</strong> TLC (Triple Level Cell) vs QLC providing durability (TBW).</li>
+                <li><strong>PCIe Gen 4 vs Gen 5:</strong> Reaches speeds up to 14,000 MB/s for instantaneous dataset loading.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- GPU Deep Dive Card -->
+          <article class="hw-detail-card card-ai">
+            <div class="hw-card-header">
+              <span class="hw-num">04</span>
+              <h3>Graphics Processing Unit (GPU) Parallel Matrix Cores</h3>
+            </div>
+
+            <div class="hw-diagram-container">
+              <svg viewBox="0 0 600 240" width="100%" height="100%" class="diagram-svg" aria-label="GPU Parallel Core Diagram">
+                <rect width="600" height="240" rx="10" fill="#0f172a"/>
+                <g transform="translate(40, 30)">
+                  <rect width="520" height="180" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+                  <text x="260" y="35" font-size="14" font-weight="bold" fill="#a855f7" text-anchor="middle">GPU Parallel Array (16,384 CUDA / Tensor Cores)</text>
+                  <!-- Core Matrix Dots -->
+                  <g fill="#00f0ff">
+                    <circle cx="80" cy="70" r="6"/><circle cx="120" cy="70" r="6"/><circle cx="160" cy="70" r="6"/><circle cx="200" cy="70" r="6"/><circle cx="240" cy="70" r="6"/><circle cx="280" cy="70" r="6"/><circle cx="320" cy="70" r="6"/><circle cx="360" cy="70" r="6"/><circle cx="400" cy="70" r="6"/><circle cx="440" cy="70" r="6"/>
+                    <circle cx="80" cy="100" r="6"/><circle cx="120" cy="100" r="6"/><circle cx="160" cy="100" r="6"/><circle cx="200" cy="100" r="6"/><circle cx="240" cy="100" r="6"/><circle cx="280" cy="100" r="6"/><circle cx="320" cy="100" r="6"/><circle cx="360" cy="100" r="6"/><circle cx="400" cy="100" r="6"/><circle cx="440" cy="100" r="6"/>
+                    <circle cx="80" cy="130" r="6"/><circle cx="120" cy="130" r="6"/><circle cx="160" cy="130" r="6"/><circle cx="200" cy="130" r="6"/><circle cx="240" cy="130" r="6"/><circle cx="280" cy="130" r="6"/><circle cx="320" cy="130" r="6"/><circle cx="360" cy="130" r="6"/><circle cx="400" cy="130" r="6"/><circle cx="440" cy="130" r="6"/>
+                  </g>
+                  <text x="260" y="165" font-size="11" fill="#94a3b8" text-anchor="middle">24GB GDDR6X VRAM — 1,008 GB/s Memory Bandwidth</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hw-card-body">
+              <ul class="hw-spec-list">
+                <li><strong>VRAM Capacity:</strong> 8GB (General), 16GB–24GB (Deep Learning Neural Nets).</li>
+                <li><strong>Tensor Cores:</strong> Dedicated hardware blocks executing matrix multiplication for AI inference.</li>
+                <li><strong>Ray Tracing Cores:</strong> Real-time hardware optical ray tracing for photorealistic light physics.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE HARDWARE SPEC EVALUATOR & BENCHMARK SIMULATOR -->
+    <section id="benchmark-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag cyber">INTERACTIVE TOOL</span>
+          <h2 class="section-title">Hardware Spec Evaluator &amp; Recommendation Calculator</h2>
+          <p class="section-subtitle">
+            Select your intended computing workload to calculate optimal component specifications, performance scores, and hardware upgrade priorities.
+          </p>
+        </div>
+
+        <div class="spec-evaluator-card">
+          <div class="evaluator-grid">
+            
+            <!-- Left: Workload Selector Controls -->
+            <div class="evaluator-controls">
+              <h3 class="card-heading">1. Select Target Workload Profile</h3>
+              <p class="card-subtext">Choose your computing domain for tailored hardware recommendations:</p>
+
+              <div class="workload-btn-group">
+                <button class="workload-btn active" data-workload="cs-student">
+                  <span class="w-icon">💻</span>
+                  <div>
+                    <strong>CS 125 Student Profile</strong>
+                    <span>Coding, Web Dev, Java, Light VM</span>
+                  </div>
+                </button>
+
+                <button class="workload-btn" data-workload="ai-engineer">
+                  <span class="w-icon">🤖</span>
+                  <div>
+                    <strong>AI &amp; Deep Learning Engineer</strong>
+                    <span>PyTorch, LLM Fine-tuning, Tensor CUDA</span>
+                  </div>
+                </button>
+
+                <button class="workload-btn" data-workload="cyber-sec">
+                  <span class="w-icon">🛡️</span>
+                  <div>
+                    <strong>Cybersecurity Analyst</strong>
+                    <span>Multi-VM Labs, Packet Capture, Hashcat</span>
+                  </div>
+                </button>
+
+                <button class="workload-btn" data-workload="gaming-creator">
+                  <span class="w-icon">🎮</span>
+                  <div>
+                    <strong>4K Creator &amp; Gaming</strong>
+                    <span>3D Rendering, Unreal Engine, 4K Video</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Spec Results -->
+            <div class="evaluator-results">
+              <div class="results-header">
+                <span class="rec-badge" id="recBadge">RECOMMENDED BUILD SPECS</span>
+                <h3 id="recProfileTitle">CS 125 Computer Science Student Build</h3>
+              </div>
+
+              <div class="hardware-spec-display-grid">
+                <!-- Recommended CPU -->
+                <div class="spec-box">
+                  <span class="spec-label">CPU Recommendation</span>
+                  <strong id="recCpuText">8-Core / 16-Thread (Intel i7 / Ryzen 7)</strong>
+                  <span class="spec-sub">Clock: 4.5+ GHz Boost</span>
+                </div>
+
+                <!-- Recommended RAM -->
+                <div class="spec-box">
+                  <span class="spec-label">RAM Recommendation</span>
+                  <strong id="recRamText">16 GB DDR5 Memory</strong>
+                  <span class="spec-sub">Speed: 5600 MHz Dual-Channel</span>
+                </div>
+
+                <!-- Recommended SSD -->
+                <div class="spec-box">
+                  <span class="spec-label">SSD Storage</span>
+                  <strong id="recSsdText">1 TB NVMe M.2 PCIe 4.0 SSD</strong>
+                  <span class="spec-sub">Read Speed: 7,000 MB/s</span>
+                </div>
+
+                <!-- Recommended GPU -->
+                <div class="spec-box">
+                  <span class="spec-label">GPU Recommendation</span>
+                  <strong id="recGpuText">Dedicated 8GB VRAM (RTX 4060 / RX 7600)</strong>
+                  <span class="spec-sub">CUDA / Tensor Core Support</span>
+                </div>
+              </div>
+
+              <!-- Performance Rating Score Meter -->
+              <div class="score-meter-card">
+                <div class="meter-header">
+                  <span>Workload Performance Rating:</span>
+                  <strong id="scoreRatingText">92 / 100 (Optimal for CS 125)</strong>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" id="scoreBarFill" style="width: 92%;"></div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Blueprint Modal -->
+  <div id="blueprintModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon">📐</span>
+          <div>
+            <h3 class="modal-title" id="modalTitle">Maya Manzi Portfolio Architecture &amp; Sitemap</h3>
+            <p class="modal-sub">CS 125 Web Specification &amp; Page Hierarchy</p>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>This portfolio is built with modern HTML5, CSS Grid, custom properties, base64 assets, and interactive Web Speech synthesis.</p>
+        <div class="sitemap-tree">
+          <ul>
+            <li>
+              <strong><a href="index.html" data-close-modal="true">index.html (Home Portfolio)</a></strong>
+            </li>
+            <li>
+              <strong><a href="digital-citizen.html" data-close-modal="true">digital-citizen.html (Digital Citizenship)</a></strong>
+            </li>
+            <li>
+              <strong><a href="internet.html" data-close-modal="true">internet.html (Internet &amp; AI Lab)</a></strong>
+            </li>
+            <li>
+              <strong><a href="movie.html" data-close-modal="true">movie.html (AI Movie Agent Studio)</a></strong>
+            </li>
+            <li>
+              <strong><a href="hardware.html" data-close-modal="true">hardware.html (Hardware Evaluation)</a></strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modalCloseAction" class="btn btn-primary">Close Blueprint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">MM</div>
+          <div class="logo-text">
+            <span class="logo-name">Maya Manzi</span>
+            <span class="logo-sub">AI &amp; CS 125 Portfolio</span>
+          </div>
+        </a>
+        <p class="footer-desc">Creating human-centered AI systems, secure internet infrastructure, and digital citizenship solutions.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home Portfolio</a></li>
+          <li><a href="digital-citizen.html">Digital Citizenship</a></li>
+          <li><a href="internet.html">Internet &amp; AI Lab</a></li>
+          <li><a href="movie.html">AI Movie Studio</a></li>
+          <li><a href="hardware.html">Hardware Evaluation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Maya Manzi. Built for CS 125 portfolio project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
