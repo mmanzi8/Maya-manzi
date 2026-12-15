@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 10: Operating Systems | Maya Manzi CS 125</title>
+<meta name="description" content="Assignment 10 by Maya Manzi, CS 125: Operating Systems — Windows, macOS, Linux, comparisons, AI OS assistant, advisor, terminal, process and permission simulators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d17;--bg2:#121527;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#e8eaf6;--mu:#9aa0c3;--a1:#7c5cff;--a2:#00d4ff;--a3:#ff5ca8;--ok:#3ee6a0;--warn:#ffb648}
+body.light{--bg:#f4f5fb;--bg2:#fff;--card:rgba(0,0,0,.04);--bd:rgba(0,0,0,.1);--tx:#1a1d33;--mu:#5a6080}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(124,92,255,.18),transparent 40%),radial-gradient(circle at 85% 70%,rgba(0,212,255,.14),transparent 40%)}
+nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.8rem 1.5rem;background:rgba(11,13,23,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+body.light nav{background:rgba(255,255,255,.75)}
+nav .brand{font-weight:800;margin-right:auto;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;color:transparent}
+nav a,button{font:inherit;color:var(--tx);text-decoration:none}
+nav a{padding:.3rem .7rem;border-radius:8px;font-size:.9rem;transition:.2s}
+nav a:hover{background:var(--card);color:var(--a2)}
+.btn{cursor:pointer;border:1px solid var(--bd);background:var(--card);padding:.5rem 1rem;border-radius:10px;transition:.2s}
+.btn:hover,.btn.active{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;transform:translateY(-1px)}
+main{max-width:1150px;margin:auto;padding:2rem 1.2rem}
+header.hero{text-align:center;padding:4rem 1rem 2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mu)}
+section{margin:3.5rem 0;scroll-margin-top:80px}
+h2{font-size:1.9rem;margin-bottom:1rem}h2 span{color:var(--a2)}
+h3{margin:.6rem 0 .4rem;color:var(--a2)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.2rem;transition:.3s}
+.card:hover{transform:translateY(-3px);border-color:var(--a1);box-shadow:0 10px 30px rgba(124,92,255,.2)}
+ul{padding-left:1.2rem}li{margin:.2rem 0}
+.pros li::marker{content:"✔ ";color:var(--ok)}.cons li::marker{content:"✖ ";color:var(--a3)}
+.mod{border-left:4px solid var(--a1);padding-left:1rem}
+.flash{animation:fl 1.4s}@keyframes fl{0%{box-shadow:0 0 0 0 var(--a2)}50%{box-shadow:0 0 0 12px rgba(0,212,255,.25)}}
+svg text{font-family:Outfit;fill:#fff;font-size:15px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{padding:.7rem;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--a2)}tr.hl td{background:rgba(124,92,255,.15)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+canvas{width:100%;max-width:100%;background:var(--card);border-radius:14px;margin-top:1rem}
+.term{background:#05060c;color:#3ee6a0;font-family:"JetBrains Mono",monospace;border-radius:14px;padding:1rem;height:330px;overflow:auto;font-size:.88rem;border:1px solid var(--bd)}
+.term input{background:none;border:none;color:#e8eaf6;font:inherit;outline:none;width:70%}
+.term .p{color:#7c5cff}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:.5rem;padding:.5rem}
+.msg{padding:.6rem .9rem;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
+.msg.b{background:var(--bg2);border:1px solid var(--bd)}
+input,select{font:inherit;padding:.5rem;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}.row input{flex:1}
+label{display:block;margin:.5rem 0 .2rem;color:var(--mu);font-size:.9rem}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--a3));transition:width .5s}
+.proc{display:grid;grid-template-columns:1.2fr 2fr 2fr auto;gap:.6rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--bd);font-size:.9rem}
+.perm{display:grid;grid-template-columns:auto repeat(3,1fr);gap:.5rem;align-items:center;text-align:center}
+.big{font-family:"JetBrains Mono";font-size:1.6rem;color:var(--a2)}
+footer{text-align:center;color:var(--mu);padding:2rem}
+</style>
+</head>
+<body>
+<nav>
+<span class="brand">OS · Maya Manzi</span>
+<a href="index.html" id="nav-home">← Home</a>
+<a href="#fundamentals">Fundamentals</a><a href="#windows">Windows</a><a href="#macos">macOS</a><a href="#linux">Linux</a><a href="#compare">Compare</a><a href="#assistant">AI Assistant</a><a href="#advisor">Advisor</a><a href="#sims">Simulations</a>
+<button class="btn" id="themeBtn">☀︎/☾</button>
+</nav>
+<header class="hero">
+<h1>Assignment 10: Operating Systems</h1>
+<p>Maya Manzi · CS 125 · Windows, macOS, Linux, and interactive OS simulations</p>
+</header>
+<main>
+
+<section id="fundamentals">
+<h2>OS Functions & <span>Architecture</span></h2>
+<p>An operating system is the software layer that manages hardware and provides services to applications. It schedules the CPU, allocates memory, organizes storage, controls devices, and enforces security.</p>
+<div class="card" style="margin-top:1rem">
+<svg viewBox="0 0 600 330" width="100%" role="img" aria-label="Layered OS architecture diagram">
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+<rect x="20" y="10" width="560" height="52" rx="12" fill="#ff5ca8"/><text x="300" y="42" text-anchor="middle">Applications (browser, IDE, games)</text>
+<rect x="60" y="74" width="480" height="52" rx="12" fill="#b05cff"/><text x="300" y="106" text-anchor="middle">Shell / GUI (bash, zsh, Explorer, Finder)</text>
+<rect x="100" y="138" width="400" height="52" rx="12" fill="#7c5cff"/><text x="300" y="170" text-anchor="middle">System Calls (open, read, fork, exec)</text>
+<rect x="140" y="202" width="320" height="52" rx="12" fill="url(#g1)"/><text x="300" y="234" text-anchor="middle">Kernel (scheduler, memory, drivers)</text>
+<rect x="180" y="266" width="240" height="52" rx="12" fill="#0a8fb0"/><text x="300" y="298" text-anchor="middle">Hardware (CPU, RAM, disk)</text>
+</svg>
+</div>
+<div class="grid" style="margin-top:1rem">
+<div class="card"><h3>Processes</h3><p>A process is a running program with its own memory space, PID, and state (new, ready, running, waiting, terminated). The scheduler shares the CPU among processes using algorithms like round-robin.</p></div>
+<div class="card"><h3>Memory Management</h3><p>The OS gives each process virtual memory, mapped to physical RAM via paging. Unused pages can be swapped to disk, and protection prevents processes from reading each other’s memory.</p></div>
+<div class="card"><h3>File Systems</h3><p>File systems (NTFS, APFS, ext4) organize data into files and directories, track metadata, and use journaling to recover from crashes.</p></div>
+<div class="card"><h3>Permissions</h3><p>Access control decides who can read, write, or execute a file. Unix uses owner/group/other rwx bits; Windows uses ACLs.</p></div>
+<div class="card"><h3>Security</h3><p>User accounts, privilege separation (admin/root), sandboxing, encryption, secure boot, and updates protect the system from malware and unauthorized access.</p></div>
+</div>
+</section>
+
+<section id="windows" class="mod">
+<h2>Module 1: <span>Windows</span></h2>
+<div class="grid">
+<div class="card"><h3>Features</h3><ul><li>Start menu, taskbar, Snap layouts</li><li>DirectX gaming, Xbox integration</li><li>WSL for running Linux</li><li>Copilot AI integration</li></ul></div>
+<div class="card"><h3>Pros / Cons</h3><ul class="pros"><li>Largest software & game library</li><li>Runs on many hardware brands</li></ul><ul class="cons"><li>Biggest malware target</li><li>Forced updates, telemetry</li></ul></div>
+<div class="card"><h3>Apps</h3><p>Microsoft Office, Visual Studio, Adobe suite, Steam, AutoCAD.</p></div>
+<div class="card"><h3>File Management</h3><p>File Explorer, drive letters (C:\), NTFS with ACLs, OneDrive sync.</p></div>
+<div class="card"><h3>Security</h3><p>Windows Defender, SmartScreen, BitLocker, UAC prompts, TPM 2.0 + Secure Boot.</p></div>
+</div>
+</section>
+
+<section id="macos" class="mod">
+<h2>Module 2: <span>macOS</span></h2>
+<div class="grid">
+<div class="card"><h3>Features</h3><ul><li>Unix-based (Darwin/XNU kernel)</li><li>Continuity with iPhone/iPad</li><li>Spotlight, Mission Control</li><li>Optimized for Apple Silicon</li></ul></div>
+<div class="card"><h3>Pros / Cons</h3><ul class="pros"><li>Polished, consistent UI</li><li>Strong battery life & security</li></ul><ul class="cons"><li>Expensive hardware only</li><li>Limited gaming, little customization</li></ul></div>
+<div class="card"><h3>Apps</h3><p>Final Cut Pro, Logic Pro, Xcode, Safari, Keynote.</p></div>
+<div class="card"><h3>File Management</h3><p>Finder, single root (/), APFS with snapshots, Time Machine backups, iCloud Drive.</p></div>
+<div class="card"><h3>Security</h3><p>Gatekeeper, app sandboxing, System Integrity Protection, FileVault, Secure Enclave.</p></div>
+</div>
+</section>
+
+<section id="linux" class="mod">
+<h2>Module 3: <span>Linux</span></h2>
+<div class="grid">
+<div class="card"><h3>Distributions</h3><p>Ubuntu (beginner friendly), Fedora (cutting edge), Debian (stable), Arch (DIY), Linux Mint (Windows-like), RHEL (enterprise).</p></div>
+<div class="card"><h3>Open Source</h3><p>The kernel is GPL-licensed: anyone can read, modify, and share the code. Thousands of contributors and companies maintain it.</p></div>
+<div class="card"><h3>Terminal Commands</h3><p><code>ls cd pwd mkdir touch cat grep sudo apt chmod</code> — try them in the simulator below!</p></div>
+<div class="card"><h3>Permissions</h3><p><code>-rwxr-xr--</code> = owner rwx, group r-x, others r--. Change with <code>chmod 754 file</code>; root/sudo for admin tasks.</p></div>
+<div class="card"><h3>Customization</h3><p>Choose desktop environments (GNOME, KDE, XFCE), window managers, themes, even compile your own kernel.</p></div>
+<div class="card"><h3>Servers</h3><p>Runs most web servers, the cloud (AWS, GCP), Android, and 100% of the top 500 supercomputers.</p></div>
+<div class="card"><h3>Pros / Cons</h3><ul class="pros"><li>Free, secure, lightweight</li><li>Best for developers & servers</li></ul><ul class="cons"><li>Learning curve</li><li>Fewer commercial apps/games</li></ul></div>
+<div class="card"><h3>Apps & Files & Security</h3><p>VS Code, GIMP, Blender, LibreOffice. Single root (/) with ext4/btrfs. Security via user privileges, SELinux/AppArmor, fast patches.</p></div>
+</div>
+</section>
+
+<section id="compare">
+<h2>Module 4: <span>Interactive Comparison</span></h2>
+<div class="filters" id="filters"></div>
+<table><thead><tr><th>Category</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead><tbody id="ctable"></tbody></table>
+<canvas id="chart" width="1000" height="320"></canvas>
+</section>
+
+<section id="assistant">
+<h2>Module 5: <span>AI OS Assistant</span></h2>
+<div class="card">
+<p style="color:var(--mu)">Local rule-based assistant (no API key). Try: “what is a kernel”, “show linux”, “compare security”, “open terminal”, “light theme”.</p>
+<div id="chat"></div>
+<div class="row"><input id="chatIn" placeholder="Ask about operating systems..."><button class="btn" id="chatBtn">Send</button></div>
+</div>
+</section>
+
+<section id="advisor">
+<h2>AI OS <span>Advisor</span></h2>
+<div class="grid">
+<form class="card" id="advForm">
+<label for="budget">Budget (USD)</label><input id="budget" type="number" value="800" min="0">
+<label for="usecase">Use case</label><select id="usecase"><option value="gaming">Gaming</option><option value="ai">AI development</option><option value="server">Web server</option><option value="student">CS student</option><option value="creative">Creative work</option></select>
+<label for="software">Software needs</label><select id="software"><option value="office">Microsoft Office / general</option><option value="adobe">Adobe / Final Cut</option><option value="dev">Open-source dev tools</option><option value="games">AAA games</option></select>
+<label for="exp">Experience</label><select id="exp"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select>
+<button class="btn" type="submit" style="margin-top:1rem">Get recommendation</button>
+</form>
+<div class="card" id="advOut"><p style="color:var(--mu)">Fill in the form to see a transparent score breakdown.</p></div>
+</div>
+</section>
+
+<section id="sims">
+<h2>Simulations</h2>
+<h3 id="terminalTitle">Linux Terminal Simulator</h3>
+<div class="term" id="term"></div>
+<div class="grid" style="margin-top:1.5rem">
+<div class="card" id="taskmgr"><h3>Task Manager</h3>
+<div class="row"><select id="procSel"><option>Chrome</option><option>VS Code</option><option>Spotify</option><option>Python</option><option>Steam</option><option>Docker</option></select><button class="btn" id="startProc">Start</button></div>
+<p style="margin-top:.6rem">CPU <span id="cpuT">0%</span></p><div class="bar"><i id="cpuB" style="width:0"></i></div>
+<p>Memory <span id="memT">0 MB</span></p><div class="bar"><i id="memB" style="width:0"></i></div>
+<div id="procList" style="margin-top:.6rem"></div></div>
+<div class="card"><h3>Permission (rwx) Calculator</h3>
+<div class="perm" id="perm"></div>
+<p style="margin-top:1rem">Octal: <span class="big" id="octal">755</span></p>
+<p>Symbolic: <span class="big" id="sym">rwxr-xr-x</span></p>
+<p style="font-family:JetBrains Mono" id="cmd">chmod 755 file</p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="index.html" style="color:var(--a2)">Back to portfolio</a></footer>
+
+<script>
+// Theme
+const body = document.body;
+function setTheme(t){ body.classList.toggle("light", t === "light"); }
+document.getElementById("themeBtn").onclick = () => setTheme(body.classList.contains("light") ? "dark" : "light");
+function flash(id){ const el = document.getElementById(id); el.scrollIntoView({behavior:"smooth"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+
+// Comparison
+const data = {
+  security:{Windows:6,macOS:8,Linux:9,notes:["Most targeted; Defender helps","Sandboxing, Gatekeeper, SIP","Privilege model, open audits"]},
+  usability:{Windows:8,macOS:9,Linux:6,notes:["Familiar to most users","Polished and consistent","Varies by distro; CLI helps"]},
+  cost:{Windows:6,macOS:4,Linux:10,notes:["~$139 license, cheap PCs","Free OS, pricey hardware","Free and runs on old hardware"]},
+  compatibility:{Windows:10,macOS:7,Linux:6,notes:["Widest apps and games","Pro creative apps","Dev tools, Proton for games"]},
+  customization:{Windows:6,macOS:4,Linux:10,notes:["Themes, registry tweaks","Limited by Apple","Change everything"]},
+  users:{Windows:9,macOS:6,Linux:4,notes:["~70% desktop share","~15% desktop share","~4% desktop, dominates servers"]}
+};
+const osList = ["Windows","macOS","Linux"];
+const colors = ["#00d4ff","#ff5ca8","#3ee6a0"];
+let current = "all";
+const filters = document.getElementById("filters");
+["all"].concat(Object.keys(data)).forEach(k => {
+  const b = document.createElement("button");
+  b.className = "btn" + (k === "all" ? " active" : ""); b.textContent = k[0].toUpperCase() + k.slice(1); b.id = "filter-" + k;
+  b.onclick = () => showCompare(k); filters.appendChild(b);
+});
+function showCompare(k){
+  current = k;
+  document.querySelectorAll("#filters .btn").forEach(b => b.classList.toggle("active", b.id === "filter-" + k));
+  const keys = k === "all" ? Object.keys(data) : [k];
+  document.getElementById("ctable").innerHTML = keys.map(c => `<tr class="${k===c?"hl":""}"><td><b>${c}</b></td>${osList.map((o,i)=>`<td>${data[c][o]}/10 <small style="color:var(--mu)">— ${data[c].notes[i]}</small></td>`).join("")}</tr>`).join("");
+  drawChart(keys);
+}
+function drawChart(keys){
+  const cv = document.getElementById("chart"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, pad = 40;
+  ctx.clearRect(0,0,W,H);
+  const light = body.classList.contains("light");
+  ctx.fillStyle = light ? "#333" : "#ccc"; ctx.font = "16px Outfit";
+  const gw = (W - pad*2) / keys.length, bw = Math.min(50, gw/4);
+  keys.forEach((c,gi) => {
+    osList.forEach((o,i) => {
+      const v = data[c][o], h = (H - 90) * v / 10;
+      const x = pad + gi*gw + gw/2 - bw*1.5 + i*bw, y = H - 40 - h;
+      ctx.fillStyle = colors[i]; ctx.fillRect(x, y, bw - 6, h);
+      ctx.fillStyle = light ? "#333" : "#eee"; ctx.fillText(v, x + bw/2 - 9, y - 6);
+    });
+    ctx.fillText(c, pad + gi*gw + gw/2 - c.length*4, H - 15);
+  });
+  osList.forEach((o,i) => { ctx.fillStyle = colors[i]; ctx.fillRect(W - 300 + i*100, 10, 14, 14); ctx.fillStyle = light ? "#333" : "#eee"; ctx.fillText(o, W - 280 + i*100, 23); });
+}
+showCompare("all");
+
+// Virtual FS + Terminal
+const fs = {type:"dir",children:{home:{type:"dir",children:{maya:{type:"dir",children:{
+  "readme.txt":{type:"file",content:"Welcome to Maya’s Linux simulator! Type help.",perm:"rw-r--r--"},
+  projects:{type:"dir",children:{"hello.py":{type:"file",content:"print(\"Hello, CS 125!\")",perm:"rwxr-xr-x"}}}}}}},
+  etc:{type:"dir",children:{"os-release":{type:"file",content:"NAME=\"MayaOS Linux\"",perm:"rw-r--r--"}}}}};
+let cwd = ["home","maya"];
+const term = document.getElementById("term");
+function resolve(path){
+  let parts = path.startsWith("/") ? [] : cwd.slice();
+  path.split("/").filter(Boolean).forEach(p => { if (p === "..") parts.pop(); else if (p === "~") parts = ["home","maya"]; else if (p !== ".") parts.push(p); });
+  let node = fs; for (const p of parts){ if (!node.children || !node.children[p]) return {parts, node:null}; node = node.children[p]; }
+  return {parts, node};
+}
+function parentOf(path){ const r = path.split("/"); const name = r.pop(); const dir = resolve(r.join("/") || (path.startsWith("/") ? "/" : ".")); return {dir:dir.node, name}; }
+function prompt(){ return `<span class="p">maya@cs125</span>:<span style="color:#00d4ff">/${cwd.join("/").replace("home/maya","~").replace(/^\/~/,"~")}</span>$ `; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function run(line){
+  const [cmd, ...args] = line.trim().split(/\s+/); const a = args.join(" ");
+  switch(cmd){
+    case undefined: case "": return "";
+    case "help": return "Commands: ls, cd, pwd, mkdir, touch, cat, echo, chmod, whoami, clear, help";
+    case "pwd": return "/" + cwd.join("/");
+    case "whoami": return "maya";
+    case "ls": { const r = resolve(args[0] || "."); if (!r.node) return "ls: no such directory"; if (r.node.type === "file") return args[0];
+      return Object.entries(r.node.children).map(([n,v]) => v.type === "dir" ? `<span style="color:#00d4ff">${n}/</span>` : (args.includes("-l") ? `-${v.perm} ${n}` : n)).join("  ") || "(empty)"; }
+    case "cd": { const r = resolve(args[0] || "~"); if (!r.node || r.node.type !== "dir") return "cd: no such directory: " + esc(args[0]); cwd = r.parts; return ""; }
+    case "mkdir": case "touch": { if (!args[0]) return cmd + ": missing operand"; const {dir,name} = parentOf(args[0]); if (!dir || dir.type !== "dir") return cmd + ": invalid path";
+      if (!dir.children[name]) dir.children[name] = cmd === "mkdir" ? {type:"dir",children:{}} : {type:"file",content:"",perm:"rw-r--r--"}; return ""; }
+    case "cat": { const r = resolve(args[0] || ""); if (!r.node || r.node.type !== "file") return "cat: " + esc(args[0] || "") + ": No such file"; return esc(r.node.content) || ""; }
+    case "echo": { const m = a.match(/^(.*?)\s*(>>?)\s*(\S+)$/); if (m){ const {dir,name} = parentOf(m[3]); if (!dir) return "echo: invalid path"; const txt = m[1].replace(/^"|"$/g,"");
+        const f = dir.children[name] || (dir.children[name] = {type:"file",content:"",perm:"rw-r--r--"}); f.content = m[2] === ">>" && f.content ? f.content + "\n" + txt : txt; return ""; }
+      return esc(a.replace(/^"|"$/g,"")); }
+    case "chmod": { if (!/^[0-7]{3}$/.test(args[0] || "")) return "chmod: usage chmod 755 file"; const r = resolve(args[1] || ""); if (!r.node) return "chmod: file not found";
+      r.node.perm = toSym(args[0]); return `mode of ${esc(args[1])} changed to ${args[0]} (${r.node.perm})`; }
+    case "clear": term.innerHTML = ""; return null;
+    default: return `${esc(cmd)}: command not found (try help)`;
+  }
+}
+function newLine(){
+  const d = document.createElement("div"); d.innerHTML = prompt() + `<input id="termIn" autocomplete="off" aria-label="terminal input">`; term.appendChild(d);
+  const inp = d.querySelector("input"); inp.focus({preventScroll:true});
+  inp.addEventListener("keydown", e => { if (e.key !== "Enter") return; const v = inp.value; inp.remove(); d.innerHTML += esc(v);
+    const out = run(v); if (out){ const o = document.createElement("div"); o.style.color = "#e8eaf6"; o.style.whiteSpace = "pre-wrap"; o.innerHTML = out; term.appendChild(o); }
+    newLine(); term.scrollTop = term.scrollHeight; });
+}
+term.innerHTML = "<div>MayaOS Linux 6.8 — type <b>help</b> to begin.</div>"; newLine();
+term.addEventListener("click", () => { const i = document.getElementById("termIn"); if (i) i.focus(); });
+
+// Task Manager
+const procDefs = {"Chrome":[18,900],"VS Code":[10,600],"Spotify":[4,250],"Python":[25,400],"Steam":[8,500],"Docker":[15,1200]};
+let procs = [], pid = 1000;
+document.getElementById("startProc").onclick = () => startProc(document.getElementById("procSel").value);
+function startProc(n){ const [c,m] = procDefs[n] || [5,200]; procs.push({pid:pid++,name:n,cpu:c,mem:m}); renderProcs(); }
+function killProc(p){ procs = procs.filter(x => x.pid !== p); renderProcs(); }
+function renderProcs(){
+  const cpu = Math.min(100, procs.reduce((s,p) => s + p.cpu, 0)), mem = procs.reduce((s,p) => s + p.mem, 0);
+  document.getElementById("cpuT").textContent = cpu.toFixed(0) + "%"; document.getElementById("cpuB").style.width = cpu + "%";
+  document.getElementById("memT").textContent = mem + " MB / 8192 MB"; document.getElementById("memB").style.width = Math.min(100, mem/81.92) + "%";
+  document.getElementById("procList").innerHTML = procs.map(p => `<div class="proc"><span>${p.name}<br><small>PID ${p.pid}</small></span><div class="bar"><i style="width:${p.cpu*2}%"></i></div><small>${p.cpu.toFixed(0)}% · ${p.mem}MB</small><button class="btn" onclick="killProc(${p.pid})">Kill</button></div>`).join("") || "<small>No processes running.</small>";
+}
+setInterval(() => { procs.forEach(p => { p.cpu = Math.max(1, p.cpu + (Math.random()*6 - 3)); }); if (procs.length) renderProcs(); }, 1500);
+renderProcs();
+
+// Permission calc
+const who = ["Owner","Group","Others"], bits = [["r",4],["w",2],["x",1]];
+const permEl = document.getElementById("perm");
+permEl.innerHTML = "<span></span>" + bits.map(b => `<b>${b[0]}</b>`).join("") + who.map((w,wi) => `<span>${w}</span>` + bits.map((b,bi) => `<input type="checkbox" data-w="${wi}" data-v="${b[1]}" ${(wi===0||bi!==1)?"checked":""}>`).join("")).join("");
+function toSym(o){ return o.split("").map(d => { d = +d; return (d&4?"r":"-") + (d&2?"w":"-") + (d&1?"x":"-"); }).join(""); }
+function calcPerm(){ const v = [0,0,0]; permEl.querySelectorAll("input:checked").forEach(c => v[+c.dataset.w] += +c.dataset.v); const o = v.join("");
+  document.getElementById("octal").textContent = o; document.getElementById("sym").textContent = toSym(o); document.getElementById("cmd").textContent = `chmod ${o} file`; }
+permEl.addEventListener("change", calcPerm); calcPerm();
+
+// Advisor
+document.getElementById("advForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const budget = +document.getElementById("budget").value, use = document.getElementById("usecase").value, sw = document.getElementById("software").value, exp = document.getElementById("exp").value;
+  const s = {Windows:[],macOS:[],Linux:[]};
+  const add = (o,p,why) => s[o].push([p,why]);
+  if (budget < 700){ add("Linux",3,"Free and runs well on budget hardware"); add("Windows",2,"Affordable PCs available"); add("macOS",-3,"Macs start around $999"); }
+  else if (budget < 1300){ add("Windows",2,"Good mid-range options"); add("macOS",1,"Entry MacBook Air fits"); add("Linux",2,"Free OS leaves budget for hardware"); }
+  else { add("macOS",3,"Premium MacBook Pro affordable"); add("Windows",2,"High-end gaming rigs"); add("Linux",1,"Strong workstation hardware"); }
+  const uc = {gaming:{Windows:[5,"Best game library + DirectX"],Linux:[1,"Proton/Steam Deck improving"],macOS:[-2,"Few AAA titles"]},
+    ai:{Linux:[5,"Native CUDA, Docker, servers"],Windows:[2,"WSL2 + NVIDIA GPUs"],macOS:[2,"Apple Silicon runs local models well"]},
+    server:{Linux:[6,"Industry standard for servers"],Windows:[1,"Windows Server for .NET/AD"],macOS:[-2,"Rarely used as a server"]},
+    student:{Linux:[3,"Learn terminal and open source"],macOS:[3,"Unix + polished apps"],Windows:[2,"WSL and broad compatibility"]},
+    creative:{macOS:[5,"Final Cut, Logic, color-accurate displays"],Windows:[3,"Adobe suite, powerful GPUs"],Linux:[0,"Blender/GIMP but no Adobe"]}}[use];
+  for (const o in uc) add(o, uc[o][0], uc[o][1]);
+  const swm = {office:{Windows:[3,"Full Microsoft Office"],macOS:[2,"Office available"],Linux:[0,"LibreOffice / web Office"]},
+    adobe:{macOS:[3,"Native Adobe & Final Cut"],Windows:[3,"Native Adobe"],Linux:[-3,"No Adobe support"]},
+    dev:{Linux:[3,"Package managers, native tools"],macOS:[2,"Homebrew + Unix shell"],Windows:[1,"Needs WSL for many tools"]},
+    games:{Windows:[4,"Anti-cheat and AAA support"],Linux:[0,"Some anti-cheat blocked"],macOS:[-2,"Limited ports"]}}[sw];
+  for (const o in swm) add(o, swm[o][0], swm[o][1]);
+  if (exp === "beginner"){ add("macOS",2,"Very easy to use"); add("Windows",2,"Familiar interface"); add("Linux",-2,"Learning curve"); }
+  else if (exp === "expert"){ add("Linux",3,"Full control and customization"); }
+  else add("Linux",1,"Ready to explore the terminal");
+  const totals = osList.map(o => [o, s[o].reduce((t,x) => t + x[0], 0)]).sort((a,b) => b[1] - a[1]);
+  const best = totals[0][0];
+  const trade = {Windows:"Trade-off: more malware exposure and forced updates.",macOS:"Trade-off: higher cost and limited gaming/customization.",Linux:"Trade-off: learning curve and fewer commercial apps."};
+  document.getElementById("advOut").innerHTML = `<h3>Recommended: ${best} (${totals[0][1]} pts)</h3>` +
+    totals.map(([o,t]) => `<p><b>${o}: ${t} pts</b></p><ul>${s[o].map(x => `<li>${x[0]>0?"+":""}${x[0]} — ${x[1]}</li>`).join("")}</ul>`).join("") +
+    `<p style="margin-top:.6rem">${trade[best]}</p><p>Alternatives: ${totals.slice(1).map(t => t[0]).join(", ")}${use==="ai"||use==="student"?" — or dual-boot / WSL for the best of both.":"."}</p>`;
+  flash("advOut");
+});
+
+// Chatbot
+const chat = document.getElementById("chat");
+function say(t, who){ const d = document.createElement("div"); d.className = "msg " + who; d.textContent = t; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }
+const kb = [
+  [/kernel/, "The kernel is the core of the OS. It runs in privileged mode and manages the CPU scheduler, memory, devices, and system calls."],
+  [/system call|syscall/, "System calls (open, read, write, fork, exec) are how programs ask the kernel for services."],
+  [/process|thread/, "A process is a running program with its own memory; threads are lighter units of execution that share a process’s memory."],
+  [/memory|ram|virtual|paging/, "The OS uses virtual memory and paging so each process thinks it has its own address space; extra pages can be swapped to disk."],
+  [/file system|filesystem|ntfs|apfs|ext4/, "Windows uses NTFS, macOS uses APFS, Linux commonly uses ext4 or btrfs."],
+  [/permission|chmod|rwx/, "Unix permissions use r=4, w=2, x=1 for owner, group, others. chmod 755 = rwxr-xr-x. Try the calculator below!"],
+  [/distro|distribution|ubuntu/, "Popular Linux distros: Ubuntu, Fedora, Debian, Arch, Mint. Ubuntu or Mint are great for beginners."],
+  [/best.*gaming|gaming/, "For gaming, Windows wins thanks to DirectX and anti-cheat support."],
+  [/secure|security|virus|malware/, "Linux and macOS are generally more secure by design; Windows is targeted most but Defender is solid."],
+  [/shell|bash|zsh/, "A shell is a command interpreter. Linux defaults to bash, macOS to zsh, Windows has PowerShell."],
+  [/hello|hi|hey/, "Hi! I’m the AI OS Assistant. Ask me about kernels, processes, or say “show linux”."]
+];
+const actions = [
+  [/dark/, () => { setTheme("dark"); return "Switched to dark theme 🌙"; }],
+  [/light/, () => { setTheme("light"); return "Switched to light theme ☀️"; }],
+  [/terminal/, () => { flash("term"); setTimeout(() => { const i = document.getElementById("termIn"); if (i) i.focus(); }, 600); return "Opening the Linux terminal simulator. Type help!"; }],
+  [/task|process manager/, () => { flash("taskmgr"); return "Here is the task manager simulator."; }],
+  [/advisor|recommend/, () => { flash("advisor"); return "Opening the OS Advisor — fill in the form for a recommendation."; }],
+  [/compare/, t => { const k = Object.keys(data).find(k => t.includes(k)) || "all"; showCompare(k); flash("compare"); return `Showing comparison: ${k}.`; }],
+  [/(show|open|go to).*(windows|mac|linux|fundamental)/, t => { const id = t.includes("windows") ? "windows" : t.includes("mac") ? "macos" : t.includes("linux") ? "linux" : "fundamentals"; flash(id); return `Jumping to ${id}.`; }]
+];
+function reply(raw){
+  const t = raw.toLowerCase();
+  if (/^(what|how|why|explain)/.test(t)){ for (const [r,a] of kb) if (r.test(t)) return a; }
+  for (const [r,f] of actions) if (r.test(t)) return f(t);
+  for (const [r,a] of kb) if (r.test(t)) return a;
+  return "I can explain kernels, processes, memory, file systems, permissions, and security — or control the page: “show macos”, “compare cost”, “open terminal”, “dark theme”.";
+}
+function sendChat(){ const i = document.getElementById("chatIn"); const v = i.value.trim(); if (!v) return; say(v,"u"); i.value = ""; setTimeout(() => say(reply(v),"b"), 300); }
+document.getElementById("chatBtn").onclick = sendChat;
+document.getElementById("chatIn").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+say("Hi! I’m your local AI OS Assistant. Ask me an OS question or tell me to “show linux”.", "b");
+</script>
+</body>
+</html>

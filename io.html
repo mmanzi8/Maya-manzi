@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 7: Input and Output Devices | Maya Manzi</title>
+<meta name="description" content="Assignment 7 for CS 125 by Maya Manzi: input and output devices with illustrations, how they work, a sorting game and an IPO diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b1a;--card:#0e1730;--card2:#13204a;--line:#22335f;--text:#e8eeff;--muted:#9fb0d8;--blue:#3b82f6;--cyan:#38bdf8;--ok:#22c55e;--bad:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#13306b 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.65}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(6,11,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a{color:var(--text);text-decoration:none;font-weight:600;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--cyan)}
+.brand{font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:1100px;margin:auto;padding:40px 5vw 80px}
+header.hero{text-align:center;padding:50px 0 30px}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:10px}
+h2{font-size:1.8rem;margin:50px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 12px 30px rgba(59,130,246,.25)}
+.card p{color:var(--muted);font-size:.93rem;margin-top:6px}
+.card b{color:var(--text)}
+.card svg{width:100%;height:120px;margin-bottom:10px;background:rgba(59,130,246,.07);border-radius:12px}
+.tag{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.in{background:rgba(56,189,248,.15);color:var(--cyan)}.out{background:rgba(168,85,247,.18);color:#c4a5ff}
+.ipo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ipo .box{flex:1;min-width:200px;text-align:center}
+.arrow{font-size:2rem;color:var(--cyan)}
+.game{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.chip{font:600 .95rem Inter,sans-serif;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;transition:.2s}
+.chip:hover,.chip.sel{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+.chip.done{opacity:.4;pointer-events:none}
+.btn{font:600 1rem Inter,sans-serif;padding:12px 22px;margin:6px;border-radius:12px;border:1px solid var(--blue);background:transparent;color:var(--text);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--blue)}
+#gFeedback{min-height:28px;font-weight:600;margin-top:8px}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
+@media(max-width:600px){nav{flex-direction:column;gap:6px}nav a{margin:0 8px}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<nav><p class="brand">Maya Manzi · CS 125</p><div><a href="index.html" id="navHome">← Home</a><a href="#input">Input</a><a href="#output">Output</a><a href="#game">Game</a><a href="#ipo">IPO</a></div></nav>
+<main>
+<header class="hero">
+<h1>Assignment 7: Input and Output Devices</h1>
+<p class="sub">How information gets into and out of a computer. By Maya Manzi, CS 125.</p>
+</header>
+
+<section id="input">
+<h2>⌨️ Input Devices</h2>
+<p class="sub">Input devices send data and commands from the user into the computer.</p><br>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Keyboard"><rect x="20" y="35" width="160" height="55" rx="8" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/><g fill="#93c5fd"><rect x="30" y="44" width="14" height="10" rx="2"/><rect x="48" y="44" width="14" height="10" rx="2"/><rect x="66" y="44" width="14" height="10" rx="2"/><rect x="84" y="44" width="14" height="10" rx="2"/><rect x="102" y="44" width="14" height="10" rx="2"/><rect x="120" y="44" width="14" height="10" rx="2"/><rect x="138" y="44" width="14" height="10" rx="2"/><rect x="156" y="44" width="14" height="10" rx="2"/><rect x="34" y="58" width="14" height="10" rx="2"/><rect x="52" y="58" width="14" height="10" rx="2"/><rect x="70" y="58" width="14" height="10" rx="2"/><rect x="88" y="58" width="14" height="10" rx="2"/><rect x="106" y="58" width="14" height="10" rx="2"/><rect x="124" y="58" width="14" height="10" rx="2"/><rect x="142" y="58" width="24" height="10" rx="2"/><rect x="60" y="72" width="80" height="10" rx="2"/></g></svg>
+<span class="tag in">Input</span><h3>Keyboard</h3><p>Types letters, numbers and commands.</p><p><b>How it works:</b> each key press closes a circuit; a controller sends a scan code to the computer.</p><p><b>Examples:</b> mechanical, membrane, laptop keyboards.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Mouse"><path d="M100 10 Q100 2 110 2" stroke="#38bdf8" stroke-width="2" fill="none"/><rect x="72" y="15" width="56" height="95" rx="28" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/><line x1="100" y1="15" x2="100" y2="50" stroke="#38bdf8" stroke-width="2"/><line x1="72" y1="50" x2="128" y2="50" stroke="#38bdf8" stroke-width="2"/><rect x="96" y="24" width="8" height="14" rx="4" fill="#93c5fd"/></svg>
+<span class="tag in">Input</span><h3>Mouse</h3><p>Moves the pointer, clicks and scrolls.</p><p><b>How it works:</b> an LED/laser sensor photographs the surface thousands of times per second to detect movement.</p><p><b>Examples:</b> optical, wireless, trackpad.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Scanner"><rect x="25" y="50" width="150" height="45" rx="6" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/><path d="M25 50 L45 22 L175 22 L175 50" fill="#13204a" stroke="#38bdf8" stroke-width="2"/><rect x="35" y="62" width="130" height="5" fill="#38bdf8" opacity=".9"/><circle cx="160" cy="84" r="4" fill="#22c55e"/></svg>
+<span class="tag in">Input</span><h3>Scanner</h3><p>Converts paper documents and photos into digital images.</p><p><b>How it works:</b> a light bar moves under the glass and sensors measure reflected light.</p><p><b>Examples:</b> flatbed, document feeder, barcode scanner.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Microphone"><rect x="85" y="12" width="30" height="55" rx="15" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/><path d="M72 50 Q72 82 100 82 Q128 82 128 50" fill="none" stroke="#38bdf8" stroke-width="2"/><line x1="100" y1="82" x2="100" y2="102" stroke="#38bdf8" stroke-width="2"/><line x1="82" y1="104" x2="118" y2="104" stroke="#38bdf8" stroke-width="3"/><path d="M145 35 Q155 45 145 55 M155 28 Q170 45 155 62" stroke="#93c5fd" fill="none" stroke-width="2"/></svg>
+<span class="tag in">Input</span><h3>Microphone</h3><p>Captures sound and voice.</p><p><b>How it works:</b> sound waves vibrate a diaphragm, creating an electrical signal that is digitized.</p><p><b>Examples:</b> USB mic, headset mic, built-in laptop mic.</p></div>
+</div>
+</section>
+
+<section id="output">
+<h2>🖥️ Output Devices</h2>
+<p class="sub">Output devices present processed data from the computer to the user.</p><br>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Monitor"><rect x="30" y="10" width="140" height="80" rx="6" fill="#1e3a8a" stroke="#c4a5ff" stroke-width="2"/><rect x="38" y="18" width="124" height="64" rx="3" fill="#0b1530"/><path d="M45 70 L75 45 L95 60 L120 35 L155 70" stroke="#38bdf8" stroke-width="3" fill="none"/><rect x="92" y="90" width="16" height="14" fill="#c4a5ff"/><rect x="70" y="104" width="60" height="5" rx="2" fill="#c4a5ff"/></svg>
+<span class="tag out">Output</span><h3>Monitor</h3><p>Displays text, images and video.</p><p><b>How it works:</b> the graphics card sends signals that light millions of pixels (LCD/LED/OLED).</p><p><b>Examples:</b> LED monitor, 4K display, laptop screen.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Printer"><rect x="60" y="10" width="80" height="30" fill="#e8eeff"/><rect x="30" y="38" width="140" height="50" rx="8" fill="#1e3a8a" stroke="#c4a5ff" stroke-width="2"/><rect x="60" y="78" width="80" height="35" fill="#e8eeff"/><line x1="70" y1="90" x2="130" y2="90" stroke="#94a3b8" stroke-width="2"/><line x1="70" y1="100" x2="115" y2="100" stroke="#94a3b8" stroke-width="2"/><circle cx="150" cy="52" r="4" fill="#22c55e"/></svg>
+<span class="tag out">Output</span><h3>Printer</h3><p>Produces physical paper copies.</p><p><b>How it works:</b> inkjets spray tiny ink droplets; laser printers fuse toner onto paper with heat.</p><p><b>Examples:</b> inkjet, laser, 3D printer.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Speakers"><g fill="#1e3a8a" stroke="#c4a5ff" stroke-width="2"><rect x="30" y="15" width="50" height="90" rx="8"/><rect x="120" y="15" width="50" height="90" rx="8"/></g><g fill="#0b1530" stroke="#38bdf8" stroke-width="2"><circle cx="55" cy="38" r="9"/><circle cx="55" cy="75" r="16"/><circle cx="145" cy="38" r="9"/><circle cx="145" cy="75" r="16"/></g><path d="M92 50 Q100 60 92 70 M100 44 Q112 60 100 76" stroke="#93c5fd" fill="none" stroke-width="2"/></svg>
+<span class="tag out">Output</span><h3>Speakers</h3><p>Play audio such as music, alerts and voices.</p><p><b>How it works:</b> electrical signals move a magnet and cone, vibrating air to create sound.</p><p><b>Examples:</b> desktop speakers, headphones, soundbars.</p></div>
+<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="Projector"><path d="M58 60 L190 15 L190 110 Z" fill="#38bdf8" opacity=".18"/><rect x="10" y="45" width="60" height="35" rx="6" fill="#1e3a8a" stroke="#c4a5ff" stroke-width="2"/><circle cx="58" cy="62" r="10" fill="#0b1530" stroke="#38bdf8" stroke-width="2"/><circle cx="58" cy="62" r="4" fill="#93c5fd"/><rect x="18" y="80" width="8" height="8" fill="#c4a5ff"/><rect x="52" y="80" width="8" height="8" fill="#c4a5ff"/></svg>
+<span class="tag out">Output</span><h3>Projector</h3><p>Shows the screen as a large image on a wall.</p><p><b>How it works:</b> a bright lamp/laser shines through an LCD or DLP chip and lens to enlarge the image.</p><p><b>Examples:</b> classroom, home theater, portable projectors.</p></div>
+</div>
+</section>
+
+<section id="game">
+<h2>🎮 Sort the Devices</h2>
+<div class="card game">
+<p class="sub">Click a device, then choose Input or Output.</p>
+<div class="chips" id="chips"></div>
+<button class="btn" id="btnIn">⬅️ Input</button><button class="btn" id="btnOut">Output ➡️</button>
+<div id="gFeedback">Select a device to begin.</div>
+<p class="sub" id="gScore">Score: 0 / 0</p>
+<button class="btn" id="btnReset">🔄 Play Again</button>
+</div>
+</section>
+
+<section id="ipo">
+<h2>🔁 The IPO Model</h2>
+<div class="ipo">
+<div class="card box"><span class="tag in">Input</span><h3>⌨️ Input</h3><p>Data enters via keyboard, mouse, scanner, microphone.</p></div>
+<div class="arrow">➜</div>
+<div class="card box"><span class="tag in">Process</span><h3>🧠 Process</h3><p>The CPU and memory process the data using software instructions.</p></div>
+<div class="arrow">➜</div>
+<div class="card box"><span class="tag out">Output</span><h3>🖥️ Output</h3><p>Results appear on monitor, printer, speakers, projector.</p></div>
+</div>
+<p class="sub" style="text-align:center">Example: typing a document (input) → Word formats it (process) → it prints (output).</p>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="index.html" style="color:var(--cyan)">Back to Home</a></footer>
+<script>
+(function () {
+  var devices = [
+    ["Keyboard", "input"], ["Monitor", "output"], ["Mouse", "input"], ["Printer", "output"],
+    ["Scanner", "input"], ["Speakers", "output"], ["Microphone", "input"], ["Projector", "output"],
+    ["Webcam", "input"], ["Headphones", "output"]
+  ];
+  var chipsEl = document.getElementById("chips");
+  var fb = document.getElementById("gFeedback");
+  var sc = document.getElementById("gScore");
+  var selected = null, score = 0, total = 0;
+  function build() {
+    chipsEl.innerHTML = ""; selected = null; score = 0; total = 0;
+    sc.textContent = "Score: 0 / 0"; fb.style.color = ""; fb.textContent = "Select a device to begin.";
+    devices.forEach(function (d) {
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = d[0]; b.dataset.type = d[1];
+      b.addEventListener("click", function () {
+        if (selected) { selected.classList.remove("sel"); }
+        selected = b; b.classList.add("sel");
+        fb.style.color = ""; fb.textContent = `Is "${d[0]}" Input or Output?`;
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+  function choose(type) {
+    if (!selected) { fb.textContent = "Pick a device first!"; return; }
+    total++;
+    var name = selected.textContent;
+    if (selected.dataset.type === type) { score++; fb.style.color = "#22c55e"; fb.textContent = `✅ Correct! ${name} is an ${type} device.`; }
+    else { fb.style.color = "#f43f5e"; fb.textContent = `❌ Oops! ${name} is an ${selected.dataset.type} device.`; }
+    selected.classList.remove("sel"); selected.classList.add("done"); selected = null;
+    sc.textContent = `Score: ${score} / ${total}`;
+    if (total === devices.length) { fb.textContent += ` 🎉 Finished with ${score}/${total}!`; }
+  }
+  document.getElementById("btnIn").addEventListener("click", function () { choose("input"); });
+  document.getElementById("btnOut").addEventListener("click", function () { choose("output"); });
+  document.getElementById("btnReset").addEventListener("click", build);
+  build();
+})();
+</script>
+</body>
+</html>

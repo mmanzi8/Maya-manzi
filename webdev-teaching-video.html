@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Web Development with Maya: HTML, CSS &amp; JavaScript | Maya Manzi CS 125</title>
+<meta name="description" content="A self-playing narrated web development teaching video by Maya Manzi for CS 125 (Assignment 14): HTML, CSS and JavaScript fundamentals, a calculator build, common errors, practice questions, and a programming.html walkthrough, with Google Flow production notes.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d1a;--panel:#121732;--line:#262d55;--txt:#e6e9ff;--mut:#9aa3d6;--a:#f97316;--b:#22d3ee;--c:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,sans-serif;background:radial-gradient(circle at 20% 0%,#3a1a10,transparent 50%),radial-gradient(circle at 90% 30%,#0b3a4a,transparent 45%),var(--bg);color:var(--txt);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);position:sticky;top:0;background:#0a0d1acc;z-index:5}
+header a{color:var(--mut);text-decoration:none;margin-left:18px;font-weight:600}header a:hover{color:var(--b)}
+.logo{font-weight:800;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+main{max-width:1200px;margin:auto;padding:30px 5vw}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:.2em 0;background:linear-gradient(90deg,#fff,var(--b));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut)}
+.player{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:20px}
+.stage{background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008,0 0 40px #f9731633;position:relative}
+canvas{width:100%;display:block;aspect-ratio:16/9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--panel)}
+button{background:#1b2150;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .9rem Outfit;cursor:pointer;transition:.2s}
+button:hover{background:var(--a);transform:translateY(-1px)}button.on{background:linear-gradient(90deg,var(--a),var(--b))}
+#rec.recording{background:#e11d48;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.prog{flex:1 1 100%;height:8px;background:#222a5a;border-radius:6px;cursor:pointer;overflow:hidden}.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+#timer{font-family:"JetBrains Mono";color:var(--mut);margin-left:auto}
+.chapters{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:640px;overflow:auto}
+.chapters h3{margin:6px 8px}.ch{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--mut)}
+.ch:hover{background:#1b2150}.ch.act{background:linear-gradient(90deg,#f9731655,transparent);color:#fff;border-left:3px solid var(--b)}
+section.notes{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+section.notes h2{color:var(--b)}pre,code{font-family:"JetBrains Mono";font-size:.85rem}
+.prompt{background:#0d1130;border-left:3px solid var(--a);padding:10px 14px;border-radius:8px;margin:8px 0}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mut);padding:30px}
+@media(max-width:900px){.player{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span class="logo">Maya Manzi · CS 125</span><nav><a href="index.html">Home</a><a href="programming.html">Programming Course</a><a href="#notes">Production Notes</a></nav></header>
+<main>
+<h1>Learn Web Development with Maya: HTML, CSS &amp; JavaScript</h1>
+<p class="sub">By Maya Manzi · CS 125 (Assignment 14) · Narrated canvas video with subtitles and music · <span id="totalLen"></span></p>
+<div class="player">
+ <div class="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div class="bar">
+   <div class="prog" id="prog"><div id="progFill"></div></div>
+   <button id="play">▶ Play</button><button id="prev">⏮ Prev</button><button id="next">Next ⏭</button>
+   <button id="subs" class="on">CC</button><button id="mute">🔊 Voice</button><button id="music" class="on">♪ Music</button>
+   <button id="fs">⛶ Fullscreen</button><button id="rec">⏺ Record to .webm</button>
+   <span id="timer">0:00 / 0:00</span>
+  </div>
+ </div>
+ <aside class="chapters"><h3>Chapters</h3><div id="chList"></div></aside>
+</div>
+
+<section class="notes" id="notes">
+<h2>Google Flow Production Notes</h2>
+<p>This video was designed to be rebuilt in <a href="https://labs.google/flow" style="color:var(--c)">Google Flow (labs.google/flow)</a>. The in-browser version above is the reference cut; each segment below lists the Flow prompt used to generate the matching visual clip.</p>
+<h3>How to rebuild it in Google Flow</h3>
+<ol>
+<li>Open labs.google/flow and create a new project named “Learn Web Development with Maya”.</li>
+<li>Set a consistent style: “dark navy studio, warm orange and cyan accents, clean code-editor and browser overlays, 16:9”. Save it as a style reference.</li>
+<li>For each segment, paste the Flow prompt below into Text-to-Video, generate 8-second clips, and extend them in Scenebuilder until they match the listed duration.</li>
+<li>Add the narration as voiceover (record yourself or use generated audio), then add subtitles from the transcript.</li>
+<li>Arrange clips in chapter order, add soft lo-fi music at about -20 dB, and export at 1080p.</li>
+<li>Alternatively, press “Record to .webm” above to export this canvas version directly (music + visuals; voice is captured only if your browser routes speech to tab audio).</li>
+</ol>
+<h3>Segment prompts &amp; narration</h3>
+<div id="promptList"></div>
+<details><summary>Full transcript</summary><div id="transcript"></div></details>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="programming.html" style="color:var(--b)">Practice on programming.html</a> · <a href="index.html" style="color:var(--b)">Back to portfolio</a></footer>
+
+<script>
+const S = [];
+function add(ch, title, dur, type, data, say, flow) { S.push({ ch, title, dur, type, data, say, flow }); }
+
+// Part 1
+const P1 = "Part 1: Intro to Web Dev";
+add("Intro", "Learn Web Development with Maya", 14, "title", { sub: "HTML, CSS & JavaScript · Maya Manzi · CS 125 · Assignment 14" },
+ "Hi, I am Maya Manzi, and welcome to Learn Web Development with Maya. In this video for CS 125, we will learn HTML, CSS, and JavaScript, and build a real working calculator together.",
+ "Cinematic title card: HTML, CSS and JS logos assembling from orange and cyan particles on dark navy, text 'Learn Web Development with Maya'.");
+add(P1, "What is web development?", 15, "bullets", ["Building websites and web apps", "Front end: what users see in the browser", "Back end: servers and databases", "Today: front end with HTML, CSS, JS"],
+ "What is web development? It is the craft of building websites and web apps. The front end is everything users see in the browser. The back end runs on servers and databases. Today we focus on the front end, using HTML, CSS, and JavaScript.",
+ "Split-screen animation: a glowing browser window on the left, server racks on the right, connected by data streams.");
+add(P1, "HTML, CSS & JS: the house analogy", 18, "house", {},
+ "Think of a website like a house. HTML is the structure, the walls, doors, and rooms. CSS is the style, the paint, furniture, and decoration. JavaScript is the behavior, the electricity that makes lights turn on and doors open when you press a button.",
+ "A house building itself in three stages: wooden frame labeled HTML, then paint and furniture labeled CSS, then lights switching on labeled JavaScript.");
+add(P1, "Your environment", 16, "bullets", ["Code editor: VS Code (free)", "Browser: Chrome, Firefox, or Safari", "DevTools: right-click → Inspect", "Or practice live on programming.html"],
+ "You only need three tools. A code editor like VS Code, a web browser like Chrome or Firefox, and the browser developer tools, opened by right clicking and choosing inspect. You can also practice live on my programming dot html page.",
+ "VS Code window sliding in, a browser opening beside it, then a DevTools panel unfolding with Elements and Console tabs.");
+
+// Part 2
+const P2 = "Part 2: Fundamentals";
+add(P2, "HTML Page Structure", 18, "code", { file: "index.html", r: "page", code: `<!DOCTYPE html>\n<html>\n  <head>\n    <title>My Page</title>\n  </head>\n  <body>\n    <h1>Hello, Web!</h1>\n  </body>\n</html>`, out: "# Hello, Web!" },
+ "Every HTML page has the same skeleton. The doctype tells the browser this is modern HTML. The html element wraps everything. The head holds information like the title, and the body holds what you actually see, like this heading.",
+ "Nested boxes animating open like Russian dolls labeled html, head, body, beside typed code.");
+add(P2, "Headings, Paragraphs, Images, Links & Forms", 20, "code", { file: "index.html", r: "page", code: `<h1>Maya's Blog</h1>\n<p>I love coding.</p>\n<img src="cat.png" alt="My cat">\n<a href="programming.html">Learn more</a>\n<form>\n  <input placeholder="Your email">\n  <button>Subscribe</button>\n</form>`, out: "# Maya's Blog\nI love coding.\n[img]\n[link]Learn more\n[input]Your email\n[btn]Subscribe" },
+ "HTML tags describe content. h1 is the biggest heading. p is a paragraph. img shows an image, and alt text describes it for screen readers. a creates a link with href. A form collects input with input fields and a button.",
+ "Elements dropping into a browser page one by one: heading, paragraph, cat photo, underlined link, email form.");
+add(P2, "CSS Selectors", 18, "code", { file: "style.css", r: "card", code: `/* element */\nh1 { color: orange; }\n/* class */\n.card { background: navy;\n        padding: 20px; }\n/* id */\n#title { font-size: 40px; }`, out: "" },
+ "CSS selects elements and styles them. An element selector like h1 styles every heading. A class selector starts with a dot and can be reused. An id selector starts with a hash and targets one unique element.",
+ "Paint brushes labeled h1, .card and #title sweeping color across plain HTML elements.");
+add(P2, "The Box Model", 18, "box", {},
+ "Every element is a box. In the center is the content. Padding is space inside the border. The border wraps the padding. And margin is space outside the border that pushes other elements away.",
+ "Exploded 3D diagram of nested layers: content, padding, border, margin, each labeled and glowing in turn.");
+add(P2, "Flexbox", 17, "code", { file: "style.css", r: "flex", code: `.row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}`, out: "" },
+ "Flexbox lays items out in a row or column. Display flex turns it on. Justify content spaces items along the row, and align items centers them vertically. Gap adds space between them.",
+ "Three colorful boxes sliding into a row and spreading apart evenly, arrows showing the main axis.");
+add(P2, "CSS Grid", 17, "code", { file: "style.css", r: "grid", code: `.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}`, out: "" },
+ "CSS grid creates rows and columns at the same time. Repeat three, one f r makes three equal columns. Items flow into the grid automatically, perfect for galleries and dashboards.",
+ "Photo tiles snapping into a 3-column grid with faint grid lines glowing.");
+add(P2, "Responsive Design & Media Queries", 18, "code", { file: "style.css", r: "media", code: `.gallery {\n  grid-template-columns: repeat(3, 1fr);\n}\n@media (max-width: 600px) {\n  .gallery {\n    grid-template-columns: 1fr;\n  }\n}`, out: "" },
+ "Responsive design makes pages look good on every screen. A media query applies styles only when a condition is true. When the screen is narrower than six hundred pixels, our three column gallery becomes one column for phones.",
+ "A browser window shrinking into a phone shape while the layout reflows from three columns into one.");
+add(P2, "JS Variables & Types", 17, "code", { file: "script.js", r: "console", code: `let name = "Maya";     // string\nconst age = 20;       // number\nlet isStudent = true; // boolean\nlet hobbies = null;   // null\nconsole.log(typeof age);\nconsole.log(name + " is " + age);`, out: "number\nMaya is 20" },
+ "JavaScript adds behavior. Let creates a variable that can change, and const creates one that cannot. Common types are strings, numbers, booleans, and null. Typeof tells you a value's type.",
+ "Labeled jars filling with values: a string, a number, a true switch, an empty jar for null.");
+add(P2, "If / Else", 16, "code", { file: "script.js", r: "console", code: `let score = 85;\nif (score >= 90) {\n  console.log("Grade: A");\n} else if (score >= 80) {\n  console.log("Grade: B");\n} else {\n  console.log("Keep practicing!");\n}`, out: "Grade: B" },
+ "If statements make decisions. The condition goes in parentheses and the code goes in curly braces. Score is eighty five, so the second branch runs and we log Grade B.",
+ "Branching road with a glowing ball choosing the B path, code highlighted line by line.");
+add(P2, "Loops", 16, "code", { file: "script.js", r: "console", code: `for (let i = 1; i <= 3; i++) {\n  console.log("Step " + i);\n}\nlet n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}`, out: "Step 1\nStep 2\nStep 3\n3\n2\n1" },
+ "Loops repeat code. A for loop has a start, a condition, and an update. A while loop runs as long as its condition stays true. Here we count steps up, then count down.",
+ "Staircase lighting up step by step, then a rocket countdown three two one.");
+add(P2, "Functions", 16, "code", { file: "script.js", r: "console", code: `function add(a, b) {\n  return a + b;\n}\nconst square = (x) => x * x;\nconsole.log(add(2, 3));\nconsole.log(square(4));`, out: "5\n16" },
+ "Functions are reusable blocks of code. Declare one with the function keyword, or use a shorter arrow function. Return sends a value back. Add two and three gives five, and square of four gives sixteen.",
+ "A machine with input funnels for numbers and an output chute dropping the results.");
+add(P2, "Arrays & Objects", 17, "code", { file: "script.js", r: "console", code: `let colors = ["red", "green"];\ncolors.push("blue");\nconsole.log(colors[0], colors.length);\nlet student = { name: "Maya", course: "CS 125" };\nconsole.log(student.name);`, out: "red 3\nMaya" },
+ "Arrays hold ordered lists, starting at index zero. Push adds to the end. Objects store key value pairs, and you read them with dot notation, like student dot name.",
+ "Train cars labeled 0, 1, 2 for an array; a labeled filing cabinet for an object.");
+add(P2, "DOM & Events", 19, "code", { file: "script.js", r: "dom", code: `const btn = document.getElementById("btn");\nconst out = document.getElementById("count");\nlet clicks = 0;\nbtn.addEventListener("click", () => {\n  clicks++;\n  out.textContent = clicks;\n});`, out: "" },
+ "The DOM is the browser's live model of your page. Get element by id grabs an element. Add event listener runs a function whenever something happens, like a click. Each click increases the counter and updates the text on screen.",
+ "A tree diagram of the page with a button node glowing; a cursor clicking and a counter ticking up.");
+
+// Part 3
+const P3 = "Part 3: Interactive Demos";
+add(P3, "Build a Calculator 1: HTML", 17, "code", { file: "calc.html", r: "calc", st: 1, code: `<div class="calc">\n  <input id="a" type="number">\n  <input id="b" type="number">\n  <button id="plus">+</button>\n  <p id="result">Result: </p>\n</div>`, out: "" },
+ "Let us build a calculator, step by step. First the HTML: two number inputs, a plus button, and a paragraph to show the result. Each gets an id so JavaScript can find it.",
+ "Unstyled form elements popping onto a blank white page one at a time.");
+add(P3, "Build a Calculator 2: CSS", 16, "code", { file: "calc.css", r: "calc", st: 2, code: `.calc {\n  display: flex; gap: 10px;\n  padding: 20px;\n  background: #121732;\n  border-radius: 12px;\n}\nbutton { background: orange; }`, out: "" },
+ "Next, CSS. We use flexbox to line everything up, add padding and a dark background, round the corners, and make the button orange. Same HTML, much nicer look.",
+ "The plain form transforming into a sleek dark rounded card with an orange button.");
+add(P3, "Build a Calculator 3: JavaScript", 19, "code", { file: "calc.js", r: "calc", st: 3, code: `document.getElementById("plus")\n  .addEventListener("click", () => {\n    const a = Number(document.getElementById("a").value);\n    const b = Number(document.getElementById("b").value);\n    document.getElementById("result")\n      .textContent = "Result: " + (a + b);\n  });`, out: "" },
+ "Finally, JavaScript. When the plus button is clicked, we read both inputs, convert them to numbers with Number, add them, and show the result. Without Number, seven plus five would become the string seventy five. Now it shows twelve.",
+ "Cursor typing 7 and 5, clicking plus, and 'Result: 12' appearing with a sparkle.");
+add(P3, "Error: Missing Closing Tag", 15, "error", { bad: `<p>Hello\n<p>World`, err: "Validator: Unclosed element 'p'. Layout breaks.", fix: `<p>Hello</p>\n<p>World</p>`, tip: "Tip: use the W3C validator or editor auto-close." },
+ "Now, common errors. A missing closing tag can break your layout. Every opening tag like p needs a matching closing tag with a slash.",
+ "A paragraph spilling out of its box until a closing tag snaps into place.");
+add(P3, "Error: CSS Typo", 15, "error", { bad: `h1 {\n  colr: orange;\n}`, err: "DevTools: Invalid property name 'colr' (struck through)", fix: `h1 {\n  color: orange;\n}`, tip: "Tip: DevTools strikes through invalid CSS." },
+ "CSS fails silently. If you misspell a property, like c o l r, nothing happens. DevTools shows it struck through. Fix the spelling and the color appears.",
+ "Letters of 'colr' shuffling into 'color' while a heading turns orange.");
+add(P3, "Error: Undefined Variable", 15, "error", { bad: `console.log(totl);`, err: "ReferenceError: totl is not defined", fix: `let total = 10;\nconsole.log(total);`, tip: "Tip: check spelling and declare before use." },
+ "A ReferenceError means you used a variable that does not exist, often a typo. Declare it with let or const and spell it correctly.",
+ "Magnifying glass scanning a misspelled variable name in a red console line.");
+add(P3, "Error: Missing Brace", 15, "error", { bad: `function hi() {\n  console.log("hi")\n`, err: "SyntaxError: Unexpected end of input", fix: `function hi() {\n  console.log("hi");\n}`, tip: "Tip: every { needs a matching }; end statements with ;" },
+ "A SyntaxError like unexpected end of input usually means a missing closing curly brace. Add the brace, and end statements with semicolons to be safe.",
+ "A curly brace flying in to close a glowing code block.");
+add(P3, "Error: getElementById is null", 16, "error", { bad: `// script runs before HTML loads\ndocument.getElementById("btn")\n  .addEventListener("click", go);`, err: "TypeError: Cannot read properties of null (reading 'addEventListener')", fix: `// put script at end of body, or:\n<script defer src="script.js">`, tip: "Tip: check the id spelling and use defer." },
+ "This one is very common. Get element by id returns null when the id is misspelled or the script runs before the HTML exists. Check the id, and load your script with defer or at the end of the body.",
+ "A script arriving early to an empty page, then waiting politely with a 'defer' badge until the button appears.");
+add(P3, "Practice Question 1", 16, "quiz", { q: `let x = "5" + 3;\nconsole.log(x);`, a: "53" },
+ "Practice time. Pause and predict the output. A string plus a number joins them as text. The answer is fifty three, the string five three.",
+ "Countdown ring around a question card, answer card flipping to reveal 53.");
+add(P3, "Practice Question 2", 16, "quiz", { q: `.box { width: 100px;\n  padding: 10px;\n  border: 5px solid; }\n/* total width? */`, a: "130px" },
+ "Question two. With the default box model, total width is width plus padding on both sides plus border on both sides. One hundred plus twenty plus ten is one hundred thirty pixels.",
+ "Box model layers expanding with measurement arrows adding up to 130px.");
+add(P3, "Practice Question 3", 16, "quiz", { q: `let a = [1, 2, 3];\na.push(4);\nconsole.log(a.length);`, a: "4" },
+ "Final question. The array starts with three items, and push adds one more. The length is four.",
+ "Train of three cars, a fourth car coupling on, counter reading 4.");
+
+// Part 4
+const P4 = "Part 4: Website Demo";
+add(P4, "Navigating programming.html", 15, "site", { focus: "nav", label: "Navigation: Lessons · Editor · Exercises · Flowchart · Quiz · Chatbot · Videos" },
+ "Now let us tour my website, programming dot html. The navigation bar takes you to lessons, the live code editor, exercises, a flowchart tool, quizzes, the chatbot, and videos.",
+ "Mock screen recording, cursor gliding across a neon navigation bar, each tab highlighting.");
+add(P4, "Lessons", 14, "site", { focus: "lessons", label: "Lessons: HTML, CSS and JavaScript step by step" },
+ "The lessons section covers every topic from today, HTML, CSS, and JavaScript, with examples you can copy and try.",
+ "Lesson cards sliding up in a grid, cursor clicking 'Flexbox'.");
+add(P4, "Live Code Editor", 15, "site", { focus: "editor", label: "Live editor: type HTML/CSS/JS and see it render instantly" },
+ "The live code editor lets you type HTML, CSS, and JavaScript and see the result render instantly. No setup needed.",
+ "Code editor panel with a Run button pulsing and a live preview pane updating.");
+add(P4, "Exercises & Flowchart", 15, "site", { focus: "flow", label: "Exercises + flowchart: plan logic before you code" },
+ "Exercises give you practice problems, and the flowchart tool helps you plan your logic visually before you write code.",
+ "A flowchart drawing itself: Start, decision diamond, two branches, End.");
+add(P4, "Quiz", 14, "site", { focus: "quiz", label: "Quiz: instant feedback and a running score" },
+ "The quiz checks your understanding with instant feedback and a score that fills up as you go.",
+ "Multiple-choice quiz with a green check animation and a score meter filling.");
+add(P4, "AI Chatbot & Videos", 15, "site", { focus: "chat", label: "AI chatbot answers questions · Video center hosts lessons" },
+ "Stuck? Ask the AI chatbot to explain an error. And the video section collects teaching videos like this one so you can rewatch anytime.",
+ "Chat bubbles appearing in a sidebar assistant; video thumbnails below.");
+add(P4, "Practice Independently", 15, "bullets", ["Build something small every day", "Inspect sites you like with DevTools", "Read console errors carefully", "Projects: to-do list, quiz, portfolio"],
+ "To practice on your own, build something small every day, inspect websites you like with DevTools, read console errors carefully, and try projects like a to do list, a quiz, or your own portfolio.",
+ "Calendar with daily check marks and small project icons popping up.");
+add("Outro", "Thanks for watching!", 14, "title", { sub: "Keep building · programming.html · Maya Manzi, CS 125" },
+ "Thank you for watching Learn Web Development with Maya. Visit programming dot html to keep practicing. Happy coding!",
+ "Outro card with HTML, CSS and JS logos, sparkles, and 'Keep building!' fading to dark.");
+
+const TOTAL = S.reduce((a, s) => a + s.dur, 0);
+const starts = []; { let t = 0; S.forEach(s => { starts.push(t); t += s.dur; }); }
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const W = 1280, H = 720;
+let t = 0, playing = false, last = 0, cur = -1, subsOn = true, voiceOn = true, musicOn = true;
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+document.getElementById("totalLen").textContent = "Runtime " + fmt(TOTAL);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const chList = document.getElementById("chList");
+S.forEach((s, i) => {
+ const d = document.createElement("div"); d.className = "ch"; d.id = "ch" + i;
+ d.textContent = fmt(starts[i]) + "  " + s.title; d.title = s.ch;
+ d.onclick = () => seek(starts[i]); chList.appendChild(d);
+ const p = document.createElement("div");
+ p.innerHTML = `<h4>${i + 1}. ${s.ch} — ${esc(s.title)} (${s.dur}s)</h4><div class="prompt"><b>Flow prompt:</b> ${esc(s.flow)}</div><p><b>Narration:</b> ${esc(s.say)}</p>`;
+ document.getElementById("promptList").appendChild(p);
+ const tp = document.createElement("p"); tp.innerHTML = `<b>[${fmt(starts[i])}]</b> ${esc(s.say)}`;
+ document.getElementById("transcript").appendChild(tp);
+});
+
+// audio
+let ac, master, musicGain, dest;
+function initAudio() {
+ if (ac) return;
+ ac = new (window.AudioContext || window.webkitAudioContext)();
+ master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+ dest = ac.createMediaStreamDestination(); master.connect(dest);
+ musicGain = ac.createGain(); musicGain.gain.value = 0.05; musicGain.connect(master);
+ const chords = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]];
+ let ci = 0;
+ function chord() {
+  if (playing && musicOn) {
+   chords[ci % 4].forEach(f => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1);
+    g.gain.linearRampToValueAtTime(0, ac.currentTime + 3.9);
+    o.connect(g); g.connect(musicGain); o.start(); o.stop(ac.currentTime + 4);
+   });
+   ci++;
+  }
+  setTimeout(chord, 4000);
+ }
+ chord();
+}
+function speak(text) {
+ if (!("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
+ if (!voiceOn || !playing) return;
+ const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; u.pitch = 1.05;
+ const v = speechSynthesis.getVoices().find(v => /en/i.test(v.lang) && /female|samantha|google us/i.test(v.name));
+ if (v) u.voice = v;
+ speechSynthesis.speak(u);
+}
+
+function sceneAt(time) { for (let i = S.length - 1; i >= 0; i--) if (time >= starts[i]) return i; return 0; }
+function seek(time) {
+ t = Math.max(0, Math.min(TOTAL - 0.01, time)); cur = -1;
+ if (!playing) togglePlay(); update();
+}
+function togglePlay() {
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ playing = !playing;
+ document.getElementById("play").textContent = playing ? "⏸ Pause" : "▶ Play";
+ if (playing) { last = performance.now(); cur = -1; } else speechSynthesis.cancel();
+}
+
+// drawing helpers
+function rr(x, y, w, h, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function bg(time) {
+ const g = ctx.createLinearGradient(0, 0, W, H);
+ g.addColorStop(0, "#0b0f2a"); g.addColorStop(1, "#0a1f2e"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+ for (let i = 0; i < 24; i++) {
+  const x = (i * 173 + time * 12 * (1 + i % 3)) % (W + 100) - 50, y = (i * 97) % H;
+  ctx.fillStyle = i % 2 ? "rgba(249,115,22,0.07)" : "rgba(34,211,238,0.07)";
+  ctx.beginPath(); ctx.arc(x, y, 30 + (i % 5) * 14, 0, 7); ctx.fill();
+ }
+}
+function header(s) {
+ ctx.fillStyle = "#22d3ee"; ctx.font = "600 22px Outfit"; ctx.fillText(s.ch.toUpperCase(), 60, 60);
+ ctx.fillStyle = "#fff"; ctx.font = "800 42px Outfit"; ctx.fillText(s.title, 60, 112);
+ const g = ctx.createLinearGradient(60, 0, 360, 0); g.addColorStop(0, "#f97316"); g.addColorStop(1, "#22d3ee");
+ ctx.fillStyle = g; ctx.fillRect(60, 130, 300, 4);
+}
+function panel(x, y, w, h, title, col) {
+ ctx.fillStyle = "rgba(13,17,48,0.92)"; ctx.strokeStyle = col || "#262d55"; ctx.lineWidth = 2;
+ ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+ ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 20 + i * 18, y + 18, 6, 0, 7); ctx.fill(); });
+ ctx.fillStyle = "#9aa3d6"; ctx.font = "16px JetBrains Mono"; ctx.fillText(title, x + 80, y + 24);
+}
+const KW = /^(function|return|if|else|for|while|let|const|var|true|false|null|document|console|display|html|head|body|title|div|input|button|form|img|a|p|h1|script)$/;
+function codeLines(code, x, y, chars, size) {
+ size = size || 20; ctx.font = size + "px JetBrains Mono"; let n = 0;
+ code.split("\n").forEach((line, li) => {
+  const vis = line.slice(0, Math.max(0, chars - n)); n += line.length + 1;
+  let cx = x;
+  const cm = vis.indexOf("//") >= 0 ? vis.indexOf("//") : vis.indexOf("/*");
+  const main = cm >= 0 ? vis.slice(0, cm) : vis, rest = cm >= 0 ? vis.slice(cm) : "";
+  main.split(/(\s+|[()[\]{},;:.=+\-*/<>!"])/).forEach(tok => {
+   if (!tok) return;
+   ctx.fillStyle = KW.test(tok) ? "#c792ea" : /^[<>/]$/.test(tok) ? "#ff7b72" : /^[#.]?[a-z-]+$/i.test(tok) && main.indexOf("{") > 0 && /^[#.]/.test(tok) ? "#ffcb6b" : /^\d/.test(tok) ? "#f78c6c" : /^["']/.test(tok) ? "#a5e844" : "#e6e9ff";
+   ctx.fillText(tok, cx, y + li * size * 1.45); cx += ctx.measureText(tok).width;
+  });
+  if (rest) { ctx.fillStyle = "#6b7399"; ctx.fillText(rest, cx, y + li * size * 1.45); }
+ });
+ return n;
+}
+function textLines(txt, x, y, col, size) {
+ ctx.fillStyle = col; ctx.font = (size || 22) + "px JetBrains Mono";
+ txt.split("\n").forEach((l, i) => ctx.fillText(l, x, y + i * (size || 22) * 1.45));
+}
+
+// rendered result inside browser preview (x,y = top-left of content area)
+function render(d, x, y, w, h, lt) {
+ if (d.r === "console") { textLines(d.out.slice(0, Math.max(0, Math.floor(lt * 40))), x + 10, y + 30, "#a5e844", 20); return; }
+ ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h);
+ const a = Math.min(1, lt / 0.6); ctx.globalAlpha = a;
+ if (d.r === "page") {
+  let yy = y + 50;
+  d.out.split("\n").forEach(l => {
+   if (l.startsWith("# ")) { ctx.fillStyle = "#111"; ctx.font = "800 32px Outfit"; ctx.fillText(l.slice(2), x + 20, yy); yy += 50; }
+   else if (l === "[img]") { rr(x + 20, yy - 20, 120, 80, 8, "#fdba74"); ctx.font = "40px Outfit"; ctx.fillText("🐱", x + 55, yy + 35); yy += 95; }
+   else if (l.startsWith("[link]")) { ctx.fillStyle = "#2563eb"; ctx.font = "20px Outfit"; ctx.fillText(l.slice(6), x + 20, yy); ctx.fillRect(x + 20, yy + 4, ctx.measureText(l.slice(6)).width, 2); yy += 40; }
+   else if (l.startsWith("[input]")) { ctx.strokeStyle = "#999"; ctx.lineWidth = 1; ctx.strokeRect(x + 20, yy - 22, 200, 34); ctx.fillStyle = "#999"; ctx.font = "18px Outfit"; ctx.fillText(l.slice(7), x + 30, yy); }
+   else if (l.startsWith("[btn]")) { rr(x + 230, yy - 22, 120, 34, 6, "#f97316"); ctx.fillStyle = "#fff"; ctx.font = "600 18px Outfit"; ctx.fillText(l.slice(5), x + 245, yy); yy += 40; }
+   else { ctx.fillStyle = "#333"; ctx.font = "20px Outfit"; ctx.fillText(l, x + 20, yy); yy += 40; }
+  });
+ } else if (d.r === "card") {
+  ctx.fillStyle = "#f97316"; ctx.font = "800 30px Outfit"; ctx.fillText("Heading (h1)", x + 20, y + 50);
+  rr(x + 20, y + 80, w - 40, 110, 12, "#1e3a8a"); ctx.fillStyle = "#fff"; ctx.font = "20px Outfit"; ctx.fillText(".card with padding", x + 40, y + 140);
+  ctx.fillStyle = "#111"; ctx.font = "800 40px Outfit"; ctx.fillText("#title", x + 20, y + 260);
+ } else if (d.r === "flex") {
+  const sp = Math.min(1, lt / 5), bw = 80;
+  ["#f97316", "#22d3ee", "#a78bfa"].forEach((c, i) => {
+   const tx = x + 20 + i * (w - 40 - bw) / 2, sx = x + 20 + i * (bw + 16);
+   rr(sx + (tx - sx) * sp, y + h / 2 - 40, bw, 80, 10, c);
+  });
+  ctx.fillStyle = "#666"; ctx.font = "16px Outfit"; ctx.fillText("← justify-content: space-between →", x + 30, y + h - 30);
+ } else if (d.r === "grid") {
+  const n = Math.min(6, Math.floor(lt * 1.2)), cw = (w - 64) / 3;
+  for (let i = 0; i < n; i++) rr(x + 20 + (i % 3) * (cw + 12), y + 30 + Math.floor(i / 3) * 130, cw, 118, 10, ["#fdba74", "#67e8f9", "#c4b5fd"][i % 3]);
+ } else if (d.r === "media") {
+  const narrow = Math.floor(lt / 4) % 2 === 1, pw = narrow ? 150 : w - 40, px = x + (w - pw) / 2;
+  ctx.strokeStyle = "#999"; ctx.lineWidth = 2; ctx.strokeRect(px, y + 15, pw, h - 30);
+  const cols = narrow ? 1 : 3, cw = (pw - 20 - (cols - 1) * 8) / cols;
+  for (let i = 0; i < 3; i++) rr(px + 10 + (i % cols) * (cw + 8), y + 25 + Math.floor(i / cols) * 90, cw, 80, 8, ["#fdba74", "#67e8f9", "#c4b5fd"][i]);
+  ctx.fillStyle = "#111"; ctx.font = "600 16px Outfit"; ctx.fillText(narrow ? "≤ 600px: 1 column" : "Desktop: 3 columns", x + 10, y + h - 2 - 0);
+ } else if (d.r === "dom") {
+  const clicks = Math.max(0, Math.floor((lt - 4) / 1.6));
+  const press = lt > 4 && (lt - 4) % 1.6 < 0.2;
+  rr(x + 40, y + 80, 200, 60, 10, press ? "#c2410c" : "#f97316"); ctx.fillStyle = "#fff"; ctx.font = "800 24px Outfit"; ctx.fillText("Click me", x + 85, y + 120);
+  ctx.fillStyle = "#111"; ctx.font = "800 64px Outfit"; ctx.fillText(String(clicks), x + 280, y + 135);
+  ctx.font = "30px Outfit"; ctx.fillText("👆", x + 150, y + 175 + (press ? -6 : 0));
+ } else if (d.r === "calc") {
+  const st = d.st, styled = st >= 2;
+  if (styled) rr(x + 15, y + 40, w - 30, 170, 14, "#121732");
+  const fy = y + 90, typed = st === 3 && lt > 4;
+  [["7", typed], ["5", typed && lt > 5]].forEach((v, i) => {
+   ctx.fillStyle = "#fff"; ctx.fillRect(x + 30 + i * 120, fy - 25, 105, 40);
+   ctx.strokeStyle = styled ? "#22d3ee" : "#999"; ctx.lineWidth = 1; ctx.strokeRect(x + 30 + i * 120, fy - 25, 105, 40);
+   if (v[1]) { ctx.fillStyle = "#111"; ctx.font = "22px Outfit"; ctx.fillText(v[0], x + 42 + i * 120, fy + 3); }
+  });
+  rr(x + 275, fy - 25, 60, 40, 8, styled ? "#f97316" : "#ddd"); ctx.fillStyle = styled ? "#fff" : "#111"; ctx.font = "800 24px Outfit"; ctx.fillText("+", x + 297, fy + 4);
+  ctx.fillStyle = styled ? "#fff" : "#111"; ctx.font = "600 24px Outfit";
+  ctx.fillText("Result: " + (st === 3 && lt > 7 ? "12 ✨" : ""), x + 30, fy + 80);
+ }
+ ctx.globalAlpha = 1;
+}
+
+function draw(s, lt) {
+ bg(t);
+ ctx.globalAlpha = Math.min(1, lt / 0.8);
+ if (s.type === "title") {
+  ctx.textAlign = "center";
+  [["HTML", "#e34f26"], ["CSS", "#264de4"], ["JS", "#f7df1e"]].forEach((b, i) => {
+   ctx.save(); ctx.translate(W / 2 - 170 + i * 170, 250 + Math.sin(lt * 2 + i) * 10); ctx.rotate(Math.sin(lt + i) * 0.06);
+   rr(-65, -65, 130, 130, 22, b[1]); ctx.fillStyle = i === 2 ? "#111" : "#fff"; ctx.font = "800 40px Outfit"; ctx.fillText(b[0], 0, 14); ctx.restore();
+  });
+  const g = ctx.createLinearGradient(240, 0, 1040, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#22d3ee");
+  ctx.fillStyle = g; ctx.font = "800 58px Outfit"; ctx.fillText(s.title, W / 2, 420);
+  ctx.fillStyle = "#9aa3d6"; ctx.font = "26px Outfit"; ctx.fillText(s.data.sub, W / 2, 472);
+  ctx.textAlign = "left";
+ } else if (s.type === "bullets") {
+  header(s);
+  s.data.forEach((b, i) => {
+   const a = Math.max(0, Math.min(1, (lt - 1 - i * 2.2) / 0.6)); if (!a) return;
+   ctx.globalAlpha = a; const x = 100 + (1 - a) * 60, y = 220 + i * 95;
+   rr(x - 30, y - 45, 1000, 70, 14, "rgba(249,115,22,0.16)");
+   ctx.fillStyle = "#22d3ee"; ctx.font = "800 30px Outfit"; ctx.fillText("0" + (i + 1), x - 10, y);
+   ctx.fillStyle = "#fff"; ctx.font = "600 32px Outfit"; ctx.fillText(b, x + 50, y);
+  });
+ } else if (s.type === "house") {
+  header(s);
+  const cx = 360, by = 560, st = lt < 5 ? 1 : lt < 10 ? 2 : 3;
+  ctx.strokeStyle = "#fdba74"; ctx.lineWidth = 6;
+  if (st >= 2) { rr(cx - 180, by - 220, 360, 220, 4, "#f472b6"); ctx.fillStyle = "#7c2d12"; ctx.beginPath(); ctx.moveTo(cx - 210, by - 220); ctx.lineTo(cx, by - 360); ctx.lineTo(cx + 210, by - 220); ctx.fill(); }
+  ctx.strokeRect(cx - 180, by - 220, 360, 220);
+  ctx.beginPath(); ctx.moveTo(cx - 210, by - 220); ctx.lineTo(cx, by - 360); ctx.lineTo(cx + 210, by - 220); ctx.stroke();
+  ctx.strokeRect(cx - 40, by - 110, 80, 110);
+  [cx - 140, cx + 70].forEach(wx => { if (st === 3 && Math.floor(lt * 2) % 4) rr(wx, by - 180, 70, 60, 4, "#fde047"); ctx.strokeRect(wx, by - 180, 70, 60); });
+  [["HTML", "Structure: walls, rooms, doors", "#e34f26"], ["CSS", "Style: paint, furniture, decor", "#264de4"], ["JavaScript", "Behavior: lights, switches, doorbell", "#f7df1e"]].forEach((r, i) => {
+   ctx.globalAlpha = i < st ? 1 : 0.2;
+   rr(700, 200 + i * 130, 520, 105, 14, "rgba(13,17,48,0.9)"); rr(700, 200 + i * 130, 10, 105, 4, r[2]);
+   ctx.fillStyle = r[2]; ctx.font = "800 32px Outfit"; ctx.fillText(r[0], 730, 245 + i * 130);
+   ctx.fillStyle = "#fff"; ctx.font = "22px Outfit"; ctx.fillText(r[1], 730, 282 + i * 130);
+  });
+ } else if (s.type === "box") {
+  header(s);
+  const layers = [["margin", "#f97316", 0], ["border", "#facc15", 50], ["padding", "#22c55e", 80], ["content", "#22d3ee", 130]];
+  const hl = Math.floor(lt / 3.5) % 4;
+  layers.forEach((L, i) => {
+   const x = 160 + L[2], y = 170 + L[2] * 0.7, w = 700 - 2 * L[2], h = 440 - 1.4 * L[2];
+   ctx.globalAlpha = i === 3 - hl || lt > 14 ? 1 : 0.45;
+   rr(x, y, w, h, 10, L[1] + "55"); ctx.strokeStyle = L[1]; ctx.lineWidth = i === 3 - hl ? 4 : 2; ctx.strokeRect(x, y, w, h);
+   ctx.fillStyle = "#fff"; ctx.font = "600 22px Outfit"; ctx.fillText(L[0], x + 12, y + 28);
+  });
+  ctx.globalAlpha = 1; ctx.fillStyle = "#fff"; ctx.font = "20px JetBrains Mono";
+  ["width: 200px;", "padding: 20px;", "border: 5px solid;", "margin: 30px;"].forEach((l, i) => ctx.fillText(l, 920, 260 + i * 50));
+ } else if (s.type === "code") {
+  header(s);
+  panel(60, 160, 720, 470, s.data.file);
+  const chars = Math.floor(Math.max(0, lt - 0.8) * 30);
+  const sz = s.data.code.split("\n").some(l => l.length > 52) ? 16 : 20;
+  const total = codeLines(s.data.code, 85, 220, chars, sz);
+  const done = chars >= total;
+  panel(810, 160, 410, 470, s.data.r === "console" ? "Console" : "Browser Preview", done ? "#22d3ee" : null);
+  if (done) render(s.data, 825, 200, 380, 415, lt - (total / 30 + 1));
+  else { ctx.fillStyle = "#6b7399"; ctx.font = "italic 18px Outfit"; ctx.fillText("typing…", 840, 230); }
+ } else if (s.type === "error") {
+  header(s);
+  const fixed = lt > s.dur * 0.55;
+  panel(60, 170, 580, 300, fixed ? "fixed ✓" : "broken ✗", fixed ? "#28c840" : "#e11d48");
+  codeLines(fixed ? s.data.fix : s.data.bad, 85, 240, 999, 19);
+  const sh = fixed ? 0 : Math.sin(lt * 30) * Math.max(0, 1 - lt) * 8;
+  rr(670 + sh, 170, 550, 300, 14, fixed ? "rgba(40,200,64,0.15)" : "rgba(225,29,72,0.18)");
+  ctx.fillStyle = fixed ? "#28c840" : "#ff6b81"; ctx.font = "800 30px Outfit";
+  ctx.fillText(fixed ? "✓ Fixed!" : "✗ Error", 700 + sh, 225);
+  ctx.font = "19px JetBrains Mono"; ctx.fillStyle = "#fff";
+  const msg = fixed ? "Page works as expected." : s.data.err;
+  msg.match(/.{1,44}(\s|$)/g).forEach((l, i) => ctx.fillText(l, 700 + sh, 275 + i * 30));
+  ctx.fillStyle = "#facc15"; ctx.font = "600 24px Outfit";
+  ctx.fillText(fixed ? s.data.tip : "What went wrong? Watch the fix…", 60, 530);
+ } else if (s.type === "quiz") {
+  header(s);
+  panel(60, 170, 620, 320, "question");
+  codeLines(s.data.q, 85, 240, 999, 22);
+  const revealAt = s.dur * 0.62, cx = 950, cy = 330;
+  ctx.textAlign = "center";
+  if (lt < revealAt) {
+   ctx.strokeStyle = "#262d55"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(cx, cy, 110, 0, 7); ctx.stroke();
+   ctx.strokeStyle = "#f97316"; ctx.beginPath(); ctx.arc(cx, cy, 110, -1.57, -1.57 + 6.283 * (lt / revealAt)); ctx.stroke();
+   ctx.fillStyle = "#fff"; ctx.font = "800 70px Outfit"; ctx.fillText(Math.ceil(revealAt - lt), cx, cy + 25);
+   ctx.font = "600 24px Outfit"; ctx.fillStyle = "#facc15"; ctx.fillText("⏸ Pause & predict the answer!", cx, cy + 170);
+  } else {
+   rr(cx - 200, cy - 130, 400, 260, 20, "rgba(40,200,64,0.18)");
+   ctx.fillStyle = "#28c840"; ctx.font = "600 28px Outfit"; ctx.fillText("Answer", cx, cy - 60);
+   ctx.fillStyle = "#fff"; ctx.font = "800 80px JetBrains Mono"; ctx.fillText(s.data.a, cx, cy + 50);
+  }
+  ctx.textAlign = "left";
+ } else if (s.type === "site") {
+  header(s);
+  panel(60, 150, 1160, 480, "mmanziantigravity.netlify.app / programming.html");
+  const tabs = ["Lessons", "Editor", "Exercises", "Flowchart", "Quiz", "Chatbot", "Videos"];
+  const map = { nav: [-1], lessons: [0], editor: [1], flow: [2, 3], quiz: [4], chat: [5, 6] };
+  const f = s.data.focus, fi = map[f];
+  tabs.forEach((tb, i) => {
+   const hl = fi[0] === -1 ? Math.floor(lt * 0.9) % 7 === i : fi.indexOf(i) >= 0;
+   rr(85 + i * 160, 190, 148, 40, 10, hl ? "#f97316" : "#1b2150");
+   ctx.fillStyle = "#fff"; ctx.font = "600 18px Outfit"; ctx.fillText(tb, 100 + i * 160, 217);
+  });
+  if (f === "nav") { const i = Math.floor(lt * 0.9) % 7; ctx.font = "30px Outfit"; ctx.fillText("👆", 140 + i * 160, 275); }
+  if (f === "nav" || f === "lessons") {
+   ["HTML Basics", "Forms", "Selectors", "Box Model", "Flexbox", "Grid", "JS Basics", "DOM & Events"].forEach((l, i) => {
+    const a = Math.max(0, Math.min(1, lt - 1 - i * 0.3)); ctx.globalAlpha = a;
+    const x = 90 + (i % 4) * 280, y = 290 + Math.floor(i / 4) * 150 + (1 - a) * 30;
+    rr(x, y, 260, 130, 12, f === "lessons" && i === 4 && lt > 6 ? "#7c2d12" : "#162055");
+    ctx.fillStyle = "#22d3ee"; ctx.font = "600 16px Outfit"; ctx.fillText("Lesson " + (i + 1), x + 20, y + 40);
+    ctx.fillStyle = "#fff"; ctx.font = "800 24px Outfit"; ctx.fillText(l, x + 20, y + 80);
+   });
+   ctx.globalAlpha = 1;
+  } else if (f === "editor") {
+   ctx.fillStyle = "#0a0d22"; ctx.fillRect(90, 260, 620, 340);
+   codeLines(`<h1 id="t">Hi!</h1>\n<script-free demo>\nt.style.color = "orange";`.replace("<script-free demo>\n", ""), 110, 305, Math.floor(lt * 15), 20);
+   rr(740, 260, 140, 46, 10, lt > 4 ? "#28c840" : "#1b2150");
+   ctx.fillStyle = "#fff"; ctx.font = "800 22px Outfit"; ctx.fillText("▶ Run", 770, 291);
+   ctx.fillStyle = "#fff"; ctx.fillRect(740, 320, 450, 280);
+   if (lt > 4.5) { ctx.fillStyle = "#f97316"; ctx.font = "800 44px Outfit"; ctx.fillText("Hi!", 770, 390); }
+  } else if (f === "flow") {
+   const n = Math.floor(lt / 1.5);
+   const nodes = [["Start", 640, 290, "o"], ["Input a, b", 640, 365, "r"], ["a > b ?", 640, 450, "d"], ["Show a", 440, 560, "r"], ["Show b", 840, 560, "r"]];
+   ctx.strokeStyle = "#9aa3d6"; ctx.lineWidth = 2;
+   nodes.forEach((N, i) => {
+    if (i > n) return;
+    ctx.fillStyle = N[3] === "d" ? "#7c2d12" : N[3] === "o" ? "#14532d" : "#162055";
+    ctx.beginPath();
+    if (N[3] === "d") { ctx.moveTo(N[1], N[2] - 40); ctx.lineTo(N[1] + 90, N[2]); ctx.lineTo(N[1], N[2] + 40); ctx.lineTo(N[1] - 90, N[2]); ctx.closePath(); }
+    else ctx.roundRect(N[1] - 85, N[2] - 25, 170, 50, N[3] === "o" ? 25 : 8);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = "600 18px Outfit"; ctx.textAlign = "center"; ctx.fillText(N[0], N[1], N[2] + 6); ctx.textAlign = "left";
+   });
+   ctx.fillStyle = "#facc15"; ctx.font = "600 18px Outfit";
+   if (n >= 3) ctx.fillText("yes", 500, 500); if (n >= 4) ctx.fillText("no", 760, 500);
+   ctx.fillStyle = "#fff"; ctx.font = "20px Outfit"; ctx.fillText("Exercise 3: Find the larger number ✔", 90, 290);
+  } else if (f === "quiz") {
+   ctx.fillStyle = "#fff"; ctx.font = "600 26px Outfit"; ctx.fillText("Q: Which CSS property makes a flex container?", 90, 300);
+   ["position: flex", "display: flex", "flex: on", "layout: row"].forEach((o, i) => {
+    const ok = i === 1 && lt > 5;
+    rr(90, 330 + i * 62, 520, 50, 10, ok ? "#28c840" : "#1b2150");
+    ctx.fillStyle = "#fff"; ctx.font = "22px Outfit"; ctx.fillText(String.fromCharCode(65 + i) + ")  " + o + (ok ? "   ✓ Correct!" : ""), 110, 363 + i * 62);
+   });
+   ctx.fillStyle = "#1b2150"; ctx.fillRect(700, 400, 440, 30);
+   ctx.fillStyle = "#22d3ee"; ctx.fillRect(700, 400, 440 * Math.min(0.8, lt / 12), 30);
+   ctx.fillStyle = "#fff"; ctx.fillText("Score", 700, 385);
+  } else if (f === "chat") {
+   const msgs = [["You", "Why is getElementById null?"], ["AI", "The id may be misspelled, or the script ran early."], ["You", "How do I fix it?"], ["AI", "Check the id and add defer to your script tag!"]];
+   msgs.forEach((m, i) => {
+    if (lt < 1 + i * 2) return;
+    const me = m[0] === "You", x = me ? 90 : 130;
+    rr(x, 260 + i * 62, 600, 50, 14, me ? "#c2410c" : "#164e63");
+    ctx.fillStyle = "#fff"; ctx.font = "19px Outfit"; ctx.fillText(m[0] + ": " + m[1], x + 18, 292 + i * 62);
+   });
+   for (let i = 0; i < 3; i++) {
+    rr(780, 260 + i * 115, 410, 100, 12, "#162055");
+    ctx.fillStyle = "#facc15"; ctx.font = "30px Outfit"; ctx.fillText("▶", 805, 322 + i * 115);
+    ctx.fillStyle = "#fff"; ctx.font = "600 20px Outfit"; ctx.fillText(["Learn Python with Maya", "Web Dev with Maya (this!)", "Flexbox in 5 Minutes"][i], 850, 318 + i * 115);
+   }
+  }
+  ctx.fillStyle = "#facc15"; ctx.font = "600 22px Outfit"; ctx.fillText(s.data.label, 60, 665);
+ }
+ ctx.globalAlpha = 1;
+ if (subsOn) {
+  const words = s.say.split(" "), per = s.dur / words.length;
+  const idx = Math.floor(lt / per), chunk = 14, st = Math.floor(idx / chunk) * chunk;
+  const line = words.slice(st, st + chunk).join(" ");
+  ctx.font = "600 26px Outfit"; const w = ctx.measureText(line).width;
+  rr(W / 2 - w / 2 - 16, H - 66, w + 32, 44, 10, "rgba(0,0,0,0.7)");
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(line, W / 2, H - 35); ctx.textAlign = "left";
+ }
+ ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.font = "16px Outfit"; ctx.fillText("Maya Manzi · CS 125", W - 190, 40);
+}
+
+function update() {
+ const i = sceneAt(t);
+ if (i !== cur) {
+  cur = i; speak(S[i].say);
+  document.querySelectorAll(".ch").forEach(e => e.classList.remove("act"));
+  const el = document.getElementById("ch" + i); el.classList.add("act"); el.scrollIntoView({ block: "nearest" });
+ }
+ draw(S[i], t - starts[i]);
+ document.getElementById("progFill").style.width = (t / TOTAL * 100) + "%";
+ document.getElementById("timer").textContent = fmt(t) + " / " + fmt(TOTAL);
+}
+function loop(now) {
+ if (playing) {
+  t += (now - last) / 1000;
+  if (t >= TOTAL) { t = TOTAL - 0.01; togglePlay(); if (recorder && recorder.state === "recording") recorder.stop(); }
+ }
+ last = now; update(); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const $ = id => document.getElementById(id);
+$("play").onclick = togglePlay;
+$("prev").onclick = () => seek(starts[Math.max(0, sceneAt(t) - 1)]);
+$("next").onclick = () => seek(starts[Math.min(S.length - 1, sceneAt(t) + 1)]);
+$("prog").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); };
+$("subs").onclick = e => { subsOn = !subsOn; e.target.classList.toggle("on", subsOn); };
+$("mute").onclick = e => { voiceOn = !voiceOn; e.target.textContent = voiceOn ? "🔊 Voice" : "🔇 Voice"; if (!voiceOn) speechSynthesis.cancel(); else cur = -1; };
+$("music").onclick = e => { musicOn = !musicOn; e.target.classList.toggle("on", musicOn); };
+$("fs").onclick = () => { const st = document.querySelector(".stage"); document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen(); };
+document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); togglePlay(); } });
+
+let recorder = null, chunks = [];
+$("rec").onclick = () => {
+ if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+ initAudio(); if (ac.state === "suspended") ac.resume();
+ const stream = cv.captureStream(30);
+ dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+ const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
+ recorder = new MediaRecorder(stream, { mimeType: mime }); chunks = [];
+ recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+ recorder.onstop = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+  a.download = "learn-web-dev-with-maya.webm"; a.click();
+  $("rec").classList.remove("recording"); $("rec").textContent = "⏺ Record to .webm";
+ };
+ recorder.start(1000); $("rec").classList.add("recording"); $("rec").textContent = "⏹ Stop & Save";
+ t = 0; cur = -1; if (!playing) togglePlay();
+};
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>

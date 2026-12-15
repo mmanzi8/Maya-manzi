@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 14: Interactive Web Development Learning Website | Maya Manzi CS 125</title>
+<meta name="description" content="Interactive web development learning website by Maya Manzi (CS 125): program development, IPO, live code editor, HTML/CSS/JS fundamentals, exercises, flowcharts, videos, quiz and AI chatbot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--bg2:#121a33;--card:rgba(255,255,255,.05);--border:rgba(255,255,255,.12);--text:#e8ecf8;--muted:#9aa5c4;--p:#7c5cff;--s:#22d3ee;--a:#f472b6;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--grad:linear-gradient(135deg,#7c5cff,#22d3ee);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:radial-gradient(circle at 10% 0%,#1e1550 0,transparent 40%),radial-gradient(circle at 90% 20%,#0c3a4a 0,transparent 40%),var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3,h4{font-family:Outfit,sans-serif;line-height:1.2}
+a{color:var(--s)}
+code,pre,textarea{font-family:"JetBrains Mono",monospace}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+.brand{font-family:Outfit;font-weight:800;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.links{display:flex;gap:.3rem;list-style:none;flex-wrap:wrap}
+.links a{color:var(--text);text-decoration:none;padding:.45rem .8rem;border-radius:10px;font-size:.92rem;transition:.2s}
+.links a:hover{background:rgba(124,92,255,.2);color:#fff}
+#burger{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.4rem;border-radius:10px;padding:.2rem .6rem;cursor:pointer}
+@media(max-width:860px){#burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);padding:1rem;border-bottom:1px solid var(--border)}.links.open{display:flex}}
+#clockbar{text-align:center;font-size:.85rem;color:var(--muted);padding:.3rem;border-bottom:1px solid var(--border)}
+#clock{color:var(--s);font-weight:600}
+header.hero{max-width:1200px;margin:auto;padding:4rem 1.2rem 2rem;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:720px;margin:1rem auto}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.5rem}
+.toc a{padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;text-decoration:none;font-size:.85rem;color:var(--text);transition:.2s}
+.toc a:hover{border-color:var(--p);transform:translateY(-2px)}
+main{max-width:1200px;margin:auto;padding:0 1.2rem 4rem}
+section{margin:3rem 0;padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);scroll-margin-top:80px}
+section>h2{font-size:1.9rem;margin-bottom:1rem}
+section>h2 span{color:var(--s)}
+h3{margin:1.4rem 0 .6rem;color:#c7b8ff}
+h4{margin:1rem 0 .4rem}
+p,li{color:#d3d9ee}
+ul,ol{padding-left:1.4rem;margin:.5rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:1.2rem;transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.6);box-shadow:0 10px 30px rgba(124,92,255,.15)}
+pre{background:#070b17;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow:auto;font-size:.85rem;color:#c9f;margin:.6rem 0;white-space:pre-wrap}
+.btn{background:var(--grad);color:#fff;border:0;padding:.55rem 1.1rem;border-radius:10px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;margin:.2rem .2rem .2rem 0}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+input,select{background:#070b17;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.5rem .7rem;font-family:inherit;margin:.2rem 0}
+textarea{width:100%;min-height:180px;background:#070b17;color:#e2e8f0;border:1px solid var(--border);border-radius:10px;padding:.8rem;font-size:.82rem;resize:vertical}
+iframe.out{width:100%;min-height:260px;background:#fff;border:1px solid var(--border);border-radius:10px}
+.out-txt{background:#070b17;border-radius:10px;padding:.8rem;margin-top:.5rem;min-height:2.4rem;color:var(--ok);font-family:"JetBrains Mono"}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tab{padding:.5rem 1rem;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;font-weight:600}
+.tab.active{background:var(--grad);border-color:transparent}
+.panel{display:none}.panel.active{display:block}
+.editor-grid{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.editor-grid{grid-template-columns:1fr}}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--s);text-transform:uppercase}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-bottom:.8rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.q{margin:1rem 0;padding:1rem;border:1px solid var(--border);border-radius:12px}
+.q label{display:block;padding:.4rem .6rem;border-radius:8px;cursor:pointer}
+.q label:hover{background:rgba(255,255,255,.05)}
+.q .fb{margin-top:.5rem;font-size:.9rem}
+.right{color:var(--ok)}.wrong{color:var(--bad)}
+#chatlog{height:380px;overflow:auto;background:#070b17;border:1px solid var(--border);border-radius:12px;padding:1rem}
+.msg{margin:.5rem 0;padding:.7rem 1rem;border-radius:12px;max-width:85%;white-space:pre-wrap;font-size:.92rem}
+.msg.u{background:rgba(124,92,255,.25);margin-left:auto}
+.msg.b{background:rgba(34,211,238,.1)}
+.chatin{display:flex;gap:.5rem;margin-top:.6rem}
+.chatin textarea{min-height:60px}
+svg text{font-family:Inter;fill:#e8ecf8}
+.fc-node{transition:.3s}
+.fc-node.hl rect,.fc-node.hl ellipse,.fc-node.hl polygon,.fc-node.hl path{stroke:#fbbf24;stroke-width:4;filter:drop-shadow(0 0 8px #fbbf24)}
+#toast{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:100;backdrop-filter:blur(4px)}
+#toast .box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem;max-width:420px;text-align:center;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:2rem;border-top:1px solid var(--border)}
+.legend span{display:inline-block;margin-right:1rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="toast" class="hidden"><div class="box">
+<h2 id="toastTitle">Welcome!</h2>
+<p id="toastText" style="margin:.8rem 0">Ready to learn web development?</p>
+<input id="nameInput" placeholder="Your name (optional)">
+<div style="margin-top:1rem"><button class="btn" id="saveName">Save &amp; Start</button><button class="btn ghost" id="closeToast">Dismiss</button></div>
+</div></div>
+
+<nav><div class="nav-in">
+<a class="brand" href="index.html">Maya Manzi</a>
+<button id="burger" aria-label="Toggle menu">☰</button>
+<ul class="links" id="links">
+<li><a href="index.html">Home</a></li>
+<li><a href="#intro">Intro</a></li>
+<li><a href="#editor">Editor</a></li>
+<li><a href="#exercises">Exercises</a></li>
+<li><a href="#quiz">Quiz</a></li>
+<li><a href="#chatbot">AI Helper</a></li>
+<li><a href="movie-final.html">AI Movie</a></li>
+<li><a href="webdev-teaching-video.html">Teaching Video</a></li>
+</ul></div></nav>
+<div id="clockbar">📅 <span id="clock">loading…</span> · <span id="greet"></span></div>
+
+<header class="hero">
+<h1>Assignment 14: Interactive Web Development Learning Website</h1>
+<p>By <strong>Maya Manzi</strong> · CS 125. Learn how programs are developed, then write and run real HTML, CSS and JavaScript right in your browser.</p>
+<div class="toc">
+<a href="#intro">1 Program Development</a><a href="#ipo">2 IPO</a><a href="#editor">3 Live Editor</a><a href="#fund">4 Fundamentals</a><a href="#exercises">5 Exercises</a><a href="#flow">6 Flowcharts</a><a href="#videos">7 Videos</a><a href="#quiz">8 Quiz</a><a href="#chatbot">9 AI Chatbot</a><a href="#media">AI Movie &amp; Teaching Video</a>
+</div>
+</header>
+
+<main>
+<!-- 1 -->
+<section id="intro">
+<h2><span>1.</span> Introduction to Program Development</h2>
+<div class="grid">
+<div class="card"><h4>What is a program?</h4><p>A set of step-by-step instructions that tells a computer how to perform a task.</p></div>
+<div class="card"><h4>What is a programming language?</h4><p>A formal language (like JavaScript or Python) with rules (syntax) used to write those instructions.</p></div>
+<div class="card"><h4>What is web development?</h4><p>Building websites and web apps that run in a browser and on servers.</p></div>
+<div class="card"><h4>HTML · CSS · JavaScript</h4><p><b>HTML</b> = structure, <b>CSS</b> = style/layout, <b>JavaScript</b> = behavior and interactivity.</p></div>
+<div class="card"><h4>Front end vs back end</h4><p><b>Front end</b> runs in the browser (what users see). <b>Back end</b> runs on a server (databases, logins, APIs).</p></div>
+<div class="card"><h4>Why it matters</h4><p>The web is how businesses, schools and people communicate. Web skills let you build tools anyone can open with a link.</p></div>
+</div>
+<h3>The 7 Stages of Program Development</h3>
+<ol><li><b>Define the problem</b> – what should the program do?</li><li><b>Analyze</b> – inputs, outputs, requirements.</li><li><b>Design</b> – algorithms, flowcharts, pseudocode.</li><li><b>Code</b> – write it in a language.</li><li><b>Test &amp; debug</b> – find and fix errors.</li><li><b>Document</b> – comments and user guides.</li><li><b>Maintain</b> – update and improve over time.</li></ol>
+<svg viewBox="0 0 700 330" width="100%" role="img" aria-label="Program development life cycle diagram">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker><linearGradient id="g1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<circle cx="350" cy="165" r="120" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="6 6"/>
+<text x="350" y="160" text-anchor="middle" font-size="18" font-weight="700">Program</text><text x="350" y="182" text-anchor="middle" font-size="18" font-weight="700">Life Cycle</text>
+<g id="lc"></g>
+</svg>
+</section>
+
+<!-- 2 -->
+<section id="ipo">
+<h2><span>2.</span> Input → Process → Output (IPO)</h2>
+<p>Every program takes <b>input</b>, <b>processes</b> it, and produces <b>output</b>.</p>
+<pre>let name = prompt("What is your name?");   // INPUT
+let message = "Hello, " + name + "!";        // PROCESS
+alert(message);                              // OUTPUT</pre>
+<svg viewBox="0 0 700 120" width="100%" aria-label="IPO diagram">
+<rect x="10" y="25" width="180" height="70" rx="12" fill="#7c5cff33" stroke="#7c5cff"/><text x="100" y="66" text-anchor="middle" font-size="18">INPUT: prompt()</text>
+<rect x="260" y="25" width="180" height="70" rx="12" fill="#22d3ee22" stroke="#22d3ee"/><text x="350" y="66" text-anchor="middle" font-size="18">PROCESS: join text</text>
+<rect x="510" y="25" width="180" height="70" rx="12" fill="#f472b622" stroke="#f472b6"/><text x="600" y="66" text-anchor="middle" font-size="18">OUTPUT: alert()</text>
+<line x1="190" y1="60" x2="255" y2="60" stroke="#22d3ee" stroke-width="3" marker-end="url(#ar)"/><line x1="440" y1="60" x2="505" y2="60" stroke="#22d3ee" stroke-width="3" marker-end="url(#ar)"/>
+</svg>
+<h3>Try it: User Input Demo</h3>
+<button class="btn" id="promptDemo">Run prompt() / alert() example</button>
+<input id="ipoName" placeholder="…or type your name here"><button class="btn ghost" id="ipoNameBtn">Greet me</button>
+<div class="out-txt" id="ipoNameOut">Output appears here</div>
+<div class="grid" style="margin-top:1rem">
+<div class="card"><h4>🧮 Calculator</h4><input id="c1" type="number" placeholder="Number 1" style="width:45%"> <select id="cop"><option>+</option><option>-</option><option>*</option><option>/</option></select> <input id="c2" type="number" placeholder="Number 2" style="width:45%"><br><button class="btn" id="calcBtn">Calculate</button><div class="out-txt" id="calcOut"></div><small>Input: 2 numbers · Process: operation · Output: result</small></div>
+<div class="card"><h4>🎓 Grade</h4><input id="gScore" type="number" placeholder="Score 0-100"><br><button class="btn" id="gradeBtn">Get Grade</button><div class="out-txt" id="gradeOut"></div><small>A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, else F</small></div>
+<div class="card"><h4>🛒 Shopping Total</h4><input id="sPrice" type="number" placeholder="Price $"> <input id="sQty" type="number" placeholder="Quantity"><br><button class="btn" id="shopBtn">Total (+7% tax)</button><div class="out-txt" id="shopOut"></div><small>Process: price × qty × 1.07</small></div>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="editor">
+<h2><span>3.</span> Live Code Editor</h2>
+<p><b>Instructions:</b> pick an example or write your own HTML, CSS and JavaScript, then click <b>Run</b>. Your code renders in a sandboxed preview below. <b>Reset</b> restores the selected example.</p>
+<label>Example: <select id="exSel"><option value="intro">Intro page</option><option value="resp">Responsive CSS cards</option><option value="calc">JS calculator</option><option value="blank">Blank</option></select></label>
+<button class="btn" id="runBtn">▶ Run</button><button class="btn ghost" id="resetBtn">↺ Reset</button>
+<div class="editor-grid" style="margin-top:1rem">
+<div><div class="label">HTML</div><textarea id="edHtml" spellcheck="false"></textarea></div>
+<div><div class="label">CSS</div><textarea id="edCss" spellcheck="false"></textarea></div>
+<div><div class="label">JavaScript</div><textarea id="edJs" spellcheck="false"></textarea></div>
+</div>
+<div class="label" style="margin-top:1rem">Output</div>
+<iframe class="out" id="edOut" sandbox="allow-scripts allow-modals" title="Code output"></iframe>
+</section>
+
+<!-- 4 -->
+<section id="fund">
+<h2><span>4.</span> Web Development Fundamentals</h2>
+<div class="tabs"><button class="tab active" data-p="pHtml">A · HTML</button><button class="tab" data-p="pCss">B · CSS</button><button class="tab" data-p="pJs">C · JavaScript</button></div>
+<div class="panel active" id="pHtml"></div>
+<div class="panel" id="pCss"></div>
+<div class="panel" id="pJs"></div>
+</section>
+
+<!-- 5 -->
+<section id="exercises">
+<h2><span>5.</span> Practice Exercises</h2>
+<div id="exList"></div>
+</section>
+
+<!-- 6 -->
+<section id="flow">
+<h2><span>6.</span> Flowcharts</h2>
+<h3>Even or Odd</h3>
+<div class="legend"><span>⬭ Terminal (start/end)</span><span>▱ Input/Output</span><span>▭ Process</span><span>◇ Decision</span><span>→ Flow</span></div>
+<div class="grid">
+<svg viewBox="0 0 420 560" width="100%" id="fcSvg" aria-label="Even odd flowchart">
+<g class="fc-node" id="n0"><ellipse cx="210" cy="35" rx="70" ry="25" fill="#34d39933" stroke="#34d399" stroke-width="2"/><text x="210" y="41" text-anchor="middle">Start</text></g>
+<g class="fc-node" id="n1"><polygon points="130,95 320,95 290,145 100,145" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="210" y="125" text-anchor="middle">Input num</text></g>
+<g class="fc-node" id="n2"><rect x="110" y="180" width="200" height="50" rx="4" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/><text x="210" y="210" text-anchor="middle">r = num % 2</text></g>
+<g class="fc-node" id="n3"><polygon points="210,260 300,310 210,360 120,310" fill="#fbbf2422" stroke="#fbbf24" stroke-width="2"/><text x="210" y="315" text-anchor="middle">r === 0 ?</text></g>
+<g class="fc-node" id="n4"><polygon points="20,400 170,400 150,450 0,450" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="85" y="430" text-anchor="middle">Output "Even"</text></g>
+<g class="fc-node" id="n5"><polygon points="270,400 420,400 400,450 250,450" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="335" y="430" text-anchor="middle">Output "Odd"</text></g>
+<g class="fc-node" id="n6"><ellipse cx="210" cy="520" rx="70" ry="25" fill="#f8717133" stroke="#f87171" stroke-width="2"/><text x="210" y="526" text-anchor="middle">End</text></g>
+<g stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#ar)">
+<line x1="210" y1="60" x2="210" y2="92"/><line x1="210" y1="145" x2="210" y2="177"/><line x1="210" y1="230" x2="210" y2="257"/>
+<polyline points="120,310 85,310 85,397"/><polyline points="300,310 335,310 335,397"/>
+<polyline points="85,450 85,520 137,520"/><polyline points="335,450 335,520 283,520"/></g>
+<text x="92" y="300" font-size="14" style="fill:#34d399">Yes</text><text x="305" y="300" font-size="14" style="fill:#f87171">No</text>
+</svg>
+<div>
+<h4>JavaScript mapping</h4>
+<pre id="fcCode"></pre>
+<input id="fcNum" type="number" placeholder="Enter a number" value="7"> <button class="btn" id="fcStep">Step ▶</button><button class="btn ghost" id="fcRun">Auto-run</button><button class="btn ghost" id="fcReset">Reset</button>
+<div class="out-txt" id="fcOut">Press Step to walk through the flowchart.</div>
+</div></div>
+<h3>Grade Flowchart</h3>
+<svg viewBox="0 0 800 300" width="100%" aria-label="Grade flowchart">
+<ellipse cx="60" cy="40" rx="50" ry="22" fill="#34d39933" stroke="#34d399" stroke-width="2"/><text x="60" y="46" text-anchor="middle">Start</text>
+<polygon points="20,90 130,90 110,130 0,130" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="65" y="115" text-anchor="middle">Input score</text>
+<g id="gradeFc"></g>
+<g stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"><line x1="60" y1="62" x2="60" y2="88"/><polyline points="65,130 65,170 108,170" fill="none"/></g>
+</svg>
+</section>
+
+<!-- 7 -->
+<section id="videos">
+<h2><span>7.</span> Video Learning Center</h2>
+<div class="grid" id="vidGrid"></div>
+</section>
+
+<!-- 8 -->
+<section id="quiz">
+<h2><span>8.</span> Knowledge Quiz</h2>
+<div id="quizBox"></div>
+<button class="btn" id="quizSubmit">Submit Quiz</button><button class="btn ghost" id="quizRestart">Restart</button>
+<div class="out-txt" id="quizScore">Answer all 12 questions, then submit.</div>
+</section>
+
+<!-- 9 -->
+<section id="chatbot">
+<h2><span>9.</span> AI Web Dev Chatbot</h2>
+<p>A local assistant (no API key) that answers HTML/CSS/JS questions, explains common errors, and explains pasted code line by line. Try: <i>"what is flexbox"</i>, <i>"undefined is not a function"</i>, or paste code and say <i>"explain"</i>.</p>
+<div id="chatlog"></div>
+<div class="chatin"><textarea id="chatIn" placeholder="Ask a question or paste code…"></textarea><button class="btn" id="chatSend">Send</button></div>
+</section>
+
+<section id="media">
+<h2>AI Movie &amp; Teaching Video</h2>
+<div class="grid">
+<div class="card"><h3>🎬 AI Movie</h3><p>An 11-minute AI movie created with an AI agent workflow — scripting, scene generation, narration and editing coordinated by agents.</p><a class="btn" href="movie-final.html" style="display:inline-block;text-decoration:none">Watch the AI Movie</a></div>
+<div class="card"><h3>🎓 Web Dev Teaching Video</h3><p>A teaching video that walks through HTML, CSS and JavaScript basics.</p><a class="btn ghost" href="webdev-teaching-video.html" style="display:inline-block;text-decoration:none">Open full page</a></div>
+</div>
+<div class="video" style="margin-top:1rem"><iframe src="webdev-teaching-video.html" title="Web development teaching video" loading="lazy" allowfullscreen></iframe></div>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · Assignment 14 · <a href="index.html">Back to Home</a></footer>
+
+<script>
+(function(){
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* nav */
+$("burger").onclick = () => $("links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach((a) => a.addEventListener("click", () => $("links").classList.remove("open")));
+
+/* clock + welcome */
+function tick(){ $("clock").textContent = new Date().toLocaleString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
+tick(); setInterval(tick,1000);
+let saved = null; try { saved = localStorage.getItem("wdName"); } catch(e) {}
+function greetLine(){ const h = new Date().getHours(); const p = h<12?"Good morning":h<18?"Good afternoon":"Good evening"; $("greet").textContent = p + (saved ? ", " + saved : "") + "!"; }
+greetLine();
+$("toastTitle").textContent = saved ? "Welcome back, " + saved + "!" : "Welcome, learner!";
+$("toastText").textContent = saved ? "Ready to keep building with HTML, CSS & JavaScript?" : "Enter your name so I can greet you next time.";
+if (saved) $("nameInput").value = saved;
+$("toast").classList.remove("hidden");
+$("closeToast").onclick = () => $("toast").classList.add("hidden");
+$("saveName").onclick = () => { const n = $("nameInput").value.trim(); if (n) { saved = n; try { localStorage.setItem("wdName", n); } catch(e) {} } greetLine(); $("toast").classList.add("hidden"); };
+
+/* life cycle svg */
+const stages = ["Define","Analyze","Design","Code","Test","Document","Maintain"];
+const cols = ["#7c5cff","#8b5cf6","#a855f7","#22d3ee","#06b6d4","#f472b6","#34d399"];
+let lc = "";
+stages.forEach((s,i) => {
+  const a = (i/7)*Math.PI*2 - Math.PI/2, x = 350+125*Math.cos(a), y = 165+125*Math.sin(a);
+  const a2 = ((i+0.5)/7)*Math.PI*2 - Math.PI/2;
+  lc += `<path d="M${350+125*Math.cos(a+0.3)},${165+125*Math.sin(a+0.3)} A125,125 0 0 1 ${350+125*Math.cos(a+0.6)},${165+125*Math.sin(a+0.6)}" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#ar)"/>`;
+  lc += `<g><circle cx="${x}" cy="${y}" r="36" fill="${cols[i]}33" stroke="${cols[i]}" stroke-width="2"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="12" font-weight="700">${i+1}</text><text x="${x}" y="${y+12}" text-anchor="middle" font-size="12">${s}</text></g>`;
+});
+$("lc").innerHTML = lc;
+
+/* IPO */
+$("promptDemo").onclick = () => { let name = prompt("What is your name?"); if (name === null) return; alert("Hello, " + (name || "friend") + "! Welcome to web development."); $("ipoNameOut").textContent = "Hello, " + (name || "friend") + "!"; };
+$("ipoNameBtn").onclick = () => { const n = $("ipoName").value.trim(); $("ipoNameOut").textContent = n ? "Hello, " + n + "! (Input → Process → Output)" : "Please type a name first."; };
+$("calcBtn").onclick = () => { const a = parseFloat($("c1").value), b = parseFloat($("c2").value), op = $("cop").value; if (isNaN(a)||isNaN(b)) { $("calcOut").textContent = "Enter two numbers."; return; } let r; if (op==="+") r=a+b; else if (op==="-") r=a-b; else if (op==="*") r=a*b; else r = b===0 ? "Cannot divide by 0" : a/b; $("calcOut").textContent = a + " " + op + " " + b + " = " + r; };
+function letter(s){ return s>=90?"A":s>=80?"B":s>=70?"C":s>=60?"D":"F"; }
+$("gradeBtn").onclick = () => { const s = parseFloat($("gScore").value); $("gradeOut").textContent = (isNaN(s)||s<0||s>100) ? "Enter 0-100." : "Score " + s + " → Grade " + letter(s); };
+$("shopBtn").onclick = () => { const p = parseFloat($("sPrice").value), q = parseInt($("sQty").value,10); if (isNaN(p)||isNaN(q)) { $("shopOut").textContent = "Enter price and quantity."; return; } const sub = p*q; $("shopOut").textContent = "Subtotal $" + sub.toFixed(2) + " + tax $" + (sub*0.07).toFixed(2) + " = $" + (sub*1.07).toFixed(2); };
+
+/* editor */
+const examples = {
+  intro: { h: `<h1>Hi, I'm Maya!</h1>\n<p>I'm learning web development in CS 125.</p>\n<button id="b">Say hello</button>\n<p id="msg"></p>`, c: `body{font-family:sans-serif;background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#fff;text-align:center;padding:40px}\nbutton{padding:10px 20px;border:0;border-radius:8px;cursor:pointer}`, j: `document.getElementById("b").onclick = function(){\n  document.getElementById("msg").textContent = "Hello from JavaScript!";\n};` },
+  resp: { h: `<div class="wrap">\n  <div class="card">HTML</div>\n  <div class="card">CSS</div>\n  <div class="card">JS</div>\n</div>`, c: `.wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px;font-family:sans-serif}\n.card{background:#7c5cff;color:#fff;padding:30px;border-radius:12px;text-align:center}\n@media (max-width:500px){.wrap{grid-template-columns:1fr}}`, j: `// Resize the preview width to see the layout change\nconsole.log("Responsive grid ready");` },
+  calc: { h: `<input id="a" type="number" placeholder="A">\n<input id="b" type="number" placeholder="B">\n<button id="go">Add</button>\n<h2 id="r"></h2>`, c: `body{font-family:sans-serif;padding:20px}\ninput,button{padding:8px;margin:4px}`, j: `document.getElementById("go").onclick = function(){\n  let a = Number(document.getElementById("a").value);\n  let b = Number(document.getElementById("b").value);\n  document.getElementById("r").textContent = "Sum: " + (a + b);\n};` },
+  blank: { h: "", c: "", j: "" }
+};
+function buildDoc(h,c,j){ return "<!DOCTYPE html><html><head><style>" + c + "</style></head><body>" + h + "<script>try{" + j + "\n}catch(e){document.body.insertAdjacentHTML(\"beforeend\",\"<pre style='color:red'>Error: \"+e.message+\"</pre>\")}<\/script></body></html>"; }
+function loadEx(k){ const e = examples[k] || examples.blank; $("edHtml").value = e.h; $("edCss").value = e.c; $("edJs").value = e.j; runEd(); }
+function runEd(){ $("edOut").srcdoc = buildDoc($("edHtml").value,$("edCss").value,$("edJs").value); }
+$("exSel").onchange = () => loadEx($("exSel").value);
+$("runBtn").onclick = runEd;
+$("resetBtn").onclick = () => loadEx($("exSel").value);
+function tryIt(h,c,j){ examples.custom = {h:h,c:c,j:j}; $("edHtml").value=h; $("edCss").value=c; $("edJs").value=j; runEd(); $("editor").scrollIntoView(); }
+loadEx("intro");
+
+/* fundamentals */
+const F = {
+ pHtml: [
+  ["Page structure","Every page has a doctype, html, head and body.",`<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body>\n  <p>Content goes here</p>\n</body>\n</html>`,"",""],
+  ["Headings & paragraphs","h1–h6 for headings, p for paragraphs.",`<h1>Main Title</h1>\n<h2>Subtitle</h2>\n<p>A paragraph of text.</p>`,"",""],
+  ["Links & images","a creates links; img shows images (always add alt).",`<a href="https://developer.mozilla.org">MDN Docs</a><br>\n<img src="https://picsum.photos/200" alt="Random photo">`,"",""],
+  ["Lists & tables","ul/ol for lists, table/tr/th/td for tables.",`<ul><li>HTML</li><li>CSS</li></ul>\n<table border="1"><tr><th>Name</th><th>Grade</th></tr><tr><td>Maya</td><td>A</td></tr></table>`,"",""],
+  ["Forms","Collect user input with form, label, input.",`<form>\n  <label>Name: <input type="text"></label>\n  <label>Email: <input type="email"></label>\n  <button>Submit</button>\n</form>`,"",""],
+  ["Buttons & multimedia","button, audio and video elements.",`<button onclick="alert('Clicked!')">Click me</button>\n<video width="240" controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>`,"",""],
+  ["Semantic elements","header, nav, main, section, article, footer describe meaning.",`<header><h1>Blog</h1></header>\n<nav>Home | About</nav>\n<main><article><h2>Post</h2><p>Text</p></article></main>\n<footer>© 2026</footer>`,"",""],
+  ["Divs & spans","Generic containers for grouping and styling.",`<div class="box">I am a div <span class="hl">and a span</span></div>`,`.box{padding:20px;background:#eef}.hl{color:#7c5cff;font-weight:bold}`,""]
+ ],
+ pCss: [
+  ["Inline, internal, external","Inline = style attribute; internal = &lt;style&gt;; external = &lt;link href=\"style.css\"&gt;.",`<p style="color:red">Inline style</p>\n<p class="int">Internal style (CSS box)</p>\n<!-- external: <link rel="stylesheet" href="style.css"> -->`,`.int{color:blue}`,""],
+  ["Selectors","Element, .class, #id, descendant, :hover.",`<p>element</p><p class="c">class</p><p id="i">id</p>`,`p{font-family:sans-serif}\n.c{color:green}\n#i{color:purple}\np:hover{background:#ffe}`,""],
+  ["Colors & fonts","Named, hex, rgb, hsl colors; font-family and size.",`<h1>Colorful</h1><p>Nice font</p>`,`h1{color:#7c5cff}\np{color:hsl(190,80%,40%);font-family:Georgia,serif;font-size:20px}`,""],
+  ["Margin & padding","Margin = outside space, padding = inside space.",`<div class="b">Box</div>`,`.b{margin:30px;padding:20px;background:#cde}`,""],
+  ["Borders & shadows","border, border-radius, box-shadow.",`<div class="b">Card</div>`,`.b{border:2px solid #7c5cff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.2);padding:20px;margin:20px}`,""],
+  ["Box model","Content → padding → border → margin.",`<div class="b">content</div>`,`.b{width:150px;padding:20px;border:5px solid #333;margin:20px;background:#fd9}`,""],
+  ["Flexbox","One-dimensional layout: rows or columns.",`<div class="f"><div>1</div><div>2</div><div>3</div></div>`,`.f{display:flex;gap:10px;justify-content:space-between;align-items:center}\n.f div{background:#7c5cff;color:#fff;padding:20px;flex:1;text-align:center}`,""],
+  ["Grid","Two-dimensional layout: rows and columns.",`<div class="g"><div>A</div><div>B</div><div>C</div><div>D</div></div>`,`.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.g div{background:#22d3ee;padding:20px}`,""],
+  ["Responsive design & media queries","Adapt layout to screen size with relative units and @media.",`<div class="r">Resize me</div>`,`.r{background:#7c5cff;color:#fff;padding:20px;font-size:2rem}\n@media (max-width:400px){.r{background:#f472b6;font-size:1rem}}`,""]
+ ],
+ pJs: [
+  ["let, const, var","let = changeable block variable; const = constant; var = old function-scoped.","<p id='o'></p>","",`let age = 20;\nage = 21;\nconst school = "CS 125";\nvar old = "avoid var";\ndocument.getElementById("o").textContent = age + " " + school;`],
+  ["Data types","string, number, boolean, null, undefined, object, array.","<pre id='o'></pre>","",`let items = ["hi", 42, true, null, undefined, {a:1}, [1,2]];\ndocument.getElementById("o").textContent = items.map(function(x){ return JSON.stringify(x) + " : " + typeof x; }).join("\\n");`],
+  ["Operators","Arithmetic + - * / %, comparison === !== > <, logical && || !.","<p id='o'></p>","",`let a = 10, b = 3;\ndocument.getElementById("o").textContent = "a%b=" + (a % b) + ", a===10: " + (a === 10) + ", a>5 && b<5: " + (a > 5 && b < 5);`],
+  ["if / else if / else","Choose a path based on conditions.","<p id='o'></p>","",`let temp = 72;\nlet msg;\nif (temp > 85) { msg = "Hot"; }\nelse if (temp > 60) { msg = "Nice"; }\nelse { msg = "Cold"; }\ndocument.getElementById("o").textContent = msg;`],
+  ["Loops","for, while, for...of repeat code.","<ul id='o'></ul>","",`for (let i = 1; i <= 5; i++) {\n  document.getElementById("o").innerHTML += "<li>Item " + i + "</li>";\n}`],
+  ["Functions","Reusable blocks of code with parameters and return values.","<p id='o'></p>","",`function square(n) { return n * n; }\nconst double = (n) => n * 2;\ndocument.getElementById("o").textContent = square(4) + " and " + double(4);`],
+  ["Arrays & objects","Arrays = ordered lists; objects = key/value pairs.","<p id='o'></p>","",`let colors = ["red", "green"];\ncolors.push("blue");\nlet student = { name: "Maya", course: "CS 125" };\ndocument.getElementById("o").textContent = colors.length + " colors; " + student.name + " in " + student.course;`],
+  ["DOM manipulation","Select and change HTML elements with JavaScript.","<h2 id='t'>Old title</h2>","",`let t = document.querySelector("#t");\nt.textContent = "New title!";\nt.style.color = "#7c5cff";`],
+  ["Events","React to clicks, typing, etc.","<button id='b'>Click</button> <span id='c'>0</span>","",`let count = 0;\ndocument.getElementById("b").addEventListener("click", function(){\n  count++;\n  document.getElementById("c").textContent = count;\n});`],
+  ["Input & output","prompt/alert, form inputs, console.log, textContent.","<input id='i' placeholder='Name'><button id='b'>Go</button><p id='o'></p>","",`document.getElementById("b").onclick = function(){\n  let n = document.getElementById("i").value;\n  console.log(n);\n  document.getElementById("o").textContent = "Hi " + n;\n};`]
+ ]
+};
+const fundStore = [];
+Object.keys(F).forEach((pid) => {
+  let html = "";
+  F[pid].forEach((it) => {
+    const idx = fundStore.push(it) - 1;
+    const code = [it[2] && "<!-- HTML -->\n" + it[2], it[3] && "/* CSS */\n" + it[3], it[4] && "// JS\n" + it[4]].filter(Boolean).join("\n\n");
+    html += `<div class="card" style="margin-bottom:1rem"><h4>${it[0]}</h4><p>${it[1]}</p><pre>${esc(code)}</pre><button class="btn" data-try="${idx}">Try it ▶</button></div>`;
+  });
+  if (pid === "pCss") html = `<div class="card" style="margin-bottom:1rem"><h4>Box Model Diagram</h4><svg viewBox="0 0 400 240" width="100%" style="max-width:480px"><rect x="5" y="5" width="390" height="230" fill="#f472b622" stroke="#f472b6" stroke-dasharray="5 4"/><text x="15" y="24" font-size="13">margin</text><rect x="40" y="35" width="320" height="170" fill="#fbbf2422" stroke="#fbbf24" stroke-width="4"/><text x="50" y="54" font-size="13">border</text><rect x="60" y="62" width="280" height="118" fill="#34d39922" stroke="#34d399"/><text x="70" y="80" font-size="13">padding</text><rect x="110" y="95" width="180" height="60" fill="#22d3ee33" stroke="#22d3ee"/><text x="200" y="130" text-anchor="middle" font-size="15">content</text></svg></div>` + html;
+  $(pid).innerHTML = html;
+});
+document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach((x) => x.classList.remove("active"));
+  t.classList.add("active"); $(t.dataset.p).classList.add("active");
+});
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (b) { const it = fundStore[+b.dataset.try]; tryIt(it[2], it[3], it[4]); } });
+
+/* exercises */
+const EX = [
+ { t:"1. Personal Intro Page", p:"Create an intro page with an h1 containing your name, a paragraph about you, and a list of 3 hobbies.", sample:"Input: none · Expected: a heading with your name, a paragraph, and a bulleted list of 3 hobbies.",
+   start:`<!-- Write your intro page -->\n<h1>Your Name</h1>\n`, sol:`<h1>Maya Manzi</h1>\n<p>I am a CS 125 student learning web development.</p>\n<ul>\n  <li>Coding</li>\n  <li>Music</li>\n  <li>Hiking</li>\n</ul>` },
+ { t:"2. CSS Styling", p:"Style the card: dark background, white text, rounded corners, padding, and a shadow. Center it on the page.", sample:"Expected: a centered dark rounded card with a shadow.",
+   start:`<style>\n.card { /* add styles */ }\n</style>\n<div class="card">Style me!</div>`, sol:`<style>\nbody{display:flex;justify-content:center;padding:40px;font-family:sans-serif}\n.card{background:#1e1b4b;color:#fff;border-radius:16px;padding:30px;box-shadow:0 10px 25px rgba(0,0,0,.3)}\n</style>\n<div class="card">Style me!</div>` },
+ { t:"3. Simple Calculator", p:"Read two numbers and show their sum, difference, product and quotient.", sample:"Input: 8 and 2 · Expected: Sum 10, Difference 6, Product 16, Quotient 4",
+   start:`<input id="a" type="number" value="8"> <input id="b" type="number" value="2">\n<button id="go">Calculate</button>\n<pre id="out"></pre>\n<script>\n// your code here\n<\/script>`, sol:`<input id="a" type="number" value="8"> <input id="b" type="number" value="2">\n<button id="go">Calculate</button>\n<pre id="out"></pre>\n<script>\ndocument.getElementById("go").onclick = function(){\n  let a = Number(document.getElementById("a").value);\n  let b = Number(document.getElementById("b").value);\n  document.getElementById("out").textContent =\n    "Sum " + (a+b) + "\\nDifference " + (a-b) + "\\nProduct " + (a*b) + "\\nQuotient " + (b === 0 ? "undefined" : a/b);\n};\n<\/script>` },
+ { t:"4. Grade Calculator", p:"Criteria: 90–100 = A, 80–89 = B, 70–79 = C, 60–69 = D, below 60 = F. Reject values outside 0–100.", sample:"Input: 85 · Expected: Grade B   |   Input: 105 · Expected: Invalid score",
+   start:`<input id="s" type="number" value="85"><button id="go">Grade</button>\n<p id="out"></p>\n<script>\n// use if / else if / else\n<\/script>`, sol:`<input id="s" type="number" value="85"><button id="go">Grade</button>\n<p id="out"></p>\n<script>\ndocument.getElementById("go").onclick = function(){\n  let s = Number(document.getElementById("s").value);\n  let g;\n  if (s < 0 || s > 100) g = "Invalid score";\n  else if (s >= 90) g = "Grade A";\n  else if (s >= 80) g = "Grade B";\n  else if (s >= 70) g = "Grade C";\n  else if (s >= 60) g = "Grade D";\n  else g = "Grade F";\n  document.getElementById("out").textContent = g;\n};\n<\/script>` },
+ { t:"5. To-Do List", p:"Let the user type a task and add it to a list. Clicking a task removes it.", sample:"Input: \"Study\" then Add · Expected: \"Study\" appears in the list; clicking it removes it.",
+   start:`<input id="t" placeholder="Task"><button id="add">Add</button>\n<ul id="list"></ul>\n<script>\n// your code here\n<\/script>`, sol:`<input id="t" placeholder="Task"><button id="add">Add</button>\n<ul id="list"></ul>\n<script>\ndocument.getElementById("add").onclick = function(){\n  let v = document.getElementById("t").value.trim();\n  if (!v) return;\n  let li = document.createElement("li");\n  li.textContent = v;\n  li.onclick = function(){ li.remove(); };\n  document.getElementById("list").appendChild(li);\n  document.getElementById("t").value = "";\n};\n<\/script>` }
+];
+let exHtml = "";
+EX.forEach((e,i) => {
+  exHtml += `<div class="card" style="margin-bottom:1.2rem"><h3>${e.t}</h3><p><b>Problem:</b> ${esc(e.p)}</p><p><b>Sample:</b> ${esc(e.sample)}</p><textarea id="exc${i}" spellcheck="false"></textarea><div><button class="btn" data-ex="run" data-i="${i}">▶ Run</button><button class="btn ghost" data-ex="reset" data-i="${i}">↺ Reset</button><button class="btn ghost" data-ex="sol" data-i="${i}">💡 Show solution</button></div><iframe class="out" id="exo${i}" sandbox="allow-scripts allow-modals" title="Exercise ${i+1} output" style="min-height:180px"></iframe></div>`;
+});
+$("exList").innerHTML = exHtml;
+EX.forEach((e,i) => { $("exc"+i).value = e.start; });
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-ex]"); if (!b) return;
+  const i = +b.dataset.i, act = b.dataset.ex;
+  if (act === "reset") $("exc"+i).value = EX[i].start;
+  if (act === "sol") $("exc"+i).value = EX[i].sol;
+  $("exo"+i).srcdoc = "<!DOCTYPE html><html><body style='font-family:sans-serif'>" + $("exc"+i).value + "</body></html>";
+});
+
+/* flowchart */
+const fcLines = ["// Start", "let num = Number(input);       // Input", "let r = num % 2;               // Process", "if (r === 0) {                 // Decision", "  output(\"Even\");             // Output (Yes)", "} else {", "  output(\"Odd\");              // Output (No)", "}", "// End"];
+const fcMap = { n0:0, n1:1, n2:2, n3:3, n4:4, n5:6, n6:8 };
+function renderCode(active){ $("fcCode").innerHTML = fcLines.map((l,i) => i === active ? `<span style="background:#fbbf2444;color:#fff">${esc(l)}</span>` : esc(l)).join("\n"); }
+renderCode(-1);
+let fcPath = [], fcI = 0, fcTimer = null;
+function fcClear(){ document.querySelectorAll(".fc-node").forEach((n) => n.classList.remove("hl")); }
+function fcBuild(){ const n = Number($("fcNum").value); const even = n % 2 === 0; fcPath = [["n0","Start"],["n1","Input: num = " + n],["n2","Process: r = " + n + " % 2 = " + (n % 2)],["n3","Decision: r === 0? " + (even ? "Yes" : "No")],[even?"n4":"n5","Output: " + n + " is " + (even?"Even":"Odd")],["n6","End"]]; fcI = 0; }
+function fcStep(){ if ($("fcNum").value === "" || isNaN(Number($("fcNum").value))) { $("fcOut").textContent = "Enter a valid number."; return false; } if (fcI === 0 || fcI >= fcPath.length) fcBuild(); fcClear(); const s = fcPath[fcI]; $(s[0]).classList.add("hl"); renderCode(fcMap[s[0]]); $("fcOut").textContent = "Step " + (fcI+1) + "/" + fcPath.length + ": " + s[1]; fcI++; return fcI < fcPath.length; }
+$("fcStep").onclick = () => { clearInterval(fcTimer); fcStep(); };
+$("fcRun").onclick = () => { clearInterval(fcTimer); fcI = 0; fcStep(); fcTimer = setInterval(() => { if (!fcStep()) clearInterval(fcTimer); }, 900); };
+$("fcReset").onclick = () => { clearInterval(fcTimer); fcI = 0; fcClear(); renderCode(-1); $("fcOut").textContent = "Reset. Press Step to begin."; };
+$("fcNum").oninput = () => { fcI = 0; };
+let g = ""; const gs = [["≥ 90?","A"],["≥ 80?","B"],["≥ 70?","C"],["≥ 60?","D"]];
+gs.forEach((d,i) => { const x = 110 + i*150;
+  g += `<polygon points="${x+60},130 ${x+120},170 ${x+60},210 ${x},170" fill="#fbbf2422" stroke="#fbbf24" stroke-width="2"/><text x="${x+60}" y="175" text-anchor="middle" font-size="13">${d[0]}</text>`;
+  g += `<polygon points="${x+30},245 ${x+110},245 ${x+95},280 ${x+15},280" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="${x+62}" y="268" text-anchor="middle" font-size="13">Grade ${d[1]}</text>`;
+  g += `<line x1="${x+60}" y1="210" x2="${x+60}" y2="243" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/><text x="${x+66}" y="230" font-size="11" style="fill:#34d399">Yes</text>`;
+  g += `<line x1="${x+120}" y1="170" x2="${x+148}" y2="170" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/><text x="${x+122}" y="162" font-size="11" style="fill:#f87171">No</text>`; });
+g += `<polygon points="720,150 795,150 780,190 705,190" fill="#7c5cff33" stroke="#7c5cff" stroke-width="2"/><text x="750" y="175" text-anchor="middle" font-size="13">Grade F</text><ellipse cx="750" cy="60" rx="45" ry="22" fill="#f8717133" stroke="#f87171" stroke-width="2"/><text x="750" y="66" text-anchor="middle">End</text><line x1="750" y1="150" x2="750" y2="85" stroke="#22d3ee" stroke-width="2" marker-end="url(#ar)"/>`;
+$("gradeFc").innerHTML = g;
+
+/* videos */
+const V = [
+ ["qz0aGYrrlhU","HTML Tutorial for Beginners","Programming with Mosh","A complete beginner introduction to HTML: elements, attributes, structure and building your first page.",["HTML elements are nested and form a tree the browser renders.","Semantic tags improve accessibility and SEO.","Attributes like href, src and alt give elements extra meaning."]],
+ ["OXGznpKZ_sA","CSS Tutorial – Full Course for Beginners","freeCodeCamp","Covers selectors, the box model, colors, typography, positioning, flexbox and responsive layout.",["Every element is a box: content, padding, border, margin.","Specificity and the cascade decide which rule wins.","Flexbox and media queries make layouts responsive."]],
+ ["W6NZfCO5SIk","JavaScript Tutorial for Beginners","Programming with Mosh","Variables, types, operators, functions and objects — the foundations of JavaScript.",["Use let and const instead of var.","Functions package logic into reusable pieces.","Objects group related data and behavior together."]],
+ ["y17RuWkWdn8","Learn DOM Manipulation in 18 Minutes","Web Dev Simplified","How to select, create, modify and remove elements on a page with JavaScript.",["querySelector selects elements with CSS selectors.","textContent is safer than innerHTML for plain text.","append/remove let you build dynamic UIs like to-do lists."]]
+];
+$("vidGrid").innerHTML = V.map((v) => `<div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/${v[0]}" title="${esc(v[1])}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h4>${esc(v[1])}</h4><p style="color:var(--s);font-size:.85rem">by ${esc(v[2])}</p><p>${esc(v[3])}</p><h4>What I Learned</h4><ul>${v[4].map((x) => "<li>" + esc(x) + "</li>").join("")}</ul></div>`).join("");
+
+/* quiz */
+const Q = [
+ ["Which stage of program development comes right after designing the algorithm?",["Testing","Coding","Maintenance","Documentation"],1,"After design, you code (write) the program, then test it."],
+ ["In IPO, what does prompt() represent?",["Input","Process","Output","Storage"],0,"prompt() collects data from the user — that is input."],
+ ["Which language controls the structure of a web page?",["CSS","JavaScript","HTML","Python"],2,"HTML defines structure; CSS styles; JS adds behavior."],
+ ["Which HTML element is semantic?",["<div>","<span>","<article>","<b>"],2,"<article> describes its meaning; div/span are generic."],
+ ["What is the correct order of the CSS box model from inside out?",["margin, border, padding, content","content, padding, border, margin","content, border, padding, margin","padding, content, border, margin"],1,"Content → padding → border → margin."],
+ ["Which CSS property makes a container a flexbox?",["display: grid","position: flex","display: flex","flex: container"],2,"display: flex turns on flexbox layout."],
+ ["What does a media query do?",["Plays video","Applies CSS based on screen conditions","Loads fonts","Queries a database"],1,"@media applies styles when conditions like max-width are met."],
+ ["Which keyword declares a variable that cannot be reassigned?",["var","let","const","static"],2,"const creates a binding that cannot be reassigned."],
+ ["What is 10 % 3 in JavaScript?",["3","1","0.3","30"],1,"% is remainder: 10 ÷ 3 leaves 1."],
+ ["Which is the back end responsible for?",["Button colors","Server logic and databases","Fonts","Animations"],1,"Back end runs on servers handling data and logic."],
+ ["In a flowchart, which symbol represents a decision?",["Rectangle","Oval","Diamond","Parallelogram"],2,"Diamonds are decisions; ovals start/end; parallelograms I/O; rectangles processes."],
+ ["Which method attaches a click handler to an element?",["addEventListener","onClickHandler","attachClick","listen"],0,"element.addEventListener(\"click\", fn) registers events."]
+];
+function renderQuiz(){
+  $("quizBox").innerHTML = Q.map((q,i) => `<div class="q"><p><b>${i+1}. ${esc(q[0])}</b></p>${q[1].map((o,j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<div class="fb" id="fb${i}"></div></div>`).join("");
+  $("quizScore").textContent = "Answer all 12 questions, then submit.";
+}
+renderQuiz();
+$("quizSubmit").onclick = () => {
+  let score = 0, answered = 0;
+  Q.forEach((q,i) => { const sel = document.querySelector(`input[name="q${i}"]:checked`); const fb = $("fb"+i);
+    if (!sel) { fb.innerHTML = `<span class="wrong">Not answered.</span> Correct: ${esc(q[1][q[2]])}. ${esc(q[3])}`; return; }
+    answered++; if (+sel.value === q[2]) { score++; fb.innerHTML = `<span class="right">✔ Correct!</span> ${esc(q[3])}`; } else fb.innerHTML = `<span class="wrong">✘ Incorrect.</span> Correct: ${esc(q[1][q[2]])}. ${esc(q[3])}`; });
+  const pct = Math.round(score/Q.length*100);
+  $("quizScore").textContent = "Score: " + score + "/" + Q.length + " (" + pct + "%) — " + (pct>=90?"Excellent!":pct>=70?"Good job!":"Keep practicing!") + (answered<Q.length ? " (" + (Q.length-answered) + " unanswered)" : "");
+};
+$("quizRestart").onclick = () => { renderQuiz(); $("quiz").scrollIntoView(); };
+
+/* chatbot */
+const KB = [
+ [["html","hypertext","markup"],"HTML (HyperText Markup Language) defines the structure of a page using elements like <h1>, <p>, <a>, <img>."],
+ [["css","style","stylesheet"],"CSS styles HTML: colors, fonts, spacing, layout. Link it with <link rel=\"stylesheet\" href=\"style.css\">."],
+ [["javascript","js"],"JavaScript adds behavior: reacting to clicks, changing the page, calculating values."],
+ [["flexbox","flex"],"Flexbox is 1-D layout. Use display:flex on a parent, then justify-content (main axis) and align-items (cross axis)."],
+ [["grid"],"CSS Grid is 2-D layout: display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;"],
+ [["box","model","padding","margin"],"Box model: content → padding (inside) → border → margin (outside). Use box-sizing:border-box to include padding in width."],
+ [["responsive","media","query","mobile"],"Responsive design: use relative units, flex/grid, and @media (max-width:600px){...} to adapt to screens. Include the viewport meta tag."],
+ [["selector","class","id"],"Selectors: p (element), .name (class), #name (id), div p (descendant), a:hover (pseudo-class)."],
+ [["variable","let","const","var"],"Use const by default, let if the value changes. Avoid var (function-scoped, hoisted)."],
+ [["function","return","arrow"],"Functions: function add(a,b){ return a+b; } or const add = (a,b) => a+b;"],
+ [["loop","for","while"],"Loops repeat code: for (let i=0;i<5;i++){...}, while(cond){...}, for (const x of arr){...}."],
+ [["if","else","condition","conditional"],"Conditionals: if (x>10) {...} else if (x>5) {...} else {...}. Use === for strict comparison."],
+ [["array","list","push"],"Arrays: let a=[1,2,3]; a.push(4); a.length; a.map(fn); a.filter(fn); a.forEach(fn)."],
+ [["object","key","property"],"Objects store key/value pairs: let s={name:\"Maya\"}; s.name; s[\"name\"]."],
+ [["dom","queryselector","getelementbyid","document"],"The DOM is the page as objects. document.querySelector(\"#id\") selects; .textContent / .style / .classList modify."],
+ [["event","click","listener","addeventlistener"],"Events: btn.addEventListener(\"click\", function(){ ... }); Others: input, submit, keydown, mouseover."],
+ [["form","input","submit"],"Forms collect input. In JS read input.value, and call e.preventDefault() in submit handlers to stop page reload."],
+ [["prompt","alert","console","output"],"Input/output: prompt() asks, alert() shows, console.log() prints to DevTools, element.textContent writes to the page."],
+ [["ipo","process"],"IPO = Input, Process, Output. E.g. read two numbers (input), add them (process), display the sum (output)."],
+ [["flowchart","diagram","symbol"],"Flowchart symbols: oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision, arrows = flow."],
+ [["stage","development","cycle","sdlc"],"7 stages: define, analyze, design, code, test/debug, document, maintain."],
+ [["front","back","end","server"],"Front end = browser (HTML/CSS/JS). Back end = server code, databases, APIs (Node.js, Python, etc.)."],
+ [["semantic","header","nav","footer"],"Semantic HTML (<header>, <nav>, <main>, <section>, <article>, <footer>) improves accessibility and SEO."],
+ [["image","img","alt"],"Images: <img src=\"pic.jpg\" alt=\"description\">. If it doesn't show, check the path and file name case."],
+ [["link","href","anchor"],"Links: <a href=\"page.html\">Text</a>. Add target=\"_blank\" to open in a new tab."],
+ [["table"],"Tables: <table><tr><th>Head</th></tr><tr><td>Cell</td></tr></table>. Use for tabular data, not layout."],
+ [["undefined","not","function","typeerror"],"\"X is not a function\" / TypeError: you called something that isn't a function — check spelling, capitalization (getElementById), and that the object exists."],
+ [["null","cannot","read","properties"],"\"Cannot read properties of null\": your selector found nothing. Check the id, and run the script after the HTML loads (put <script> at the end of body or use defer)."],
+ [["syntaxerror","unexpected","token","bracket"],"SyntaxError / Unexpected token: usually a missing ), }, quote or comma. Check matching brackets near the reported line."],
+ [["referenceerror","defined"],"ReferenceError: X is not defined — the variable wasn't declared or is out of scope, or is misspelled."],
+ [["nan","number","parse"],"NaN means 'Not a Number' — often from input.value strings. Convert with Number(x) or parseFloat(x)."],
+ [["css","not","working","apply"],"CSS not applying? Check the link path, selector spelling, specificity, missing semicolons/braces, and browser cache (hard refresh)."],
+ [["center","centre","align"],"Center with flexbox: parent{display:flex;justify-content:center;align-items:center;} or text-align:center for text."],
+ [["color","colour","hex","rgb"],"Colors: named (red), hex (#7c5cff), rgb(124,92,255), hsl(252,100%,68%)."],
+ [["font","typography"],"Fonts: font-family:\"Inter\",sans-serif; font-size:1rem; font-weight:600. Import Google Fonts with a <link>."]
+];
+function explainCode(code){
+  const lines = code.split("\n").filter((l) => l.trim());
+  const out = lines.slice(0,25).map((l,i) => {
+    const t = l.trim(); let d = "Statement / content.";
+    if (/^<!DOCTYPE/i.test(t)) d = "Declares an HTML5 document.";
+    else if (/^<\/?script/i.test(t)) d = "Starts/ends a JavaScript block.";
+    else if (/^<\/?style/i.test(t)) d = "Starts/ends an internal CSS block.";
+    else if (/^<\//.test(t)) d = "Closing HTML tag.";
+    else if (/^<h[1-6]/i.test(t)) d = "A heading element.";
+    else if (/^<p/i.test(t)) d = "A paragraph element.";
+    else if (/^<a /i.test(t)) d = "A hyperlink.";
+    else if (/^<img/i.test(t)) d = "Displays an image.";
+    else if (/^<(input|button|form)/i.test(t)) d = "A form control for user input/interaction.";
+    else if (/^<(div|section|header|footer|nav|main|ul|ol|li)/i.test(t)) d = "A container/structural HTML element.";
+    else if (/^\/\/|^\/\*/.test(t)) d = "A comment (ignored by the computer).";
+    else if (/^(let|const|var)\s/.test(t)) d = "Declares a variable" + (/prompt\(/.test(t) ? " and gets INPUT from the user with prompt()." : /=/.test(t) ? " and assigns a value." : ".");
+    else if (/^function|=>/.test(t)) d = "Defines a function.";
+    else if (/^if\s*\(|^else/.test(t)) d = "A conditional branch (decision).";
+    else if (/^(for|while)\s*\(/.test(t)) d = "A loop that repeats code.";
+    else if (/alert\(|console\.log\(/.test(t)) d = "OUTPUT: shows a value to the user/console.";
+    else if (/addEventListener|\.onclick/.test(t)) d = "Attaches an event handler.";
+    else if (/document\.|querySelector|getElementById/.test(t)) d = "Uses the DOM to select or change the page.";
+    else if (/return/.test(t)) d = "Returns a value from a function.";
+    else if (/^[}\])]/.test(t)) d = "Closes a block.";
+    else if (/[{]$/.test(t) && /[.#a-z]/i.test(t)) d = "A CSS rule selector opening a block.";
+    else if (/^[a-z-]+\s*:.*;?$/i.test(t)) d = "A CSS property: value declaration.";
+    return "Line " + (i+1) + ": " + t + "\n   → " + d;
+  });
+  return "Here's a line-by-line explanation:\n\n" + out.join("\n") + (lines.length > 25 ? "\n…(first 25 lines shown)" : "");
+}
+function reply(text){
+  const low = text.toLowerCase();
+  if (/[<{};]/.test(text) && text.split("\n").length > 1 || /^explain/.test(low) && /[<{;(]/.test(text)) return explainCode(text.replace(/^explain:?/i,""));
+  if (/^(hi|hello|hey)\b/.test(low)) return "Hi" + (saved ? " " + saved : "") + "! Ask me about HTML, CSS, JavaScript, errors, or paste code to explain.";
+  const words = low.match(/[a-z]+/g) || [];
+  let best = null, bs = 0;
+  KB.forEach((k) => { let s = 0; k[0].forEach((kw) => { if (words.indexOf(kw) >= 0) s += 2; else if (low.indexOf(kw) >= 0) s += 1; }); if (s > bs) { bs = s; best = k; } });
+  return best ? best[1] : "I'm not sure yet. Try asking about flexbox, grid, the box model, variables, loops, events, the DOM, or paste code to explain.";
+}
+function addMsg(t, who){ const d = document.createElement("div"); d.className = "msg " + who; d.textContent = t; $("chatlog").appendChild(d); $("chatlog").scrollTop = 1e9; }
+addMsg("Hello! I'm your local Web Dev helper 🤖. Ask a question or paste code.", "b");
+function send(){ const t = $("chatIn").value.trim(); if (!t) return; addMsg(t,"u"); $("chatIn").value = ""; setTimeout(() => addMsg(reply(t),"b"), 300); }
+$("chatSend").onclick = send;
+$("chatIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+})();
+</script>
+</body>
+</html>

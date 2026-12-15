@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 12: Database Learning Website | Maya Manzi CS 125</title>
+<meta name="description" content="Interactive database learning website by Maya Manzi (CS 125): database basics, interactive student table, SQL simulator, database types, videos, quiz and AI chatbot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d17;--bg2:#121527;--card:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--tx:#e6e8f2;--mu:#9aa0bd;--a1:#7c5cff;--a2:#22d3ee;--a3:#f472b6;--ok:#34d399;--bad:#f87171;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:radial-gradient(circle at 15% 0%,#1d1640 0,transparent 45%),radial-gradient(circle at 90% 20%,#0d2a3a 0,transparent 40%),var(--bg);color:var(--tx);line-height:1.6}
+a{color:var(--a2)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,13,23,.75);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;font-size:1.15rem}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{color:var(--mu);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.9rem;transition:.2s}
+.links a:hover{color:#fff;background:var(--card)}
+header{max-width:1200px;margin:auto;padding:80px 20px 40px;text-align:center}
+header h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;background:linear-gradient(90deg,#fff,var(--a2),var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mu);margin-top:14px;font-size:1.1rem}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;color:var(--a2);font-size:.85rem;margin-bottom:18px;background:var(--card)}
+section{max-width:1200px;margin:auto;padding:60px 20px}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:8px}
+h2 span{color:var(--a1)}
+h3{margin:10px 0 6px}
+.sub{color:var(--mu);margin-bottom:28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5);box-shadow:0 10px 30px rgba(124,92,255,.15)}
+.icon{font-size:2rem}
+.mu{color:var(--mu)}
+ul.l{padding-left:20px;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+th{background:rgba(124,92,255,.15);color:#fff;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--a2)}
+tr:hover td{background:rgba(255,255,255,.03)}
+input,select,textarea{background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;border-radius:10px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);border-color:transparent}
+.btn{background:linear-gradient(135deg,var(--a1),#5b8cff);color:#fff;border:0;padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.g{background:var(--card);border:1px solid var(--bd)}
+.btn.d{background:linear-gradient(135deg,#ef4444,#f472b6)}
+.btn.s{padding:5px 10px;font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.row>.btn{flex:0}
+.msg{min-height:24px;margin-top:8px;font-size:.92rem}
+.msg.e{color:var(--bad)}.msg.o{color:var(--ok)}
+.note{border-left:4px solid var(--a2);background:rgba(34,211,238,.07);padding:12px 16px;border-radius:8px;margin:14px 0;color:var(--mu)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(124,92,255,.2);color:#c4b5fd;font-size:.8rem}
+code,pre,.mono{font-family:"JetBrains Mono",monospace}
+pre{background:#070912;border:1px solid var(--bd);padding:14px;border-radius:10px;overflow-x:auto;color:#a5f3fc;font-size:.88rem}
+.console{background:#070912;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.console-h{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#0f1222;border-bottom:1px solid var(--bd);font-size:.85rem;color:var(--mu)}
+.dot{width:11px;height:11px;border-radius:50%}
+.console textarea{background:transparent;border:0;border-radius:0;min-height:110px;color:#a5f3fc;font-family:"JetBrains Mono",monospace}
+#sqlOut{padding:14px;border-top:1px solid var(--bd)}
+.vid{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--a1)}
+.opt.c{border-color:var(--ok);background:rgba(52,211,153,.12)}
+.opt.w{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .4s}
+#chatLog{height:380px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;animation:pop .25s}
+.b.u{align-self:flex-end;background:linear-gradient(135deg,var(--a1),#5b8cff)}
+.b.a{align-self:flex-start;background:var(--bg2);border:1px solid var(--bd)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--mu);padding:5px 10px;border-radius:99px;cursor:pointer;font-size:.82rem}
+.chip:hover{color:#fff;border-color:var(--a1)}
+.stat{font-size:2rem;font-weight:800;color:var(--a2)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--mu);padding:40px 20px;border-top:1px solid var(--bd)}
+@media(max-width:640px){.links{margin-left:0}header{padding-top:50px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+<a class="logo" href="index.html">← Maya Manzi</a>
+<div class="links">
+<a href="index.html" id="nav-home">Home</a><a href="#intro">Intro</a><a href="#table">Table</a><a href="#structure">Structure</a><a href="#sql">SQL</a><a href="#types">Types</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a><a href="#chat">AI Bot</a>
+</div></div></nav>
+
+<header>
+<span class="badge">CS 125 • Assignment 12</span>
+<h1>Assignment 12: Database Learning Website</h1>
+<p>By Maya Manzi — an interactive guide to databases, SQL and data design.</p>
+</header>
+
+<main>
+<!-- 1 INTRO -->
+<section id="intro" class="reveal">
+<h2><span>01.</span> What is a Database?</h2>
+<p class="sub">An organized collection of structured data, stored electronically so it can be easily accessed, managed and updated.</p>
+<div class="grid">
+<div class="card"><div class="icon">🗄️</div><h3>Definition</h3><p class="mu">A database stores related information (like students, orders or patients) in an organized way so computers can find, sort and change it quickly.</p></div>
+<div class="card"><div class="icon">⭐</div><h3>Why It Matters</h3><p class="mu">Databases keep data accurate, secure and shared. They let millions of users read and write at once without losing or duplicating information.</p></div>
+<div class="card"><div class="icon">⚙️</div><h3>DBMS</h3><p class="mu">A Database Management System (MySQL, PostgreSQL, Oracle, MongoDB) is the software that creates, queries, secures and backs up a database.</p></div>
+</div>
+<h3 style="margin-top:34px">Database vs Spreadsheet</h3>
+<div class="tw"><table>
+<tr><th>Feature</th><th>Spreadsheet</th><th>Database</th></tr>
+<tr><td>Size</td><td>Thousands of rows</td><td>Millions to billions of rows</td></tr>
+<tr><td>Users</td><td>Few at a time</td><td>Many concurrent users</td></tr>
+<tr><td>Integrity</td><td>Easy to type bad data</td><td>Rules, data types, keys enforce correctness</td></tr>
+<tr><td>Relationships</td><td>Hard to link sheets</td><td>Tables linked by primary/foreign keys</td></tr>
+<tr><td>Querying</td><td>Formulas &amp; filters</td><td>Powerful SQL queries</td></tr>
+<tr><td>Security</td><td>File-level password</td><td>User roles, permissions, auditing</td></tr>
+</table></div>
+<h3 style="margin-top:34px">Databases in Everyday Life</h3>
+<svg viewBox="0 0 800 300" style="width:100%;max-height:320px" role="img" aria-label="Diagram of a central database connected to everyday uses">
+<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<g stroke="#7c5cff" stroke-opacity=".5" stroke-width="2">
+<line x1="400" y1="150" x2="110" y2="60"/><line x1="400" y1="150" x2="110" y2="240"/><line x1="400" y1="150" x2="400" y2="40"/><line x1="400" y1="150" x2="400" y2="265"/><line x1="400" y1="150" x2="690" y2="60"/><line x1="400" y1="150" x2="690" y2="240"/></g>
+<circle cx="400" cy="150" r="52" fill="url(#gg)"/><text x="400" y="146" text-anchor="middle" font-size="26">🗄️</text><text x="400" y="172" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">DATABASE</text>
+<g font-size="14" fill="#e6e8f2" text-anchor="middle">
+<rect x="40" y="35" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="110" y="65">🎓 University</text>
+<rect x="40" y="215" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="110" y="245">🏦 Banking</text>
+<rect x="330" y="10" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="400" y="40">🛒 Shopping</text>
+<rect x="330" y="240" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="400" y="270">📚 Library</text>
+<rect x="620" y="35" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="690" y="65">🏥 Hospital</text>
+<rect x="620" y="215" width="140" height="50" rx="12" fill="#121527" stroke="#333a5c"/><text x="690" y="245">💬 Social Media</text></g>
+</svg>
+<div class="grid" style="margin-top:20px">
+<div class="card"><div class="icon">🎓</div><h3>University</h3><p class="mu">Student records, courses, grades, enrollment and financial aid.</p></div>
+<div class="card"><div class="icon">🏦</div><h3>Banking</h3><p class="mu">Accounts, balances and every transaction, with strict accuracy.</p></div>
+<div class="card"><div class="icon">🛒</div><h3>Online Shopping</h3><p class="mu">Product catalogs, inventory, carts, orders and reviews.</p></div>
+<div class="card"><div class="icon">🏥</div><h3>Hospital</h3><p class="mu">Patient histories, appointments, prescriptions and billing.</p></div>
+<div class="card"><div class="icon">💬</div><h3>Social Media</h3><p class="mu">Profiles, posts, likes, follows and messages for billions of users.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Library</h3><p class="mu">Books, members, loans, due dates and reservations.</p></div>
+</div>
+</section>
+
+<!-- 2 TABLE -->
+<section id="table" class="reveal">
+<h2><span>02.</span> Interactive Student Database</h2>
+<p class="sub">Add, edit, delete, search, sort and filter records like a real database.</p>
+<div class="note">💾 <b>Storage note:</b> this table is saved in your <b>browser's localStorage</b> — data stays on this device only, persists after refresh, and is not sent to any server. Use <b>Reset</b> to restore the original data.</div>
+<div class="card" style="margin-bottom:18px">
+<h3 id="formTitle">Add Student</h3>
+<div class="row" style="margin-top:10px">
+<input id="fId" placeholder="ID (e.g. 006)" maxlength="10">
+<input id="fName" placeholder="Full name" maxlength="60">
+<input id="fMajor" placeholder="Major" maxlength="60">
+<button class="btn" id="saveBtn">Add</button>
+<button class="btn g" id="cancelBtn" style="display:none">Cancel</button>
+</div>
+<div class="msg" id="formMsg"></div>
+</div>
+<div class="row" style="margin-bottom:14px">
+<input id="search" placeholder="🔍 Search by ID, name or major...">
+<select id="majorFilter"><option value="">All majors</option></select>
+<button class="btn d" id="resetBtn">Reset Data</button>
+</div>
+<p class="mu" style="margin-bottom:10px">Showing <b id="shown">0</b> of <b id="total">0</b> students</p>
+<div class="tw"><table>
+<thead><tr><th class="sort" data-k="id">ID ⇅</th><th class="sort" data-k="name">Name ⇅</th><th class="sort" data-k="major">Major ⇅</th><th>Actions</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+</section>
+
+<!-- 3 STRUCTURE -->
+<section id="structure" class="reveal">
+<h2><span>03.</span> Database Structure</h2>
+<p class="sub">The building blocks of a relational database.</p>
+<div class="grid">
+<div class="card"><h3>📋 Tables</h3><p class="mu">A table holds data about one kind of thing (an entity), such as Students or Majors.</p></div>
+<div class="card"><h3>↔️ Rows &amp; Columns</h3><p class="mu">Columns define attributes (Name, Major). Rows hold one entry each.</p></div>
+<div class="card"><h3>🧾 Records &amp; Fields</h3><p class="mu">A record is a full row (one student). A field is a single value in that row.</p></div>
+<div class="card"><h3>🔑 Primary Key</h3><p class="mu">A column whose value is unique for every row, e.g. StudentID. It can never be empty.</p></div>
+<div class="card"><h3>🔗 Foreign Key</h3><p class="mu">A column that points to another table's primary key, e.g. Students.MajorID → Majors.MajorID.</p></div>
+<div class="card"><h3>🕸️ Relationships</h3><p class="mu">One-to-one, one-to-many, many-to-many. One major has many students.</p></div>
+</div>
+<div class="grid" style="margin-top:24px">
+<div><h3>Students</h3><div class="tw"><table>
+<tr><th>ID 🔑</th><th>Name</th><th>MajorID 🔗</th></tr>
+<tr><td>001</td><td>John Smith</td><td>CS01</td></tr><tr><td>002</td><td>Jane Doe</td><td>IT01</td></tr><tr><td>003</td><td>Michael Brown</td><td>DS01</td></tr><tr><td>004</td><td>Emily Wilson</td><td>CS01</td></tr></table></div></div>
+<div><h3>Majors</h3><div class="tw"><table>
+<tr><th>MajorID 🔑</th><th>Name</th></tr>
+<tr><td>CS01</td><td>Computer Science</td></tr><tr><td>IT01</td><td>Information Technology</td></tr><tr><td>DS01</td><td>Data Science</td></tr></table></div></div>
+</div>
+<h3 style="margin-top:28px">One-to-Many Relationship</h3>
+<svg viewBox="0 0 760 260" style="width:100%;max-height:300px" role="img" aria-label="One major relates to many students">
+<rect x="30" y="60" width="220" height="140" rx="14" fill="#121527" stroke="#7c5cff" stroke-width="2"/>
+<rect x="30" y="60" width="220" height="38" rx="14" fill="#7c5cff"/><text x="140" y="85" text-anchor="middle" fill="#fff" font-weight="700">Majors</text>
+<text x="50" y="128" fill="#fde68a" font-size="14">🔑 MajorID (PK)</text><text x="50" y="160" fill="#e6e8f2" font-size="14">Name</text>
+<rect x="510" y="50" width="220" height="160" rx="14" fill="#121527" stroke="#22d3ee" stroke-width="2"/>
+<rect x="510" y="50" width="220" height="38" rx="14" fill="#0891b2"/><text x="620" y="75" text-anchor="middle" fill="#fff" font-weight="700">Students</text>
+<text x="530" y="116" fill="#fde68a" font-size="14">🔑 ID (PK)</text><text x="530" y="146" fill="#e6e8f2" font-size="14">Name</text><text x="530" y="176" fill="#a5f3fc" font-size="14">🔗 MajorID (FK)</text>
+<path d="M250 124 C380 124 380 171 510 171" stroke="#f472b6" stroke-width="3" fill="none"/>
+<line x1="262" y1="112" x2="262" y2="136" stroke="#f472b6" stroke-width="3"/>
+<path d="M510 171 L492 159 M510 171 L492 183 M510 171 L492 171" stroke="#f472b6" stroke-width="3"/>
+<text x="268" y="108" fill="#f472b6" font-size="15" font-weight="700">1</text><text x="470" y="152" fill="#f472b6" font-size="15" font-weight="700">∞</text>
+<text x="380" y="235" text-anchor="middle" fill="#9aa0bd" font-size="14">One major → many students</text>
+</svg>
+</section>
+
+<!-- 4 SQL -->
+<section id="sql" class="reveal">
+<h2><span>04.</span> SQL Basics</h2>
+<p class="sub">SQL (Structured Query Language) is the standard language for talking to relational databases.</p>
+<div class="grid">
+<div class="card"><span class="pill">DDL</span><h3>CREATE TABLE</h3><p class="mu">Defines a new table and its columns.</p><pre>CREATE TABLE students (id TEXT, name TEXT, major TEXT);</pre></div>
+<div class="card"><span class="pill">DML</span><h3>INSERT</h3><p class="mu">Adds a new row.</p><pre>INSERT INTO students VALUES ('006','Ana Lee','Data Science');</pre></div>
+<div class="card"><span class="pill">Query</span><h3>SELECT</h3><p class="mu">Reads data from a table.</p><pre>SELECT name, major FROM students;</pre></div>
+<div class="card"><span class="pill">DML</span><h3>UPDATE</h3><p class="mu">Changes existing rows.</p><pre>UPDATE students SET major='Cybersecurity' WHERE id='002';</pre></div>
+<div class="card"><span class="pill">DML</span><h3>DELETE</h3><p class="mu">Removes rows.</p><pre>DELETE FROM students WHERE id='005';</pre></div>
+<div class="card"><span class="pill">Clause</span><h3>WHERE</h3><p class="mu">Filters which rows are affected.</p><pre>SELECT * FROM students WHERE major='Data Science';</pre></div>
+<div class="card"><span class="pill">Clause</span><h3>ORDER BY</h3><p class="mu">Sorts results ASC or DESC.</p><pre>SELECT * FROM students ORDER BY name DESC;</pre></div>
+</div>
+<h3 style="margin-top:30px">🧪 SQL Console <span class="pill">Simulation</span></h3>
+<div class="note">⚠️ This is a <b>simulated SQL console</b> written in JavaScript — not a real database engine. It supports a subset of SQL (CREATE TABLE, INSERT, SELECT, UPDATE, DELETE, WHERE with =, !=, &gt;, &lt;, LIKE, AND, ORDER BY, LIMIT) on the <b>students</b> table (columns: id, name, major). Changes affect the interactive table above.</div>
+<div class="row" style="margin-bottom:10px"><select id="sqlEx"><option value="">— Choose an example query —</option></select></div>
+<div class="console">
+<div class="console-h"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp; sql-simulator&gt; students</div>
+<textarea id="sqlIn" spellcheck="false">SELECT * FROM students ORDER BY name ASC;</textarea>
+<div class="row" style="padding:0 14px 14px"><button class="btn" id="runSql">▶ Run Query</button><button class="btn g" id="clearSql">Clear</button></div>
+<div id="sqlOut" class="mono mu">Results will appear here.</div>
+</div>
+</section>
+
+<!-- 5 TYPES -->
+<section id="types" class="reveal">
+<h2><span>05.</span> Types of Databases</h2>
+<p class="sub">Different problems need different data models.</p>
+<div class="grid" id="typesGrid"></div>
+<h3 style="margin-top:30px">Relational vs NoSQL</h3>
+<div class="tw"><table>
+<tr><th>Aspect</th><th>Relational (SQL)</th><th>NoSQL</th></tr>
+<tr><td>Data model</td><td>Tables with rows &amp; columns</td><td>Documents, key-value, graph, wide-column</td></tr>
+<tr><td>Schema</td><td>Fixed, defined in advance</td><td>Flexible / dynamic</td></tr>
+<tr><td>Query language</td><td>SQL</td><td>Varies by product (APIs, MQL, CQL)</td></tr>
+<tr><td>Scaling</td><td>Mostly vertical (bigger server)</td><td>Horizontal (more servers)</td></tr>
+<tr><td>Transactions</td><td>Strong ACID guarantees</td><td>Often eventual consistency (BASE)</td></tr>
+<tr><td>Best for</td><td>Banking, ERP, structured records</td><td>Big data, real-time apps, varied data</td></tr>
+<tr><td>Examples</td><td>MySQL, PostgreSQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, Neo4j</td></tr>
+</table></div>
+</section>
+
+<!-- 6 VIDEOS -->
+<section id="videos" class="reveal">
+<h2><span>06.</span> Video Learning Center</h2>
+<p class="sub">Hand-picked videos to deepen your understanding.</p>
+<div class="grid" id="vidGrid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"></div>
+</section>
+
+<!-- 7 QUIZ -->
+<section id="quiz" class="reveal">
+<h2><span>07.</span> Test Your Knowledge</h2>
+<p class="sub">12 multiple-choice questions with instant feedback.</p>
+<div class="card" id="quizBox" style="max-width:760px;margin:auto"></div>
+</section>
+
+<!-- 8 CHAT -->
+<section id="chat" class="reveal">
+<h2><span>08.</span> AI Database Assistant</h2>
+<p class="sub">A local rule-based assistant (no API key, runs entirely in your browser). Ask about concepts, or type things like “show students in Data Science”.</p>
+<div class="card" style="padding:0;max-width:860px;margin:auto;overflow:hidden">
+<div class="console-h">🤖 DataBot • local keyword-matching assistant</div>
+<div id="chatLog"></div>
+<div class="chips" id="chips"></div>
+<div class="row" style="padding:0 16px 16px"><input id="chatIn" placeholder="Ask a database question..."><button class="btn" id="chatSend">Send</button></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Maya Manzi • CS 125 Assignment 12 • <a href="index.html">Back to Portfolio</a></footer>
+
+<script>
+/* ===== STUDENT DATA ===== */
+const KEY = "mm_db_students_v1";
+const SEED = [
+  { id: "001", name: "John Smith", major: "Computer Science" },
+  { id: "002", name: "Jane Doe", major: "Information Technology" },
+  { id: "003", name: "Michael Brown", major: "Data Science" },
+  { id: "004", name: "Emily Wilson", major: "Cybersecurity" },
+  { id: "005", name: "David Johnson", major: "Artificial Intelligence" }
+];
+let students = load();
+let editing = null;
+let sortKey = "id", sortDir = 1;
+const $ = (s) => document.querySelector(s);
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(d)) return d; } catch (e) {}
+  return SEED.map((s) => ({ ...s }));
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(students)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c])); }
+
+function render() {
+  const q = $("#search").value.trim().toLowerCase();
+  const mf = $("#majorFilter").value;
+  const majors = [...new Set(students.map((s) => s.major))].sort();
+  $("#majorFilter").innerHTML = `<option value="">All majors</option>` + majors.map((m) => `<option ${m === mf ? "selected" : ""}>${esc(m)}</option>`).join("");
+  let rows = students.filter((s) => (!mf || s.major === mf) && (!q || (s.id + " " + s.name + " " + s.major).toLowerCase().includes(q)));
+  rows.sort((a, b) => a[sortKey].localeCompare(b[sortKey], undefined, { numeric: true }) * sortDir);
+  $("#tbody").innerHTML = rows.length ? rows.map((s) => `<tr><td class="mono">${esc(s.id)}</td><td>${esc(s.name)}</td><td><span class="pill">${esc(s.major)}</span></td>
+    <td><button class="btn g s" data-ed="${esc(s.id)}">✏️ Edit</button> <button class="btn d s" data-del="${esc(s.id)}">🗑️</button></td></tr>`).join("")
+    : `<tr><td colspan="4" class="mu" style="text-align:center">No matching students.</td></tr>`;
+  $("#shown").textContent = rows.length;
+  $("#total").textContent = students.length;
+}
+function msg(t, ok) { const m = $("#formMsg"); m.textContent = t; m.className = "msg " + (ok ? "o" : "e"); }
+function resetForm() { editing = null; $("#fId").value = $("#fName").value = $("#fMajor").value = ""; $("#fId").disabled = false; $("#saveBtn").textContent = "Add"; $("#formTitle").textContent = "Add Student"; $("#cancelBtn").style.display = "none"; }
+
+$("#saveBtn").onclick = () => {
+  const id = $("#fId").value.trim(), name = $("#fName").value.trim(), major = $("#fMajor").value.trim();
+  if (!id || !name || !major) return msg("All fields are required.");
+  if (!/^[A-Za-z0-9-]{1,10}$/.test(id)) return msg("ID must be 1–10 letters, digits or dashes.");
+  if (!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(name)) return msg("Name must contain only letters, spaces, . ' -");
+  if (major.length < 2) return msg("Major must be at least 2 characters.");
+  if (editing) {
+    const s = students.find((x) => x.id === editing); s.name = name; s.major = major;
+    msg(`Student ${id} updated.`, true);
+  } else {
+    if (students.some((x) => x.id.toLowerCase() === id.toLowerCase())) return msg(`ID ${id} already exists — IDs must be unique (primary key).`);
+    students.push({ id, name, major }); msg(`Student ${id} added.`, true);
+  }
+  save(); resetForm(); render();
+};
+$("#cancelBtn").onclick = () => { resetForm(); msg(""); };
+$("#tbody").onclick = (e) => {
+  const ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]");
+  if (ed) {
+    const s = students.find((x) => x.id === ed.dataset.ed); editing = s.id;
+    $("#fId").value = s.id; $("#fId").disabled = true; $("#fName").value = s.name; $("#fMajor").value = s.major;
+    $("#saveBtn").textContent = "Save"; $("#formTitle").textContent = "Edit Student " + s.id; $("#cancelBtn").style.display = "";
+    $("#fName").focus();
+  }
+  if (del && confirm(`Delete student ${del.dataset.del}? This cannot be undone.`)) {
+    students = students.filter((x) => x.id !== del.dataset.del); save(); render(); msg("Student deleted.", true);
+  }
+};
+document.querySelectorAll("th.sort").forEach((th) => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render(); });
+$("#search").oninput = render;
+$("#majorFilter").onchange = render;
+$("#resetBtn").onclick = () => { if (confirm("Reset the table to the original 5 students? Your changes will be lost.")) { students = SEED.map((s) => ({ ...s })); save(); resetForm(); render(); msg("Data reset to defaults.", true); } };
+
+/* ===== SQL SIMULATOR ===== */
+const COLS = ["id", "name", "major"];
+const EXAMPLES = [
+  ["Select all students", "SELECT * FROM students;"],
+  ["Select specific columns", "SELECT name, major FROM students;"],
+  ["Filter with WHERE", "SELECT * FROM students WHERE major = 'Data Science';"],
+  ["Sort with ORDER BY", "SELECT * FROM students ORDER BY name DESC;"],
+  ["Pattern match with LIKE", "SELECT * FROM students WHERE name LIKE 'J%';"],
+  ["Insert a student", "INSERT INTO students (id, name, major) VALUES ('006', 'Ana Lee', 'Data Science');"],
+  ["Update a record", "UPDATE students SET major = 'Cybersecurity' WHERE id = '002';"],
+  ["Delete a record", "DELETE FROM students WHERE id = '006';"],
+  ["Create a table", "CREATE TABLE majors (major_id TEXT PRIMARY KEY, name TEXT);"],
+  ["Count rows", "SELECT COUNT(*) FROM students;"],
+  ["Combine AND + LIMIT", "SELECT * FROM students WHERE id > '001' AND major != 'Cybersecurity' ORDER BY id LIMIT 3;"]
+];
+$("#sqlEx").innerHTML += EXAMPLES.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join("");
+$("#sqlEx").onchange = (e) => { if (e.target.value !== "") $("#sqlIn").value = EXAMPLES[e.target.value][1]; };
+const createdTables = {};
+
+function parseVal(v) { v = v.trim(); const m = v.match(/^'(.*)'$/s) || v.match(/^"(.*)"$/s); return m ? m[1].replace(/''/g, "'") : v; }
+function splitTop(str, sep) { const out = []; let cur = "", q = false; for (const ch of str) { if (ch === "'") q = !q; if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; }
+function checkCol(c) { c = c.trim().toLowerCase(); if (!COLS.includes(c)) throw new Error(`Unknown column "${c}". Valid columns: ${COLS.join(", ")}.`); return c; }
+function checkTable(t) { if (t.toLowerCase() !== "students") throw new Error(`Table "${t}" not found. Only "students" holds data in this simulation.`); }
+function buildWhere(w) {
+  if (!w) return () => true;
+  const parts = w.split(/\s+AND\s+(?=(?:[^']*'[^']*')*[^']*$)/i);
+  const conds = parts.map((p) => {
+    const m = p.trim().match(/^(\w+)\s*(=|!=|<>|>=|<=|>|<|LIKE)\s*(.+)$/i);
+    if (!m) throw new Error(`Cannot understand condition "${p.trim()}". Use e.g. major = 'Data Science'.`);
+    const col = checkCol(m[1]), op = m[2].toUpperCase(), val = parseVal(m[3]);
+    return (r) => {
+      const a = r[col], cmp = a.localeCompare(val, undefined, { numeric: true });
+      switch (op) {
+        case "=": return a.toLowerCase() === val.toLowerCase();
+        case "!=": case "<>": return a.toLowerCase() !== val.toLowerCase();
+        case ">": return cmp > 0; case "<": return cmp < 0; case ">=": return cmp >= 0; case "<=": return cmp <= 0;
+        case "LIKE": return new RegExp("^" + val.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$", "i").test(a);
+      }
+    };
+  });
+  return (r) => conds.every((f) => f(r));
+}
+function runSQL(sql) {
+  const s = sql.trim().replace(/;\s*$/, "").trim();
+  if (!s) throw new Error("Empty query. Type a SQL statement.");
+  let m;
+  if ((m = s.match(/^CREATE\s+TABLE\s+(\w+)\s*\((.+)\)$/is))) {
+    const cols = splitTop(m[2], ",").map((c) => c.trim()).filter(Boolean);
+    if (m[1].toLowerCase() === "students") throw new Error("Table \"students\" already exists.");
+    createdTables[m[1].toLowerCase()] = cols;
+    return { msg: `✅ Table "${m[1]}" created with ${cols.length} column(s): ${cols.join(", ")} (simulated, empty).` };
+  }
+  if ((m = s.match(/^INSERT\s+INTO\s+(\w+)\s*(?:\(([^)]*)\))?\s*VALUES\s*\((.+)\)$/is))) {
+    checkTable(m[1]);
+    const cols = m[2] ? m[2].split(",").map(checkCol) : COLS;
+    const vals = splitTop(m[3], ",").map(parseVal);
+    if (vals.length !== cols.length) throw new Error(`Column count (${cols.length}) does not match value count (${vals.length}).`);
+    const row = { id: "", name: "", major: "" }; cols.forEach((c, i) => row[c] = vals[i]);
+    if (!row.id) throw new Error("PRIMARY KEY violation: id cannot be empty.");
+    if (students.some((x) => x.id.toLowerCase() === row.id.toLowerCase())) throw new Error(`PRIMARY KEY violation: id '${row.id}' already exists.`);
+    students.push(row); save(); render();
+    return { msg: "✅ 1 row inserted." };
+  }
+  if ((m = s.match(/^SELECT\s+(.+?)\s+FROM\s+(\w+)(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/is))) {
+    if (createdTables[m[2].toLowerCase()]) return { cols: createdTables[m[2].toLowerCase()].map((c) => c.split(/\s+/)[0]), rows: [] };
+    checkTable(m[2]);
+    let rows = students.filter(buildWhere(m[3]));
+    if (m[4]) { const c = checkCol(m[4]), d = (m[5] || "ASC").toUpperCase() === "DESC" ? -1 : 1; rows = rows.slice().sort((a, b) => a[c].localeCompare(b[c], undefined, { numeric: true }) * d); }
+    if (m[6]) rows = rows.slice(0, +m[6]);
+    if (/^COUNT\(\s*\*\s*\)$/i.test(m[1].trim())) return { cols: ["COUNT(*)"], rows: [[rows.length]] };
+    const cols = m[1].trim() === "*" ? COLS : m[1].split(",").map(checkCol);
+    return { cols, rows: rows.map((r) => cols.map((c) => r[c])) };
+  }
+  if ((m = s.match(/^UPDATE\s+(\w+)\s+SET\s+(.+?)(?:\s+WHERE\s+(.+))?$/is))) {
+    checkTable(m[1]);
+    const sets = splitTop(m[2], ",").map((p) => { const k = p.split("="); if (k.length < 2) throw new Error(`Bad SET clause "${p.trim()}".`); return [checkCol(k[0]), parseVal(k.slice(1).join("="))]; });
+    if (!m[3]) throw new Error("Safety check: UPDATE without WHERE would change every row. Add a WHERE clause.");
+    const f = buildWhere(m[3]); let n = 0;
+    for (const r of students) if (f(r)) {
+      for (const [c, v] of sets) { if (c === "id" && students.some((x) => x !== r && x.id === v)) throw new Error(`PRIMARY KEY violation: id '${v}' already exists.`); r[c] = v; } n++;
+    }
+    save(); render(); return { msg: `✅ ${n} row(s) updated.` };
+  }
+  if ((m = s.match(/^DELETE\s+FROM\s+(\w+)(?:\s+WHERE\s+(.+))?$/is))) {
+    checkTable(m[1]);
+    if (!m[2]) throw new Error("Safety check: DELETE without WHERE would delete every row. Add a WHERE clause.");
+    const f = buildWhere(m[2]), before = students.length;
+    students = students.filter((r) => !f(r)); save(); render();
+    return { msg: `✅ ${before - students.length} row(s) deleted.` };
+  }
+  throw new Error("Syntax error or unsupported statement. Supported: CREATE TABLE, INSERT, SELECT, UPDATE, DELETE.");
+}
+function showResult(r) {
+  if (r.msg) return `<span style="color:var(--ok)">${esc(r.msg)}</span>`;
+  return `<div class="mu" style="margin-bottom:8px">${r.rows.length} row(s) returned</div><div class="tw"><table><tr>${r.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>` +
+    (r.rows.length ? r.rows.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${r.cols.length}" class="mu">Empty set</td></tr>`) + `</table></div>`;
+}
+$("#runSql").onclick = () => {
+  try { $("#sqlOut").innerHTML = showResult(runSQL($("#sqlIn").value)); }
+  catch (e) { $("#sqlOut").innerHTML = `<span style="color:var(--bad)">❌ Error: ${esc(e.message)}</span>`; }
+};
+$("#clearSql").onclick = () => { $("#sqlIn").value = ""; $("#sqlOut").textContent = "Results will appear here."; };
+$("#sqlIn").onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#runSql").click(); };
+
+/* ===== DB TYPES ===== */
+const TYPES = [
+  ["🧮", "Relational", "Stores data in tables of rows and columns linked by keys, queried with SQL.", ["Fixed schema", "ACID transactions", "Joins across tables"], ["Strong data integrity", "Mature tools & standards", "Powerful queries"], "Banking, university records, inventory, ERP", "MySQL, PostgreSQL, Oracle, SQL Server"],
+  ["🍃", "NoSQL", "Non-tabular databases using documents, key-value pairs, graphs or wide columns.", ["Flexible schema", "Horizontal scaling", "Many data models"], ["Handles huge, varied data", "Fast for simple lookups", "Easy to evolve"], "Social feeds, real-time apps, IoT, caching", "MongoDB, Redis, Cassandra, Neo4j"],
+  ["☁️", "Cloud", "Databases hosted and managed by a cloud provider and accessed over the internet.", ["Managed service", "Pay-as-you-go", "Automatic backups"], ["No hardware to maintain", "Scales on demand", "High availability"], "Startups, web/mobile apps, analytics", "Amazon RDS, Google Cloud SQL, Azure SQL, Firebase"],
+  ["🌐", "Distributed", "A single logical database spread across multiple machines or locations.", ["Data replication", "Partitioning/sharding", "Fault tolerance"], ["No single point of failure", "Low latency worldwide", "Massive scale"], "Global services, streaming, e-commerce", "Google Spanner, CockroachDB, Cassandra"]
+];
+$("#typesGrid").innerHTML = TYPES.map((t) => `<div class="card"><div class="icon">${t[0]}</div><h3>${t[1]} Databases</h3><p class="mu">${t[2]}</p>
+<h4 style="margin-top:10px">Characteristics</h4><ul class="l">${t[3].map((x) => `<li>${x}</li>`).join("")}</ul>
+<h4 style="margin-top:8px">Advantages</h4><ul class="l">${t[4].map((x) => `<li>${x}</li>`).join("")}</ul>
+<h4 style="margin-top:8px">Applications</h4><p class="mu">${t[5]}</p><h4 style="margin-top:8px">Examples</h4><p class="mu">${t[6]}</p></div>`).join("");
+
+/* ===== VIDEOS ===== */
+const VIDEOS = [
+  ["wR0jg0eQsZA", "What is a Database?", "Linux Academy / CBT Nuggets", "A beginner-friendly overview of what databases are, why they exist and how they organize information.", ["A database is an organized collection of data managed by a DBMS.", "Relational databases organize data into related tables.", "Databases beat files/spreadsheets for scale, integrity and concurrency."]],
+  ["HXV3zeQKqGY", "SQL Tutorial – Full Database Course for Beginners", "freeCodeCamp.org", "A complete hands-on course on SQL and relational databases using MySQL, from basic queries to joins.", ["How to write SELECT, INSERT, UPDATE and DELETE statements.", "Using WHERE, ORDER BY and functions to filter and sort data.", "How primary and foreign keys connect tables in joins."]],
+  ["ztHopE5Wnpc", "Database Design Course", "freeCodeCamp.org", "Learn how to design databases properly: entities, relationships, keys and normalization.", ["Designing entities and relationships before building tables.", "One-to-one, one-to-many and many-to-many relationships.", "Normalization reduces redundancy and update anomalies."]]
+];
+$("#vidGrid").innerHTML = VIDEOS.map((v) => `<div class="card"><div class="vid"><iframe src="https://www.youtube.com/embed/${v[0]}" title="${esc(v[1])}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<h3>${v[1]}</h3><p style="color:var(--a2);font-size:.9rem">By ${v[2]}</p><p class="mu" style="margin:6px 0">${v[3]}</p>
+<h4>💡 What I Learned</h4><ul class="l">${v[4].map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+/* ===== QUIZ ===== */
+const QUIZ = [
+  ["What is a database?", ["A programming language", "An organized collection of structured data", "A type of spreadsheet formula", "A web browser"], 1, "A database is an organized, electronically stored collection of data."],
+  ["What does DBMS stand for?", ["Data Backup Management Server", "Database Management System", "Digital Binary Memory Storage", "Data Base Model Schema"], 1, "A DBMS is the software used to create and manage databases."],
+  ["Which key uniquely identifies each row in a table?", ["Foreign key", "Primary key", "Secondary key", "Index key"], 1, "A primary key must be unique and not null for every row."],
+  ["A foreign key is used to…", ["Encrypt data", "Link a table to another table's primary key", "Sort rows", "Delete duplicates"], 1, "Foreign keys create relationships between tables."],
+  ["Which SQL command retrieves data?", ["GET", "SELECT", "FETCH", "OPEN"], 1, "SELECT reads data from one or more tables."],
+  ["Which clause filters rows?", ["ORDER BY", "GROUP", "WHERE", "FROM"], 2, "WHERE keeps only rows that match a condition."],
+  ["Which command adds a new row?", ["ADD", "INSERT", "UPDATE", "CREATE"], 1, "INSERT INTO … VALUES … adds new records."],
+  ["ORDER BY name DESC sorts names…", ["A to Z", "Z to A", "By length", "Randomly"], 1, "DESC means descending order (Z to A)."],
+  ["One major having many students is a…", ["One-to-one relationship", "Many-to-many relationship", "One-to-many relationship", "No relationship"], 2, "One major row relates to many student rows."],
+  ["MongoDB is an example of a…", ["Relational database", "NoSQL document database", "Spreadsheet", "Operating system"], 1, "MongoDB stores JSON-like documents — it's NoSQL."],
+  ["A single row in a table is also called a…", ["Field", "Record", "Schema", "Column"], 1, "A row is a record; each cell value is a field."],
+  ["What happens with DELETE FROM students; (no WHERE)?", ["Nothing", "Deletes the table structure", "Deletes all rows", "Deletes only the first row"], 2, "Without WHERE, DELETE removes every row — always double check!"]
+];
+let qi = 0, score = 0, answered = false;
+function drawQuiz() {
+  const box = $("#quizBox");
+  if (qi >= QUIZ.length) {
+    const pct = Math.round(score / QUIZ.length * 100);
+    box.innerHTML = `<div style="text-align:center"><div class="icon">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚"}</div><h3>Quiz Complete!</h3><div class="stat">${score} / ${QUIZ.length}</div><p class="mu">${pct}% — ${pct >= 80 ? "Excellent work, database pro!" : pct >= 50 ? "Good job! Review the sections you missed." : "Keep learning — revisit the sections above and try again."}</p><button class="btn" id="restartQuiz" style="margin-top:14px">↻ Restart Quiz</button></div>`;
+    $("#restartQuiz").onclick = () => { qi = 0; score = 0; drawQuiz(); };
+    return;
+  }
+  const q = QUIZ[qi]; answered = false;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><span class="mu">Question ${qi + 1} of ${QUIZ.length}</span><span class="pill" style="flex:0">Score: ${score}</span></div>
+  <div class="bar"><i style="width:${qi / QUIZ.length * 100}%"></i></div><h3>${esc(q[0])}</h3>
+  ${q[1].map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}
+  <div class="msg" id="qFb"></div><button class="btn" id="qNext" style="display:none;margin-top:10px">${qi === QUIZ.length - 1 ? "See Results" : "Next →"}</button>`;
+  box.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+    if (answered) return; answered = true;
+    const i = +b.dataset.i, ok = i === q[2]; if (ok) score++;
+    box.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.i === q[2]) x.classList.add("c"); });
+    if (!ok) b.classList.add("w");
+    $("#qFb").className = "msg " + (ok ? "o" : "e");
+    $("#qFb").innerHTML = (ok ? "✅ Correct! " : "❌ Not quite. ") + `<span class="mu">${esc(q[3])}</span>`;
+    $("#qNext").style.display = "";
+  });
+  $("#qNext").onclick = () => { qi++; drawQuiz(); };
+}
+drawQuiz();
+
+/* ===== CHATBOT ===== */
+const KB = [
+  [["database", "what is", "definition", "db"], "A database is an organized collection of structured data stored electronically. It lets you store, search, update and secure information efficiently — like a super-powered, shared filing cabinet."],
+  [["dbms", "management system", "software"], "A DBMS (Database Management System) is software that creates and manages databases: storage, queries, security, backups and concurrency. Examples: MySQL, PostgreSQL, Oracle, SQL Server, MongoDB."],
+  [["spreadsheet", "excel", "difference", "vs"], "Spreadsheets are great for small, single-user data. Databases handle millions of rows, many simultaneous users, enforce rules (data types, keys) and link tables with relationships."],
+  [["primary key", "pk", "unique"], "A primary key uniquely identifies each row. It must be unique and never NULL. Example: Students.ID = '001'. In the table above, duplicate IDs are blocked for this reason."],
+  [["foreign key", "fk", "reference"], "A foreign key is a column that refers to another table's primary key. Example: Students.MajorID → Majors.MajorID ('CS01'). It keeps relationships consistent."],
+  [["relationship", "one-to-many", "many-to-many", "one-to-one"], "Relationships connect tables:\n• One-to-one: person ↔ passport\n• One-to-many: one major → many students\n• Many-to-many: students ↔ courses (uses a junction table)"],
+  [["table", "row", "column", "record", "field"], "A table stores one kind of entity. Columns are attributes (name, major); rows are records (one student); a field is one value in a row."],
+  [["sql", "structured query"], "SQL (Structured Query Language) is the standard language for relational databases. Core commands: CREATE, INSERT, SELECT, UPDATE, DELETE, plus clauses like WHERE and ORDER BY."],
+  [["select", "query", "retrieve"], "SELECT reads data:\nSELECT name, major FROM students WHERE major = 'Data Science' ORDER BY name;"],
+  [["insert", "add row", "new record"], "INSERT adds rows:\nINSERT INTO students (id, name, major) VALUES ('006', 'Ana Lee', 'Data Science');"],
+  [["update", "modify", "change"], "UPDATE changes rows — always use WHERE!\nUPDATE students SET major = 'Cybersecurity' WHERE id = '002';"],
+  [["delete", "remove"], "DELETE removes rows — without WHERE it deletes everything!\nDELETE FROM students WHERE id = '005';"],
+  [["create table", "create", "schema"], "CREATE TABLE defines a table:\nCREATE TABLE majors (major_id TEXT PRIMARY KEY, name TEXT NOT NULL);"],
+  [["where", "filter", "condition"], "WHERE filters rows using =, !=, >, <, LIKE, AND, OR.\nSELECT * FROM students WHERE name LIKE 'J%';"],
+  [["order by", "sort", "asc", "desc"], "ORDER BY sorts results: ASC (default, A→Z) or DESC (Z→A).\nSELECT * FROM students ORDER BY name DESC;"],
+  [["join", "combine tables", "inner join"], "JOIN combines rows from related tables:\nSELECT s.name, m.name FROM students s JOIN majors m ON s.major_id = m.major_id;"],
+  [["nosql", "mongodb", "document", "key-value"], "NoSQL databases use flexible models (documents, key-value, graph, wide-column). They scale horizontally and suit big or changing data. Examples: MongoDB, Redis, Cassandra, Neo4j."],
+  [["relational", "rdbms", "mysql", "postgres"], "Relational databases store data in tables linked by keys, use SQL and guarantee ACID transactions. Examples: MySQL, PostgreSQL, Oracle, SQL Server."],
+  [["cloud", "aws", "azure", "firebase"], "Cloud databases are hosted and managed by providers (Amazon RDS, Google Cloud SQL, Azure SQL, Firebase). Benefits: no hardware, auto backups, scale on demand."],
+  [["distributed", "shard", "replication", "replica"], "Distributed databases spread data across many machines using replication and sharding for fault tolerance and global speed. Examples: Google Spanner, CockroachDB, Cassandra."],
+  [["normalization", "normal form", "redundancy", "3nf"], "Normalization organizes tables to reduce duplicate data: 1NF (atomic values), 2NF (no partial dependency), 3NF (no transitive dependency)."],
+  [["acid", "transaction", "atomic", "consistency"], "ACID = Atomicity, Consistency, Isolation, Durability — guarantees that transactions (like bank transfers) are all-or-nothing and reliable."],
+  [["index", "performance", "fast", "speed"], "An index is like a book's index: it speeds up searches on a column (e.g., CREATE INDEX idx_name ON students(name);) at the cost of extra storage and slower writes."],
+  [["error", "syntax", "wrong", "not working", "fix"], "Common SQL errors:\n• Missing quotes around text: use 'Data Science'\n• Misspelled table/column names\n• Missing commas between columns\n• Duplicate primary key on INSERT\n• Forgetting WHERE on UPDATE/DELETE\nPaste your query and I'll check it!"],
+  [["localstorage", "storage", "saved", "persist"], "The student table on this page is saved in your browser's localStorage — it stays on your device after refresh and is never sent to a server. Click Reset to restore defaults."],
+  [["security", "injection", "permission"], "Database security uses user roles, permissions, encryption and parameterized queries to prevent SQL injection attacks."],
+  [["hello", "hi", "hey", "help"], "Hi! I'm DataBot 🤖. Ask me about databases, keys, SQL, NoSQL — or say things like “show students in Data Science”, “add student 007 Mia Park in Cybersecurity”, or paste a SQL query to check."]
+];
+const MAJORS = () => [...new Set(students.map((s) => s.major).concat(["Computer Science", "Information Technology", "Data Science", "Cybersecurity", "Artificial Intelligence"]))];
+function nlToSQL(t) {
+  const l = t.toLowerCase();
+  const major = MAJORS().find((m) => l.includes(m.toLowerCase()));
+  let m;
+  if ((m = t.match(/(?:add|insert)\s+(?:a\s+)?student\s+(\w+)\s+(.+?)\s+(?:in|to|major(?:ing)? in)\s+(.+)$/i))) return `INSERT INTO students (id, name, major) VALUES ('${m[1]}', '${m[2].replace(/'/g, "''")}', '${m[3].replace(/'/g, "''").replace(/[.?!]$/, "")}');`;
+  if ((m = l.match(/(?:delete|remove)\s+student\s+(?:with\s+id\s+)?(\w+)/))) return `DELETE FROM students WHERE id = '${m[1]}';`;
+  if ((m = t.match(/(?:change|update|move)\s+student\s+(\w+).*?(?:to|major)\s+(.+)$/i))) return `UPDATE students SET major = '${m[2].replace(/[.?!]$/, "")}' WHERE id = '${m[1]}';`;
+  if (/count|how many/.test(l) && /student/.test(l)) return major ? `SELECT COUNT(*) FROM students WHERE major = '${major}';` : "SELECT COUNT(*) FROM students;";
+  if (/(show|list|find|get|display|select|which)/.test(l) && /student/.test(l)) {
+    let q = "SELECT * FROM students";
+    if (major) q += ` WHERE major = '${major}'`;
+    else if ((m = l.match(/(?:named|name starts with|starting with|start with)\s+([a-z]+)/))) q += ` WHERE name LIKE '${m[1].charAt(0).toUpperCase() + m[1].slice(1)}%'`;
+    else if ((m = l.match(/id\s+(\w+)/))) q += ` WHERE id = '${m[1]}'`;
+    if (/sort|order|alphabetical/.test(l)) q += ` ORDER BY ${/major/.test(l.split(/sort|order/)[1] || "") ? "major" : "name"}${/desc|reverse|z to a/.test(l) ? " DESC" : " ASC"}`;
+    return q + ";";
+  }
+  return null;
+}
+function botReply(t) {
+  const trimmed = t.trim();
+  if (/^(select|insert|update|delete|create)\b/i.test(trimmed)) {
+    try { const r = runSQL(trimmed); return r.msg ? `That query is valid ✅\n${r.msg}` : `That query is valid ✅ It returned ${r.rows.length} row(s):\n` + r.rows.map((x) => x.join(" | ")).join("\n"); }
+    catch (e) { return `I found a problem ❌\n${e.message}\n\nTip: check spelling, quotes around text values, commas, and that you use the "students" table (id, name, major).`; }
+  }
+  const sql = nlToSQL(trimmed);
+  if (sql) return `Here's the SQL for that 🧠\n\n${sql}\n\nPaste it into the SQL Console (section 04) to run it, or ask me to explain any part.`;
+  const l = trimmed.toLowerCase(); let best = null, bestScore = 0;
+  for (const [keys, ans] of KB) {
+    let sc = 0; for (const k of keys) if (l.includes(k)) sc += k.split(" ").length * 2 + (k.length > 5 ? 1 : 0);
+    if (sc > bestScore) { bestScore = sc; best = ans; }
+  }
+  return best || "I'm not sure about that one 🤔. Try asking about primary keys, SQL commands, NoSQL, normalization, or say “show students in Data Science”.";
+}
+function addMsg(t, who) { const d = document.createElement("div"); d.className = "b " + who; d.textContent = t; $("#chatLog").appendChild(d); $("#chatLog").scrollTop = 1e6; }
+function send(text) {
+  const t = (text || $("#chatIn").value).trim(); if (!t) return;
+  addMsg(t, "u"); $("#chatIn").value = "";
+  setTimeout(() => addMsg(botReply(t), "a"), 350);
+}
+$("#chatSend").onclick = () => send();
+$("#chatIn").onkeydown = (e) => { if (e.key === "Enter") send(); };
+["What is a primary key?", "Show students in Data Science", "How many students are there?", "SQL vs NoSQL", "SELEC * FROM students", "What is normalization?"].forEach((c) => {
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = c; b.onclick = () => send(c); $("#chips").appendChild(b);
+});
+addMsg("Hi! I'm DataBot 🤖 — a local assistant (no API key). Ask me about databases, or tell me what data you want and I'll write the SQL.", "a");
+
+/* ===== INIT ===== */
+render();
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

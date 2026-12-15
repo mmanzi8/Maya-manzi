@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 5: Programs and Apps | Maya Manzi</title>
+<meta name="description" content="Assignment 5 for CS 125 by Maya Manzi: system software vs application software, comparison table, five frequently used apps and a classification quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b1a;--card:#0e1730;--card2:#13204a;--line:#22335f;--text:#e8eeff;--muted:#9fb0d8;--blue:#3b82f6;--cyan:#38bdf8;--ok:#22c55e;--bad:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#13306b 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.65}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(6,11,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a{color:var(--text);text-decoration:none;font-weight:600;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--cyan)}
+.brand{font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+main{max-width:1100px;margin:auto;padding:40px 5vw 80px}
+header.hero{text-align:center;padding:50px 0 30px}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:10px}
+h2{font-size:1.8rem;margin:50px 0 18px}
+h3{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 12px 30px rgba(59,130,246,.25)}
+.card p,.card li{color:var(--muted);font-size:.95rem}
+.card ul{margin-left:18px;margin-top:8px}
+.emoji{font-size:2.2rem;display:block;margin-bottom:8px}
+.tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(56,189,248,.15);color:var(--cyan);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--cyan)}
+.tablewrap{overflow-x:auto}
+.quiz{text-align:center}
+#qItem{font-size:1.6rem;font-weight:700;margin:14px 0}
+.btn{font:600 1rem Inter,sans-serif;padding:12px 22px;margin:6px;border-radius:12px;border:1px solid var(--blue);background:transparent;color:var(--text);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--blue)}
+#qFeedback{min-height:28px;margin-top:10px;font-weight:600}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
+@media(max-width:600px){nav{flex-direction:column;gap:6px}nav a{margin:0 8px}}
+</style>
+</head>
+<body>
+<nav><p class="brand">Maya Manzi · CS 125</p><div><a href="index.html" id="navHome">← Home</a><a href="#system">System</a><a href="#apps">Apps</a><a href="#quiz">Quiz</a></div></nav>
+<main>
+<header class="hero">
+<h1>Assignment 5: Programs and Apps</h1>
+<p class="sub">Understanding system software, application software, and the apps I use every day. By Maya Manzi, CS 125.</p>
+</header>
+
+<section id="system">
+<h2>🛠️ System Software</h2>
+<p class="sub">System software manages the hardware and provides a platform for other programs to run. Users rarely interact with it directly.</p><br>
+<div class="grid">
+<div class="card"><span class="emoji">🖥️</span><h3>Operating Systems</h3><p>Manage memory, processes, files and devices, and provide the user interface.</p><ul><li>Windows 11</li><li>macOS</li><li>Linux, Android, iOS</li></ul></div>
+<div class="card"><span class="emoji">🧹</span><h3>Utility Programs</h3><p>Maintain, protect and optimize the computer.</p><ul><li>Antivirus (Windows Defender)</li><li>Disk Cleanup, backup tools</li><li>File compression (7-Zip)</li></ul></div>
+<div class="card"><span class="emoji">🔌</span><h3>Device Drivers</h3><p>Translate OS commands so hardware devices can be used.</p><ul><li>Printer drivers</li><li>NVIDIA graphics drivers</li><li>Audio / Wi-Fi drivers</li></ul></div>
+<div class="card"><span class="emoji">🔩</span><h3>Firmware</h3><p>Low-level software stored on hardware chips that starts and controls devices.</p><ul><li>BIOS / UEFI</li><li>Router firmware</li><li>SSD controller firmware</li></ul></div>
+</div>
+</section>
+
+<section id="application">
+<h2>📱 Application Software</h2>
+<p class="sub">Application software helps users perform specific tasks, from writing papers to editing videos.</p><br>
+<div class="grid">
+<div class="card"><span class="emoji">📝</span><h3>Productivity</h3><p>Documents, spreadsheets, presentations: Microsoft Office, Google Docs.</p></div>
+<div class="card"><span class="emoji">🌐</span><h3>Web Browsers</h3><p>Access websites and web apps: Chrome, Safari, Firefox.</p></div>
+<div class="card"><span class="emoji">🎬</span><h3>Multimedia</h3><p>Create or play audio, video and images: Spotify, VLC, Photoshop.</p></div>
+<div class="card"><span class="emoji">💬</span><h3>Communication</h3><p>Messaging, email and meetings: Zoom, Outlook, Slack.</p></div>
+<div class="card"><span class="emoji">🎮</span><h3>Games & Entertainment</h3><p>Minecraft, Steam, Netflix.</p></div>
+<div class="card"><span class="emoji">👩‍💻</span><h3>Development</h3><p>Write and debug code: Visual Studio Code, IntelliJ.</p></div>
+</div>
+</section>
+
+<section id="compare">
+<h2>⚖️ Comparison Table</h2>
+<div class="tablewrap"><table>
+<tr><th>Feature</th><th>System Software</th><th>Application Software</th></tr>
+<tr><td>Purpose</td><td>Runs and manages the computer hardware</td><td>Helps users complete specific tasks</td></tr>
+<tr><td>User interaction</td><td>Mostly indirect, runs in background</td><td>Direct, user opens and uses it</td></tr>
+<tr><td>Dependency</td><td>Can run without applications</td><td>Needs system software to run</td></tr>
+<tr><td>Installation</td><td>Usually preinstalled with the device</td><td>Installed by the user as needed</td></tr>
+<tr><td>Language</td><td>Often low-level (C, assembly)</td><td>High-level (Java, Python, JavaScript)</td></tr>
+<tr><td>Examples</td><td>Windows, macOS, drivers, BIOS</td><td>Chrome, Word, Spotify, Zoom</td></tr>
+</table></div>
+</section>
+
+<section id="apps">
+<h2>⭐ My Five Frequently Used Apps</h2>
+<div class="grid">
+<div class="card"><span class="emoji">🌐</span><span class="tag">Web Browser</span><h3>Google Chrome</h3><p>Purpose: browsing the web, researching for classes, and using web apps like Canvas and Gmail.</p></div>
+<div class="card"><span class="emoji">📄</span><span class="tag">Productivity</span><h3>Microsoft Word</h3><p>Purpose: writing essays, reports and formatted documents with spell check and templates.</p></div>
+<div class="card"><span class="emoji">🎧</span><span class="tag">Multimedia</span><h3>Spotify</h3><p>Purpose: streaming music and podcasts to focus while studying.</p></div>
+<div class="card"><span class="emoji">📹</span><span class="tag">Communication</span><h3>Zoom</h3><p>Purpose: video meetings, online classes, screen sharing and group projects.</p></div>
+<div class="card"><span class="emoji">💻</span><span class="tag">Development</span><h3>Visual Studio Code</h3><p>Purpose: writing, running and debugging code such as this website.</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>🧠 Classify This Software</h2>
+<div class="card quiz">
+<p class="sub">Is it System Software or Application Software?</p>
+<div id="qItem">Loading…</div>
+<button class="btn" id="btnSystem">🛠️ System</button>
+<button class="btn" id="btnApp">📱 Application</button>
+<div id="qFeedback"></div>
+<p class="sub" id="qScore">Score: 0 / 0</p>
+</div>
+</section>
+</main>
+<footer>© 2026 Maya Manzi · CS 125 · <a href="index.html" style="color:var(--cyan)">Back to Home</a></footer>
+<script>
+(function () {
+  var items = [
+    { name: "Windows 11", type: "system", why: "It is an operating system." },
+    { name: "Spotify", type: "app", why: "It is a multimedia app for music." },
+    { name: "Printer Driver", type: "system", why: "Drivers let the OS control hardware." },
+    { name: "Microsoft Excel", type: "app", why: "It is a productivity spreadsheet app." },
+    { name: "BIOS / UEFI", type: "system", why: "It is firmware that boots the computer." },
+    { name: "Zoom", type: "app", why: "It is a communication app." },
+    { name: "Disk Defragmenter", type: "system", why: "It is a utility program." },
+    { name: "Google Chrome", type: "app", why: "It is a web browser application." },
+    { name: "Linux", type: "system", why: "It is an operating system." },
+    { name: "Adobe Photoshop", type: "app", why: "It is an image editing app." }
+  ];
+  var idx = 0, score = 0, total = 0, locked = false;
+  var itemEl = document.getElementById("qItem");
+  var fb = document.getElementById("qFeedback");
+  var sc = document.getElementById("qScore");
+  function show() { itemEl.textContent = items[idx].name; fb.textContent = ""; locked = false; }
+  function answer(choice) {
+    if (locked) { return; }
+    locked = true; total++;
+    var it = items[idx];
+    if (choice === it.type) { score++; fb.style.color = "#22c55e"; fb.textContent = "✅ Correct! " + it.why; }
+    else { fb.style.color = "#f43f5e"; fb.textContent = "❌ Not quite. " + it.why; }
+    sc.textContent = `Score: ${score} / ${total}`;
+    setTimeout(function () { idx = (idx + 1) % items.length; show(); }, 1600);
+  }
+  document.getElementById("btnSystem").addEventListener("click", function () { answer("system"); });
+  document.getElementById("btnApp").addEventListener("click", function () { answer("app"); });
+  show();
+})();
+</script>
+</body>
+</html>
